@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&family=Big+Shoulders+Display:wght@400;500;600;700;800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Cutive+Mono&family=Inter:wght@400;500;600&display=swap"
+    />
+    <script>
+      // Apply the theme class before first paint so the page never renders in
+      // the wrong theme and then transitions into the right one. Explicit
+      // choice ("light" / "dark") wins; otherwise follow the system
+      // preference. Mirrors the initial state logic in App.tsx.
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var dark =
+            stored === "dark" ||
+            (stored !== "light" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.classList.add("theme-init");
+        } catch (e) {
+          /* localStorage unavailable (private mode); fall back to light */
+        }
+      })();
+    </script>
+    <style>
+      html {
+        background-color: #F7F7F2;
+      }
+      html.dark {
+        background-color: #0B0C0E;
+      }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicons/crow-icon.1780266413.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="any"
+      href="/assets/favicons/ac-favicon.1780266413.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/assets/favicons/favicon-16x16.1780266413.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/assets/favicons/favicon-32x32.1780266413.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="48x48"
+      href="/assets/favicons/favicon-48x48.1780266413.png"
+    />
+    <link rel="icon" href="/assets/favicons/favicon.1780266413.ico" />
+    <link rel="mask-icon" href="/assets/favicons/crow-icon.1780266413.svg" color="#060707" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/favicons/apple-touch-icon.1780266413.png"
+    />
+    <link rel="canonical" href="https://austincarson.dev/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Austin Carson is a design engineer and creative technologist building AI-native tools, design systems, and refined web interfaces in React and TypeScript."
+    />
+    <meta name="theme-color" content="#F7F7F2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)" />
+    <meta name="author" content="Austin Carson" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Austin Carson" />
+    <meta property="og:title" content="Austin Carson — Design Engineer & Creative Technologist" />
+    <meta
+      property="og:description"
+      content="AI-native tools, design systems, and refined web interfaces — case studies in React, TypeScript, and prompt engineering."
+    />
+    <meta property="og:url" content="https://austincarson.dev/" />
+    <meta property="og:image" content="https://austincarson.dev/assets/social/social-card-baddie.png" />
+    <meta
+      property="og:image:secure_url"
+      content="https://austincarson.dev/assets/social/social-card-baddie.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Austin Carson. A multitude of baddie skills and talent."
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://austincarson.dev/" />
+    <meta name="twitter:title" content="Austin Carson — Design Engineer & Creative Technologist" />
+    <meta
+      name="twitter:description"
+      content="AI-native tools, design systems, and refined web interfaces — case studies in React, TypeScript, and prompt engineering."
+    />
+    <meta name="twitter:image" content="https://austincarson.dev/assets/social/social-card-baddie.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Austin Carson. A multitude of baddie skills and talent."
+    />
+
+    <title>Austin Carson — Design Engineer & Creative Technologist</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Austin Carson",
+        "url": "https://austincarson.dev/",
+        "jobTitle": "Design Engineer",
+        "description": "Design engineer and creative technologist building AI-native tools, design systems, and refined web interfaces.",
+        "knowsAbout": [
+          "Design systems",
+          "AI interfaces",
+          "Prompt engineering",
+          "React",
+          "TypeScript",
+          "Frontend prototyping"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/austncarsn/",
+          "https://github.com/austncarsn"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
