@@ -10,9 +10,9 @@ playwright-report/
 .hermes/
 *-debug.png
 
-# Stale favicon backups
+# Preserve historical public favicon URLs while ignoring unrelated backup files.
 *.bak.*
-public/assets/favicons/backups/
+!public/assets/favicons/*.bak.*
 
 # Nested sub-project (separate Remotion repo, tracked on its own)
 remotion-gemini/
