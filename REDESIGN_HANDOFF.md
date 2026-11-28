@@ -48,8 +48,8 @@ The local branch `backup/production-before-maintenance-2026-11-28` preserves the
 - Recovered production source and checksums: complete.
 - Original local website and storefront backups: complete.
 - Isolated maintenance entry: complete.
-- Production deployment verification: in progress.
+- Production deployment verification: complete.
 
 ## Open Items
 
-The redesign itself remains pending review. Deployment identifiers and final validation results will be recorded in the separate deployment report.
+The redesign itself remains pending review. Deployment identifiers and final validation results are recorded in `../DEPLOYMENT_REPORT.md`.
