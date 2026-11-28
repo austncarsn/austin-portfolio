@@ -58,6 +58,9 @@ export interface Project {
   href?: string;
   conclusion?: string;
   learned: string;
+  evidence?: string;
+  sources?: Array<{ label: string; url?: string }>;
+  openItems?: string[];
 }
 
 export function getProjectScreenshotPath(
@@ -84,6 +87,465 @@ export function getProjectScreenshots(project: Project): string[] {
 }
 
 export const projects: Project[] = [
+  {
+    "slug": "chronoflora-studio",
+    "title": "Chronoflora Studio",
+    "category": "Video Workflow",
+    "label": "Video Workflow",
+    "type": "Web application",
+    "status": "In Progress",
+    "date": "Documented November 2026",
+    "summary": "A vertical video workspace for developing plant-history scenes and production packets.",
+    "description": "Chronoflora Studio organizes plant-history video concepts into scene sequences, visual prompts, camera direction, and audio direction.",
+    "url": "/work/chronoflora-studio",
+    "role": [
+      "[unknown]"
+    ],
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Remotion"
+    ],
+    "focus": [
+      "Scene editing",
+      "Production packets",
+      "Vertical composition"
+    ],
+    "overview": "Chronoflora Studio organizes plant-history video concepts into scene sequences, visual prompts, camera direction, and audio direction.",
+    "problem": "The original problem statement and intended audience are [unknown].",
+    "myRole": "Detailed authorship and collaboration are [unknown].",
+    "approach": "The documented workflow starts with a plant topic and production settings. A scene workspace supports reordering and editing, while local projects and exported packets preserve the working sequence.",
+    "engineering": "The local source uses Next.js and React with a Remotion composition layer. Provider configuration separates mock output from external generation services.",
+    "outcome": "A local application source and production workflow documentation exist. Successful end-to-end rendering and public release status are [unknown].",
+    "learned": "",
+    "evidence": "Local README, package configuration, and file structure reviewed on November 28, 2026. The checkout contains uncommitted work. Provider calls and paid rendering were not run, and no successful render is claimed.",
+    "sources": [
+      {
+        "label": "Local Chronoflora Studio source and README, reviewed November 28, 2026"
+      }
+    ],
+    "nextImprovements": [
+      "Verify one complete production packet and render.",
+      "Prepare a representative screenshot and a source-backed outcome statement."
+    ],
+    "openItems": [
+      "Detailed authorship and collaboration: [unknown].",
+      "Project dates, measured impact, and lessons learned: [unknown].",
+      "Current deployment and successful end-to-end rendering: [unknown]."
+    ]
+  },
+  {
+    "slug": "korwin-design-system",
+    "title": "Korwin Design System",
+    "category": "Design System",
+    "label": "Design System",
+    "type": "Web project",
+    "status": "Prototype",
+    "date": "Documented November 2026",
+    "summary": "A reference site for color, typography, spacing, and reusable interface components.",
+    "description": "Korwin Design System presents visual foundations alongside working button, input, and card examples.",
+    "url": "https://korwindesignsystem.vercel.app/",
+    "liveUrl": "https://korwindesignsystem.vercel.app/",
+    "screenshotAlt": "Korwin Design System application interface.",
+    "screenshotCaptions": [
+      "Korwin Design System. Captured November 28, 2026. Interface copy is source material, not an independent verification of its claims."
+    ],
+    "role": [
+      "[unknown]"
+    ],
+    "stack": [
+      "React 18",
+      "TypeScript",
+      "Vite 6.3.5"
+    ],
+    "focus": [
+      "Visual foundations",
+      "Component examples",
+      "Design documentation"
+    ],
+    "overview": "Korwin Design System presents visual foundations alongside working button, input, and card examples.",
+    "problem": "The original problem statement and intended audience are [unknown].",
+    "myRole": "Detailed authorship and collaboration are [unknown].",
+    "approach": "The reference separates base colors from semantic colors, which describe interface purposes such as text and actions. Component examples and code snippets connect those foundations to implementation.",
+    "engineering": "The reviewed source uses React 18, TypeScript, Vite 6.3.5, and Motion. Heavier component sections load on demand.",
+    "outcome": "A source-backed design system reference is available for review. Adoption and production use are [unknown].",
+    "learned": "",
+    "nextImprovements": [
+      "Verify contrast and keyboard behavior before making accessibility claims.",
+      "Document one interface built from the system."
+    ],
+    "evidence": "Source reviewed on November 28, 2026. Accessibility compliance and performance claims displayed by the source application have not been independently verified.",
+    "sources": [
+      {
+        "label": "Reviewed source",
+        "url": "https://github.com/austncarsn/korwin-design-system/tree/80ca9ee9c56f46790996e4e63dbed80205e1b856"
+      }
+    ],
+    "openItems": [
+      "Detailed authorship and collaboration: [unknown].",
+      "Project dates, measured impact, and lessons learned: [unknown]."
+    ]
+  },
+  {
+    "slug": "color-rodeo",
+    "title": "Color Rodeo",
+    "category": "Color Tool",
+    "label": "Color Tool",
+    "type": "Web project",
+    "status": "Prototype",
+    "date": "Documented November 2026",
+    "summary": "A palette workspace organized around input, generation, evaluation, and export.",
+    "description": "Color Rodeo groups palette creation and refinement into a browser interface with saved palettes, color inspection, and contrast tools.",
+    "url": "https://color-rodeo.vercel.app/",
+    "liveUrl": "https://color-rodeo.vercel.app/",
+    "screenshotAlt": "Color Rodeo application interface.",
+    "screenshotCaptions": [
+      "Color Rodeo. Captured November 28, 2026. Interface copy is source material, not an independent verification of its claims."
+    ],
+    "role": [
+      "[unknown]"
+    ],
+    "stack": [
+      "React 18",
+      "TypeScript",
+      "Vite 6.3.5"
+    ],
+    "focus": [
+      "Palette editing",
+      "Contrast evaluation",
+      "Export workflow"
+    ],
+    "overview": "Color Rodeo groups palette creation and refinement into a browser interface with saved palettes, color inspection, and contrast tools.",
+    "problem": "The original problem statement and intended audience are [unknown].",
+    "myRole": "Detailed authorship and collaboration are [unknown].",
+    "approach": "The source follows four workflow steps: Input, Generate, Evaluate, and Export. Saved palettes persist in browser storage, while the current palette supports undo and redo.",
+    "engineering": "React and TypeScript components separate palette generation, contrast evaluation, adjustments, and export. State hooks manage saved palettes and editing history.",
+    "outcome": "The source contains an integrated palette workflow. Export compatibility and numerical color calculations remain [unknown] until tested.",
+    "learned": "",
+    "nextImprovements": [
+      "Record a complete palette creation and export example.",
+      "Verify contrast results against reference calculations."
+    ],
+    "evidence": "Source reviewed on November 28, 2026. Contrast calculations, exports, and persistence were not functionally retested for this portfolio entry.",
+    "sources": [
+      {
+        "label": "Reviewed source",
+        "url": "https://github.com/austncarsn/color_rodeo/tree/07d202df48cadd66ec697bcaf25a60be35eac84e"
+      }
+    ],
+    "openItems": [
+      "Detailed authorship and collaboration: [unknown].",
+      "Project dates, measured impact, and lessons learned: [unknown]."
+    ]
+  },
+  {
+    "slug": "floral-design-system",
+    "title": "Floral Design System",
+    "category": "SVG Collection",
+    "label": "SVG Collection",
+    "type": "Web project",
+    "status": "Prototype",
+    "date": "Documented November 2026",
+    "summary": "A browsable collection of floral and stem designs with edition and category controls.",
+    "description": "Floral Design System separates a 2025 archive from a 2026 collection setup. It combines visual browsing with category and edition filters.",
+    "url": "https://floral-design-svg.vercel.app/",
+    "liveUrl": "https://floral-design-svg.vercel.app/",
+    "screenshotAlt": "Floral Design System application interface.",
+    "screenshotCaptions": [
+      "Floral Design System. Captured November 28, 2026. Interface copy is source material, not an independent verification of its claims."
+    ],
+    "role": [
+      "[unknown]"
+    ],
+    "stack": [
+      "React 18",
+      "TypeScript",
+      "Vite 6.3.5"
+    ],
+    "focus": [
+      "SVG browsing",
+      "Collection organization",
+      "Edition filtering"
+    ],
+    "overview": "Floral Design System separates a 2025 archive from a 2026 collection setup. It combines visual browsing with category and edition filters.",
+    "problem": "The original problem statement and intended audience are [unknown].",
+    "myRole": "Detailed authorship and collaboration are [unknown].",
+    "approach": "Collection data drives the gallery, filter counts, and selection state. Color controls and clipboard actions sit alongside the collection.",
+    "engineering": "The React and TypeScript source keeps design records and filtering logic in a shared data module. Mobile navigation includes Escape dismissal and page scroll management.",
+    "outcome": "The source provides a collection interface and preserves the earlier archive. The completeness of the 2026 collection is [unknown].",
+    "learned": "",
+    "nextImprovements": [
+      "Confirm collection completeness and asset permissions.",
+      "Test downloaded SVG files in the intended design applications."
+    ],
+    "evidence": "Source reviewed on November 28, 2026. Asset originality, redistribution permissions, and download fidelity are [unknown].",
+    "sources": [
+      {
+        "label": "Reviewed source",
+        "url": "https://github.com/austncarsn/floral-design-svg/tree/3921e2224342c6f79efe603dd6f219af302fe938"
+      }
+    ],
+    "openItems": [
+      "Detailed authorship and collaboration: [unknown].",
+      "Project dates, measured impact, and lessons learned: [unknown]."
+    ]
+  },
+  {
+    "slug": "biology-virtual-textbook",
+    "title": "Cell Biology",
+    "category": "Learning Interface",
+    "label": "Learning Interface",
+    "type": "Web project",
+    "status": "Prototype",
+    "date": "Documented November 2026",
+    "summary": "An interactive textbook interface connecting cell illustrations, glossary terms, and downloadable figures.",
+    "description": "Cell Biology organizes a visual reference into overview, figures, glossary, and downloads. Plant, animal, and bacteria selections provide different browsing contexts.",
+    "url": "https://biology-virtual-textbook.vercel.app/",
+    "liveUrl": "https://biology-virtual-textbook.vercel.app/",
+    "screenshotAlt": "Cell Biology application interface.",
+    "screenshotCaptions": [
+      "Cell Biology. Captured November 28, 2026. Interface copy is source material, not an independent verification of its claims."
+    ],
+    "role": [
+      "[unknown]"
+    ],
+    "stack": [
+      "React 18",
+      "TypeScript",
+      "Vite 6.3.5"
+    ],
+    "focus": [
+      "Visual reference",
+      "Glossary navigation",
+      "Educational interface"
+    ],
+    "overview": "Cell Biology organizes a visual reference into overview, figures, glossary, and downloads. Plant, animal, and bacteria selections provide different browsing contexts.",
+    "problem": "The original problem statement and intended audience are [unknown].",
+    "myRole": "Detailed authorship and collaboration are [unknown].",
+    "approach": "A glossary term opens a definition panel. A figure opens a larger image view. The interface connects browsing and reference material without leaving the page.",
+    "engineering": "React and TypeScript coordinate organism selection, glossary state, and image overlays. The source includes a PDF generation utility.",
+    "outcome": "The reviewed source connects illustrations and definitions in one reference interface. Learning effectiveness and scientific review status are [unknown].",
+    "learned": "",
+    "nextImprovements": [
+      "Obtain subject review and confirm illustration sources.",
+      "Test glossary navigation and PDF output."
+    ],
+    "evidence": "Source reviewed on November 28, 2026. Scientific accuracy, illustration permissions, and educational effectiveness were not verified. This entry documents interface work.",
+    "sources": [
+      {
+        "label": "Reviewed source",
+        "url": "https://github.com/austncarsn/biology-virtual-textbook/tree/c0bf519d2346bd5bcdf9bc6b03b4e6d5cf90559c"
+      }
+    ],
+    "openItems": [
+      "Detailed authorship and collaboration: [unknown].",
+      "Project dates, measured impact, and lessons learned: [unknown]."
+    ]
+  },
+  {
+    "slug": "american-heritage-icons",
+    "title": "American Heritage Icon Library",
+    "category": "Icon System",
+    "label": "Icon System",
+    "type": "Web project",
+    "status": "Prototype",
+    "date": "Documented November 2026",
+    "summary": "A searchable icon reference spanning archival objects, regional motifs, buildings, and transport.",
+    "description": "American Heritage Icon Library presents reusable SVG icon components with names, categories, and descriptions.",
+    "url": "https://icon-library-delta.vercel.app/",
+    "liveUrl": "https://icon-library-delta.vercel.app/",
+    "screenshotAlt": "American Heritage Icon Library application interface.",
+    "screenshotCaptions": [
+      "American Heritage Icon Library. Captured November 28, 2026. Interface copy is source material, not an independent verification of its claims."
+    ],
+    "role": [
+      "[unknown]"
+    ],
+    "stack": [
+      "React 18",
+      "TypeScript",
+      "Vite 6.3.5"
+    ],
+    "focus": [
+      "Icon components",
+      "Search and categories",
+      "SVG reuse"
+    ],
+    "overview": "American Heritage Icon Library presents reusable SVG icon components with names, categories, and descriptions.",
+    "problem": "The original problem statement and intended audience are [unknown].",
+    "myRole": "Detailed authorship and collaboration are [unknown].",
+    "approach": "The source combines category browsing and search with controls for inspecting icons. Copy and download actions support reuse from the gallery.",
+    "engineering": "React and TypeScript render named icon components from a shared module. Radix-based controls support tabs and adjustments.",
+    "outcome": "The source provides an organized icon catalog. Adoption, licensing review, and export consistency are [unknown].",
+    "learned": "",
+    "nextImprovements": [
+      "Confirm icon authorship and licensing.",
+      "Review stroke consistency and exported SVG markup."
+    ],
+    "evidence": "Source reviewed on November 28, 2026. Icon counts, export behavior, and rights clearance were not independently verified.",
+    "sources": [
+      {
+        "label": "Reviewed source",
+        "url": "https://github.com/austncarsn/icon-library/tree/c6db6fdf8de14c145b709892251a620f38ebb1d0"
+      }
+    ],
+    "openItems": [
+      "Detailed authorship and collaboration: [unknown].",
+      "Project dates, measured impact, and lessons learned: [unknown]."
+    ]
+  },
+  {
+    "slug": "scroll-animation-library",
+    "title": "Scroll-Driven Animation Library",
+    "category": "Motion Study",
+    "label": "Motion Study",
+    "type": "Web project",
+    "status": "Prototype",
+    "date": "Documented November 2026",
+    "summary": "A collection of scrolling experiments covering parallax, reveals, stacked cards, and changing layouts.",
+    "description": "The library groups motion patterns into individually navigable examples. The source credits Austin Carson as creator.",
+    "url": "https://scroll-animation-library.vercel.app/",
+    "liveUrl": "https://scroll-animation-library.vercel.app/",
+    "screenshotAlt": "Scroll-Driven Animation Library application interface.",
+    "screenshotCaptions": [
+      "Scroll-Driven Animation Library. Captured November 28, 2026. Interface copy is source material, not an independent verification of its claims."
+    ],
+    "role": [
+      "[unknown]"
+    ],
+    "stack": [
+      "React 18",
+      "TypeScript",
+      "Vite 6.3.5"
+    ],
+    "focus": [
+      "Motion patterns",
+      "Interactive examples",
+      "Scroll behavior"
+    ],
+    "overview": "The library groups motion patterns into individually navigable examples. The source credits Austin Carson as creator.",
+    "problem": "The original problem statement and intended audience are [unknown].",
+    "myRole": "Detailed authorship and collaboration are [unknown].",
+    "approach": "Each example has its own section. Examples include parallax grids, sticky navigation, clip-path reveals, and stacked cards.",
+    "engineering": "React loads example components on demand through Suspense. Motion connects scroll position to changes in layout and presentation.",
+    "outcome": "The source provides a motion reference collection. Accessibility conformance and cross-device performance are [unknown].",
+    "learned": "",
+    "nextImprovements": [
+      "Audit reduced-motion behavior and keyboard access.",
+      "Measure representative examples on mobile devices."
+    ],
+    "evidence": "Source reviewed on November 28, 2026. Accessibility and performance claims in the application are unverified. The portfolio does not repeat those claims as established outcomes.",
+    "sources": [
+      {
+        "label": "Reviewed source",
+        "url": "https://github.com/austncarsn/scroll-animation-library/tree/4905ed3a4e22dba94c5e64e81502b49669563227"
+      }
+    ],
+    "openItems": [
+      "Detailed authorship and collaboration: [unknown].",
+      "Project dates, measured impact, and lessons learned: [unknown]."
+    ]
+  },
+  {
+    "slug": "ai-vehicle-prompt-studio",
+    "title": "AI Vehicle Prompt Studio",
+    "category": "Prompt Tool",
+    "label": "Prompt Tool",
+    "type": "Web project",
+    "status": "Prototype",
+    "date": "Documented November 2026",
+    "summary": "A browser workspace for assembling vehicle scene prompts from configurable visual details.",
+    "description": "AI Vehicle Prompt Studio combines vehicle, setting, camera, lighting, and effects choices into text prompts.",
+    "url": "https://ai-prompt-studio-vehicles.vercel.app/",
+    "liveUrl": "https://ai-prompt-studio-vehicles.vercel.app/",
+    "screenshotAlt": "AI Vehicle Prompt Studio application interface.",
+    "screenshotCaptions": [
+      "AI Vehicle Prompt Studio. Captured November 28, 2026. Interface copy is source material, not an independent verification of its claims."
+    ],
+    "role": [
+      "[unknown]"
+    ],
+    "stack": [
+      "HTML",
+      "Alpine.js",
+      "Tailwind CSS"
+    ],
+    "focus": [
+      "Prompt composition",
+      "Presets",
+      "Creative workflow"
+    ],
+    "overview": "AI Vehicle Prompt Studio combines vehicle, setting, camera, lighting, and effects choices into text prompts.",
+    "problem": "The original problem statement and intended audience are [unknown].",
+    "myRole": "Detailed authorship and collaboration are [unknown].",
+    "approach": "The source offers configuration controls, prompt generation, saved presets, and recent prompt history. Presets and history use local browser storage.",
+    "engineering": "A single HTML file contains the application. Alpine.js handles interface state, with Tailwind CSS loaded from a content delivery network.",
+    "outcome": "The source implements prompt assembly and local preset storage. It does not establish a working video generation integration.",
+    "learned": "",
+    "nextImprovements": [
+      "Replace placeholder links in the application documentation.",
+      "Test preset persistence and clarify simulated actions."
+    ],
+    "evidence": "Source reviewed on November 28, 2026. The README contains placeholder links and describes simulated API sending. No external generation integration or output-quality claim has been verified.",
+    "sources": [
+      {
+        "label": "Reviewed source",
+        "url": "https://github.com/austncarsn/ai-prompt-studio-vehicles/tree/dca4c6e986bae3bf49950ead4d4ea9218073f82e"
+      }
+    ],
+    "openItems": [
+      "Detailed authorship and collaboration: [unknown].",
+      "Project dates, measured impact, and lessons learned: [unknown]."
+    ]
+  },
+  {
+    "slug": "accession-trainer",
+    "title": "Accession Trainer",
+    "category": "Native Learning Tool",
+    "label": "Native Learning Tool",
+    "type": "Native application",
+    "status": "In Progress",
+    "date": "Documented November 2026",
+    "summary": "A native reference and practice app with a procedure reader, code search, and guided recall.",
+    "description": "Accession Trainer organizes reference material and practice into a native application. The current procedure pilot separates Procedures, Codes, and Practice.",
+    "url": "/work/accession-trainer",
+    "role": [
+      "[unknown]"
+    ],
+    "stack": [
+      "SwiftUI",
+      "Swift",
+      "SwiftData"
+    ],
+    "focus": [
+      "Procedure navigation",
+      "Source preservation",
+      "Practice"
+    ],
+    "overview": "Accession Trainer organizes reference material and practice into a native application. The current procedure pilot separates Procedures, Codes, and Practice.",
+    "problem": "The current pilot addresses fragmented reference browsing by presenting a complete procedure with ordered steps and search that opens the matching step.",
+    "myRole": "Detailed authorship and collaboration are [unknown].",
+    "approach": "The procedure reader retains source references, separates actions into ordered steps, and leaves unresolved wording as questions. Search opens the complete procedure instead of an isolated fragment.",
+    "engineering": "The local SwiftUI project includes a new procedure presentation layer. Its pilot report records source-preservation checks and tests for ordering, search, and source coverage.",
+    "outcome": "A local procedure pilot and verification report exist. This is an interface and documentation project; clinical approval is [unknown].",
+    "learned": "",
+    "evidence": "Local project and pilot report reviewed on November 28, 2026. Historical build and test results were not rerun. Clinical records and procedure screenshots are excluded from this portfolio entry.",
+    "sources": [
+      {
+        "label": "Local project and procedure pilot report, reviewed November 28, 2026"
+      }
+    ],
+    "nextImprovements": [
+      "Complete the remaining navigation migration.",
+      "Complete VoiceOver, large-text, and physical-device checks."
+    ],
+    "openItems": [
+      "Detailed authorship and collaboration: [unknown].",
+      "Project dates, measured impact, and lessons learned: [unknown].",
+      "Publication-ready demonstration material: [unknown]."
+    ]
+  },
   {
     slug: "svg-converter",
     title: "VectorStudio",

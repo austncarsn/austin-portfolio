@@ -187,6 +187,7 @@ function ProjectPage() {
     {images[0] && <figure className={`case-hero ${project.screenshotLayouts?.[0] === 'portrait' ? 'portrait' : ''}`}><img src={images[0]} alt={project.screenshotAlt || `${project.title} interface`} /><figcaption>{text(project.screenshotCaptions?.[0] || `${project.title}. Project image from the portfolio archive.`)}</figcaption></figure>}
     <div className="case-body">
       <aside className="case-facts" aria-label="Project details"><dl>
+        {project.evidence && <><dt>Documentation</dt><dd>Pending review</dd></>}
         <dt>Role</dt><dd>{project.role?.join(', ') || '[unknown]'}</dd>
         <dt>Tools</dt><dd>{project.stack?.join(', ') || '[unknown]'}</dd>
         {project.focus?.length && <><dt>Focus</dt><dd>{project.focus.join(', ')}</dd></>}
@@ -201,7 +202,10 @@ function ProjectPage() {
         {project.keyDecisions?.length && <section className="case-section"><h2>Key decisions</h2><ul>{project.keyDecisions.map(decision => <li key={decision}>{text(decision)}</li>)}</ul></section>}
         <TextSection heading="Outcome" copy={project.outcome} />
         <TextSection heading="Learning" copy={project.learned} />
+        <TextSection heading="Evidence" copy={project.evidence} />
+        {project.sources?.length && <section className="case-section"><h2>Sources</h2><ul>{project.sources.map(source => <li key={source.label}>{source.url ? <a className="text-link" href={source.url} target="_blank" rel="noopener noreferrer">{source.label}<span className="visually-hidden"> in a new tab</span></a> : source.label}</li>)}</ul></section>}
         {project.nextImprovements?.length && <section className="case-section"><h2>Next improvements</h2><ul>{project.nextImprovements.map(item => <li key={item}>{text(item)}</li>)}</ul></section>}
+        {project.openItems?.length && <section className="case-section"><h2>Open Items</h2><ul>{project.openItems.map(item => <li key={item}>{text(item)}</li>)}</ul></section>}
       </div>
     </div>
     {images.length > 1 && <section className="case-gallery" aria-label="Additional project images">{images.slice(1).map((image, index) => <figure key={image} className={project.screenshotLayouts?.[index + 1] === 'portrait' ? 'portrait' : ''}><img src={image} alt={text(project.screenshotCaptions?.[index + 1] || `${project.title}, additional view ${index + 2}`)} loading="lazy" /><figcaption>{text(project.screenshotCaptions?.[index + 1] || `${project.title}, view ${index + 2}`)}</figcaption></figure>)}</section>}

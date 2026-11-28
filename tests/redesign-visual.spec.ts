@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { projects } from '../src/data/projects';
 
 for (const width of [375, 768, 1440]) {
   for (const colorScheme of ['light', 'dark'] as const) {
@@ -25,10 +26,24 @@ for (const width of [375, 768, 1440]) {
       const screenshotPath = testInfo.outputPath(`homepage-${width}-${colorScheme}.png`);
       await page.screenshot({ path: screenshotPath, fullPage: true });
       await testInfo.attach(`homepage-${width}-${colorScheme}`, { path: screenshotPath, contentType: 'image/png' });
-      for (const route of ['/work/promptvault', '/shop/lady-portrait', '/contact']) {
+      for (const route of ['/work/promptvault', '/shop/lady-portrait', '/contact', ...projects.filter(project => project.evidence).map(project => `/work/${project.slug}`)]) {
         await page.goto(route);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        if (route === '/work/korwin-design-system') {
+          if (width === 375) {
+            const labelsOverlap = await page.locator('.case-facts dt').evaluateAll(labels => labels.some(label => {
+              const range = document.createRange();
+              range.selectNodeContents(label);
+              return range.getBoundingClientRect().right > label.nextElementSibling!.getBoundingClientRect().left;
+            }));
+            expect(labelsOverlap).toBe(false);
+          }
+          for (const image of await page.locator('main img').all()) {
+            await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+          }
+          await page.screenshot({ path: testInfo.outputPath(`case-study-${width}-${colorScheme}.png`), fullPage: true });
+        }
       }
     });
   }

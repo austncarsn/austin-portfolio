@@ -1,6 +1,6 @@
 # Portfolio and Integrated Storefront Redesign Brief
 
-The confirmed direction is a portfolio with an integrated storefront. The recovered portfolio contains 13 project records, and the separate storefront contains eight showcase pieces. VectorStudio is added as the fourteenth project after the user identified its current application. The approved editorial direction is implemented on the preview branch while the live domain continues to display maintenance.
+The confirmed direction is a portfolio with an integrated storefront. The recovered portfolio contains 13 project records, and the separate storefront contains eight showcase pieces. VectorStudio and nine further source-based records bring the preview to 23 projects. See `docs/projects/README.md` for the new documentation and review limits. The approved editorial direction is implemented on the preview branch while the live domain continues to display maintenance.
 
 ## Prerequisites
 
@@ -19,7 +19,7 @@ The approved homepage order is intro, work, shop, about, contact. Preserve exist
 | Route | Purpose | Existing material | Proposed placement |
 | --- | --- | --- | --- |
 | `/` | Introduction and selected work | Hero, project collection, AI systems, footer | Primary entry |
-| `/work` | Full portfolio index | 13 project records | Primary navigation |
+| `/work` | Full portfolio index | 23 project records | Primary navigation |
 | `/work/:projectId` | Individual case study | Existing project routes and screenshots | Linked from project index |
 | `/about` | Background, role, and working approach | Confirmed biography content required | Primary navigation |
 | `/shop` | Integrated storefront catalog | Eight pieces from The Accents | Primary navigation |
@@ -101,7 +101,7 @@ The current bio remains a placeholder. Final copy should contain two or three sh
 - Confirmed portfolio with integrated storefront direction: complete.
 - Portfolio and storefront source inventory: complete.
 - Approved page structure and inquiry-only shop: complete.
-- Editorial homepage, 14 project pages, and eight piece pages: pending review.
+- Editorial homepage, 23 project pages, and eight piece pages: pending review.
 - Node.js 24 configuration: complete.
 
 ## Open Items

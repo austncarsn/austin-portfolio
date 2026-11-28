@@ -23,6 +23,14 @@ for (const project of projects) {
     await expect(page.getByRole('heading', { name: 'Context', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Approach', exact: true })).toBeVisible();
     if (project.learned) await expect(page.getByRole('heading', { name: 'Learning', exact: true })).toBeVisible();
+    if (project.evidence) {
+      await expect(page.getByRole('heading', { name: 'Evidence', exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Open Items', exact: true })).toBeVisible();
+      await expect(page.getByText('Pending review', { exact: true })).toBeVisible();
+      for (const source of project.sources || []) {
+        if (source.url) await expect(page.getByRole('link', { name: source.label + ' in a new tab', exact: true })).toHaveAttribute('href', source.url);
+      }
+    }
     for (const image of await page.locator('main img').all()) {
       await image.scrollIntoViewIfNeeded();
       await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);

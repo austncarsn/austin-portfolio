@@ -186,7 +186,7 @@
     .detail-header h1 { font-size: 48px; overflow-wrap: anywhere; }
     .lead { font-size: 22px; }
     .case-body { grid-template-columns: 1fr; gap: 28px; padding: 42px 0; }
-    .case-facts dl { display: grid; grid-template-columns: 60px 1fr; gap: 14px 20px; max-width: none; border-bottom: 1px solid var(--rule); padding-bottom: 28px; }
+    .case-facts dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 14px 20px; max-width: none; border-bottom: 1px solid var(--rule); padding-bottom: 28px; }
     .case-facts dt, .case-facts dd { margin: 0; }
     .case-section h2 { font-size: 26px; }
     .case-gallery .portrait img { height: auto; max-height: 640px; }
