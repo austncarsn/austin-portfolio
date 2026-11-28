@@ -9,7 +9,7 @@ on:
 jobs:
   test:
     name: Install, typecheck, build, lint
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Setup Node
@@ -28,7 +28,7 @@ jobs:
   accessibility:
     name: Accessibility checks (pa11y)
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Setup Node

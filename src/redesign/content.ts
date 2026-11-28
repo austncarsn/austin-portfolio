@@ -4,8 +4,8 @@ import pieces from './pieces.json';
 export const CONTACT_EMAIL = 'austncarsn@gmail.com';
 export const BIO = 'Austin is a solo design engineer who documents prompts, React builds, and the decisions behind the work.';
 
-// Preview candidates from the supplied feedback. Final selection awaits confirmation.
-export const featuredSlugs = ['signal-arcade', 'promptvault', 'montana-civic-data'];
+// The user selected the current SVG converter. Companion projects remain review candidates.
+export const featuredSlugs = ['svg-converter', 'promptvault', 'montana-civic-data'];
 
 export function editorialText(value: string): string {
   return value.replace(/\s*[\u2013\u2014]\s*/g, '. ').replace(/\.\s*\./g, '.');

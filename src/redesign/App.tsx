@@ -107,7 +107,7 @@ function WorkSection({ standalone = false }: { standalone?: boolean }) {
   const featured = featuredSlugs.flatMap(slug => projects.find(project => project.slug === slug) || []);
   const remaining = projects.filter(project => !featuredSlugs.includes(project.slug));
   return <section id="work" className={`page-section ${standalone ? 'standalone-work' : ''}`} aria-labelledby="work-heading" tabIndex={-1}>
-    {standalone ? <div className="page-intro"><p className="eyebrow">Portfolio / 13 projects</p><h1 id="work-heading">Work</h1><p className="lead">Interfaces, prompts, and visual systems.</p></div>
+    {standalone ? <div className="page-intro"><p className="eyebrow">Portfolio / {projects.length} projects</p><h1 id="work-heading">Work</h1><p className="lead">Interfaces, prompts, and visual systems.</p></div>
       : <SectionHeading number="01" title="Work" detail="Interfaces, prompts, and visual systems." id="work-heading" />}
     {standalone && <h2 className="visually-hidden">Featured work</h2>}
     <div className="featured-grid">{featured.map((project, index) => <FeaturedProject key={project.slug} project={project} index={index} />)}</div>

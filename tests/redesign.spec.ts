@@ -22,7 +22,7 @@ for (const project of projects) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(project.title);
     await expect(page.getByRole('heading', { name: 'Context', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Approach', exact: true })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Learning', exact: true })).toBeVisible();
+    if (project.learned) await expect(page.getByRole('heading', { name: 'Learning', exact: true })).toBeVisible();
     for (const image of await page.locator('main img').all()) {
       await image.scrollIntoViewIfNeeded();
       await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);

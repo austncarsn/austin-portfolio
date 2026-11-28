@@ -1,6 +1,6 @@
 # Portfolio and Integrated Storefront Redesign Brief
 
-The confirmed direction is a portfolio with an integrated storefront. The recovered portfolio contains 13 project records, and the separate storefront contains eight showcase pieces. The approved editorial direction is implemented on the preview branch while the live domain continues to display maintenance.
+The confirmed direction is a portfolio with an integrated storefront. The recovered portfolio contains 13 project records, and the separate storefront contains eight showcase pieces. VectorStudio is added as the fourteenth project after the user identified its current application. The approved editorial direction is implemented on the preview branch while the live domain continues to display maintenance.
 
 ## Prerequisites
 
@@ -33,10 +33,11 @@ The storefront title `The Accents` comes from the existing catalog. Its continue
 
 ## Portfolio Inventory
 
-The following list contains all 13 project records found in `src/data/projects.ts`. Status values are copied from the source and are not verified statements of current availability. Every screenshot path returned by the source screenshot helper exists locally.
+The following list contains the original 13 records plus the newly identified VectorStudio project in `src/data/projects.ts`. Status values are copied from the source and are not verified statements of current availability. Every screenshot path returned by the source screenshot helper exists locally.
 
 | Project | Existing route | Source status |
 | --- | --- | --- |
+| VectorStudio | `/work/svg-converter` | In Progress |
 | Signal Arcade | `/work/signal-arcade` | Live |
 | Austin's Simple Syrup | `/work/simple-syrup-brand` | Prototype |
 | English Grammar | `/work/english-grammar-swift` | In Progress |
@@ -51,7 +52,7 @@ The following list contains all 13 project records found in `src/data/projects.t
 | REF/MAKE | `/work/refmake` | Live |
 | Cowboy 2050 Demo Shop | `/work/cowboy-2050` | Prototype |
 
-Signal Arcade, PromptVault, and Montana Civic Data are provisional featured projects from the supplied draft. The longer draft labels them as examples, while the shorter draft names them directly. Confirmation remains pending; no final selection is inferred. English Grammar, Austin's Simple Syrup, and REF/MAKE have the dedicated `problem`, `myRole`, `approach`, `outcome`, and `nextImprovements` fields populated. Other records may express similar information in different fields and require editorial review.
+VectorStudio leads the featured row after the user identified `https://image-svg-converter-phi.vercel.app/` as current work. PromptVault and Montana Civic Data remain the companion candidates from the draft. Signal Arcade remains in the full project list. English Grammar, Austin's Simple Syrup, and REF/MAKE have the dedicated `problem`, `myRole`, `approach`, `outcome`, and `nextImprovements` fields populated. Other records may express similar information in different fields and require editorial review.
 
 ## Storefront Integration
 
@@ -100,9 +101,9 @@ The current bio remains a placeholder. Final copy should contain two or three sh
 - Confirmed portfolio with integrated storefront direction: complete.
 - Portfolio and storefront source inventory: complete.
 - Approved page structure and inquiry-only shop: complete.
-- Editorial homepage, 13 project pages, and eight piece pages: pending review.
+- Editorial homepage, 14 project pages, and eight piece pages: pending review.
 - Node.js 24 configuration: complete.
 
 ## Open Items
 
-The final featured selection, biography, Obsidian image, and project copy remain pending review. Supporting evidence for historical claims and current availability of external projects remain [unknown]. Unsupported numerical claims are omitted from the new interface. Existing screenshots remain archive evidence. The reference pages retain their previous visual design. Production publication remains pending review.
+VectorStudio role details, problem statement, and lessons learned are [unknown]. The entry is based on the user-supplied URL, the observed interface, and source commit `54997df26ed1a366d1f53d656506ff7f182bbc51` from `austncarsn/image-svg-converter`. Conversion accuracy was not retested for the portfolio entry. The final featured selection, biography, Obsidian image, and project copy remain pending review. Supporting evidence for historical claims and current availability of external projects remain [unknown]. Unsupported numerical claims are omitted from the new interface. Existing screenshots remain archive evidence. The reference pages retain their previous visual design. Production publication remains pending review.
