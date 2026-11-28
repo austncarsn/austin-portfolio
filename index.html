@@ -1,35 +1,193 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Austin Carson's website is under maintenance." />
-    <meta name="color-scheme" content="light" />
-    <title>Under maintenance | Austin Carson</title>
-    <style>
-      html {
-        color: #000000;
-        background: #FFFFFF;
-        font-family: system-ui, sans-serif;
-      }
-      body {
-        margin: 0;
-      }
-      main {
-        box-sizing: border-box;
-        min-height: 100vh;
-        min-height: 100svh;
-        display: grid;
-        place-content: center;
-        padding: 1.5rem;
-        text-align: center;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>Under maintenance</h1>
-      <p>The website is being updated.</p>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Draft structure for Austin Carson's portfolio and integrated storefront.">
+  <title>Austin Carson | Structure preview</title>
+  <style>
+    html { color: #000000; background: #FFFFFF; font: 100%/1.6 system-ui, sans-serif; }
+    body { margin: 0; }
+    * { box-sizing: border-box; }
+    .page { width: min(100% - 3rem, 68rem); margin-inline: auto; }
+    a { color: inherit; text-underline-offset: 0.2em; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid #000000; outline-offset: 5px; }
+    .skip-link { position: absolute; top: -5rem; left: 1.5rem; padding: 0.5rem; background: #FFFFFF; }
+    .skip-link:focus { top: 0.5rem; }
+    header { padding-block: 2rem; border-bottom: 1px solid #000000; }
+    header p { margin: 0 0 1rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
+    main > section { padding-block: 3rem; border-bottom: 1px solid #000000; scroll-margin-top: 1rem; }
+    h1, h2, h3 { line-height: 1.25; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 1rem; }
+    h2 { font-size: 1.75rem; margin: 0 0 1rem; }
+    h3 { font-size: 1.125rem; margin: 1rem 0 0.5rem; }
+    p { max-width: 65ch; }
+    .intro { max-width: 48rem; }
+    .intro p { font-size: 1.25rem; }
+    details { border-top: 1px solid #000000; }
+    details:last-child { border-bottom: 1px solid #000000; }
+    summary { padding-block: 1rem; cursor: pointer; }
+    summary > span:first-child { font-weight: 600; }
+    .category { display: inline-block; margin-left: 1rem; font-size: 0.875rem; }
+    .project-detail { padding-bottom: 1.5rem; }
+    .project-detail img { display: block; max-width: 100%; height: auto; max-height: 28rem; object-fit: contain; object-position: left; }
+    .shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 2rem; margin-top: 2rem; }
+    .piece img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+    .image-pending { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid #000000; }
+    .piece p { margin-block: 0.5rem; }
+    footer { padding-block: 2rem; }
+    @media (max-width: 46rem) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 30rem) {
+      .page { width: min(100% - 2rem, 68rem); }
+      .shop-grid { grid-template-columns: 1fr; }
+      .category { display: block; margin-left: 1.1rem; }
+      main > section { padding-block: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="page">
+    <header>
+      <p>Structure preview</p>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#work">Work</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <section id="home" aria-labelledby="site-title">
+        <div class="intro">
+          <h1 id="site-title">Austin Carson</h1>
+          <p>Design engineer working with interfaces, prompts, and visual systems.</p>
+          <p><a href="#work">Explore the work</a> or <a href="#shop">browse the studio collection</a>.</p>
+        </div>
+      </section>
+      <section id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Work</h2>
+        <p>Projects, tools, and visual studies. Open a project to view its summary and image.</p>
+        <details>
+      <summary><span>Signal Arcade</span><span class="category">AI Interface</span></summary>
+      <div class="project-detail"><img src="/project-screenshots/signal-arcade.png" alt="Signal Arcade project screenshot" loading="lazy" width="640" height="400"><p>An interactive flip phone and pinball cabinet study for playful, tactile AI interface behavior.</p></div>
+    </details>
+<details>
+      <summary><span>Austin&#x27;s Simple Syrup</span><span class="category">Brand System</span></summary>
+      <div class="project-detail"><img src="/assets/simple-syrup/packaging.png" alt="Austin&#x27;s Simple Syrup project screenshot" loading="lazy" width="640" height="400"><p>A small batch syrup brand identity, generated end to end with AI under art direction , a shrimp mark, vintage apothecary label, full carton dieline, and finished bottle render, anchored by original logo SVGs.</p></div>
+    </details>
+<details>
+      <summary><span>English Grammar</span><span class="category">Learning App</span></summary>
+      <div class="project-detail"><img src="/project-screenshots/english-grammar-home.webp" alt="English Grammar project screenshot" loading="lazy" width="640" height="400"><p>A native SwiftUI grammar course that turns structured lessons into flashcards, practice, review, and durable mastery progress.</p></div>
+    </details>
+<details>
+      <summary><span>PromptVault</span><span class="category">Prompt System</span></summary>
+      <div class="project-detail"><img src="/project-screenshots/promptvault.png" alt="PromptVault project screenshot" loading="lazy" width="640" height="400"><p>An AI workflow system for organizing reusable prompts, design instructions, and model behavior patterns.</p></div>
+    </details>
+<details>
+      <summary><span>Montana Civic Data</span><span class="category">Data Site</span></summary>
+      <div class="project-detail"><img src="/project-screenshots/montana-civic-data.png" alt="Montana Civic Data project screenshot" loading="lazy" width="640" height="400"><p>A structured civic data interface focused on hierarchy, public information access, and regional content systems.</p></div>
+    </details>
+<details>
+      <summary><span>AI Text Sanitizer</span><span class="category">Tool</span></summary>
+      <div class="project-detail"><img src="/project-screenshots/ai-text-sanitizer-focused.png" alt="AI Text Sanitizer project screenshot" loading="lazy" width="640" height="400"><p>A browser-based AI utility for cleaning robotic phrasing into clearer, human-readable text.</p></div>
+    </details>
+<details>
+      <summary><span>Cookie Mike</span><span class="category">Web App</span></summary>
+      <div class="project-detail"><img src="/project-screenshots/cookie-mike.png" alt="Cookie Mike project screenshot" loading="lazy" width="640" height="400"><p>A personal dashboard with a custom interface system, utility panels, and product-grade visual structure.</p></div>
+    </details>
+<details>
+      <summary><span>Cameo Web</span><span class="category">Prototype</span></summary>
+      <div class="project-detail"><img src="/project-screenshots/cameo-web.png" alt="Cameo Web project screenshot" loading="lazy" width="640" height="400"><p>A web prototype for testing component structure and interaction direction.</p></div>
+    </details>
+<details>
+      <summary><span>Alien Baby</span><span class="category">Design System</span></summary>
+      <div class="project-detail"><img src="/project-screenshots/alienbaby.png" alt="Alien Baby project screenshot" loading="lazy" width="640" height="400"><p>An experimental design system prototype for synthetic minimalism and AI interface patterns.</p></div>
+    </details>
+<details>
+      <summary><span>The Ironic Precision</span><span class="category">Design System</span></summary>
+      <div class="project-detail"><img src="/project-screenshots/the-ironic-precision.png" alt="The Ironic Precision project screenshot" loading="lazy" width="640" height="400"><p>A dark editorial design system exploring Swiss grid precision, restraint, and playful subversion.</p></div>
+    </details>
+<details>
+      <summary><span>East Texas Heritage</span><span class="category">Archive</span></summary>
+      <div class="project-detail"><img src="/project-screenshots/east-texas-heritage.png" alt="East Texas Heritage project screenshot" loading="lazy" width="640" height="400"><p>A regional history site for East Texas records, imagery, and local stories.</p></div>
+    </details>
+<details>
+      <summary><span>REF/MAKE</span><span class="category">Guide</span></summary>
+      <div class="project-detail"><img src="/project-screenshots/refmake.png" alt="REF/MAKE project screenshot" loading="lazy" width="640" height="400"><p>A live reference guide for designers using Figma Make. It organizes prompt patterns, setup rules, common mistakes, and reusable examples into a structured system that is easier to scan than a long chat history or scattered notes.</p></div>
+    </details>
+<details>
+      <summary><span>Cowboy 2050 Demo Shop</span><span class="category">Brand Experience</span></summary>
+      <div class="project-detail"><img src="/project-screenshots/cowboy-2050-hero.png" alt="Cowboy 2050 Demo Shop project screenshot" loading="lazy" width="640" height="400"><p>A themed demo shop blending western archive references with future retail.</p></div>
+    </details>
+      </section>
+      <section id="shop" aria-labelledby="shop-title">
+        <h2 id="shop-title">The Accents</h2>
+        <p>Studio showcase. Browse the collection and inquire about a piece.</p>
+        <div class="shop-grid"><article class="piece">
+      <img src="/storefront/lady-portrait.webp" alt="Lady portrait studio study" loading="lazy" width="320" height="320">
+      <h3>Lady portrait</h3>
+      <p>Portrait / Studio showcase</p>
+      <a href="mailto:austncarsn@gmail.com?subject=Inquiry%20about%20The%20Accents%3A%20Lady%20portrait">Inquire about Lady portrait</a>
+    </article>
+<article class="piece">
+      <img src="/storefront/floral-relief.webp" alt="Tulip relief studio study" loading="lazy" width="320" height="320">
+      <h3>Tulip relief</h3>
+      <p>Floral / Studio showcase</p>
+      <a href="mailto:austncarsn@gmail.com?subject=Inquiry%20about%20The%20Accents%3A%20Tulip%20relief">Inquire about Tulip relief</a>
+    </article>
+<article class="piece">
+      <img src="/storefront/classical-bust.webp" alt="Classical bust studio study" loading="lazy" width="320" height="320">
+      <h3>Classical bust</h3>
+      <p>Portrait / Studio showcase</p>
+      <a href="mailto:austncarsn@gmail.com?subject=Inquiry%20about%20The%20Accents%3A%20Classical%20bust">Inquire about Classical bust</a>
+    </article>
+<article class="piece">
+      <img src="/storefront/chrome-frame.webp" alt="Chrome frame studio study" loading="lazy" width="320" height="320">
+      <h3>Chrome frame</h3>
+      <p>Ornamental / Studio showcase</p>
+      <a href="mailto:austncarsn@gmail.com?subject=Inquiry%20about%20The%20Accents%3A%20Chrome%20frame">Inquire about Chrome frame</a>
+    </article>
+<article class="piece">
+      <img src="/storefront/ornate-floral.webp" alt="Ornate floral studio study" loading="lazy" width="320" height="320">
+      <h3>Ornate floral</h3>
+      <p>Floral / Studio showcase</p>
+      <a href="mailto:austncarsn@gmail.com?subject=Inquiry%20about%20The%20Accents%3A%20Ornate%20floral">Inquire about Ornate floral</a>
+    </article>
+<article class="piece">
+      <div class="image-pending">Image pending review</div>
+      <h3>Obsidian profile</h3>
+      <p>Portrait / Studio showcase</p>
+      <a href="mailto:austncarsn@gmail.com?subject=Inquiry%20about%20The%20Accents%3A%20Obsidian%20profile">Inquire about Obsidian profile</a>
+    </article>
+<article class="piece">
+      <img src="/storefront/grecian-figure.webp" alt="Grecian figure studio study" loading="lazy" width="320" height="320">
+      <h3>Grecian figure</h3>
+      <p>Portrait / Studio showcase</p>
+      <a href="mailto:austncarsn@gmail.com?subject=Inquiry%20about%20The%20Accents%3A%20Grecian%20figure">Inquire about Grecian figure</a>
+    </article>
+<article class="piece">
+      <img src="/storefront/daisy-pin.webp" alt="Daisy pin studio study" loading="lazy" width="320" height="320">
+      <h3>Daisy pin</h3>
+      <p>Pins / Studio showcase</p>
+      <a href="mailto:austncarsn@gmail.com?subject=Inquiry%20about%20The%20Accents%3A%20Daisy%20pin">Inquire about Daisy pin</a>
+    </article></div>
+      </section>
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <p>Austin is a solo design engineer who documents prompts, React builds, and the decisions behind the work.</p>
+      </section>
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <p>For portfolio questions, collaboration, and studio inquiries:</p>
+        <p><a href="mailto:austncarsn@gmail.com">austncarsn@gmail.com</a></p>
+      </section>
     </main>
-  </body>
+    <footer><p>Draft content and page structure for review.</p></footer>
+  </div>
+</body>
 </html>
