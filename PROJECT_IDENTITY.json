@@ -1,0 +1,17 @@
+{
+  "siteName": "Austin Carson",
+  "primaryDomain": "austincarson.dev",
+  "projectName": "austincarson-dev-production",
+  "formerProjectName": "personal-website",
+  "projectId": "prj_0hBEDXuwHMl2ltqUiri7SaTf092y",
+  "teamSlug": "handoff-iq",
+  "teamId": "team_uyZfYX3TzGWcg7Ya6l8nQFDO",
+  "dashboardUrl": "https://vercel.com/handoff-iq/austincarson-dev-production",
+  "publicStatus": "under maintenance",
+  "activeVercelGitConnection": false,
+  "historicalRepository": "https://github.com/austncarsn/austin-portfolio",
+  "currentSource": "Recovered production files with isolated maintenance entry in this checkout",
+  "productionDeploymentId": "dpl_HsXtS41D3jrPEz91aHE9xzxTwYy3",
+  "deployedSourceCommit": "59b769f4808dde946a157da9be530250d7c3f105",
+  "recordDate": "2026-11-28"
+}

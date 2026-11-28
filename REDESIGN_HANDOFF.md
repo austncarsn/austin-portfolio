@@ -8,7 +8,9 @@ Use the authenticated Vercel account `austncarsn` with access to `handoff-iq`. U
 
 ## Production Identity
 
-The domain `austincarson.dev` belongs to project `personal-website`, project ID `prj_0hBEDXuwHMl2ltqUiri7SaTf092y`, team ID `team_uyZfYX3TzGWcg7Ya6l8nQFDO`.
+The domain `austincarson.dev` belongs to project `austincarson-dev-production`, project ID `prj_0hBEDXuwHMl2ltqUiri7SaTf092y`, team ID `team_uyZfYX3TzGWcg7Ya6l8nQFDO`. The project was formerly named `personal-website`. Its stable project ID did not change.
+
+Open [the production project dashboard](https://vercel.com/handoff-iq/austincarson-dev-production). This project is saved as a Vercel favorite. `PROJECT_IDENTITY.json` records the current name, domain, project ID, and team ID. The local `.vercel/project.json` links this redesign checkout to the same project.
 
 The previous production deployment is `dpl_DH8Top869FzteaNN5JZkGib5WsXA`, at `personal-website-l8bmij9aj-handoff-iq.vercel.app`. Vercel records source `cli`, repository `austncarsn/austin-portfolio`, branch `ci/add-github-actions`, and commit `e1a9dc5b1282373141954c4909963bd170165b5b`. The project has no active Git connection. The deployed source differs from that commit and from the original local working directory.
 
@@ -28,13 +30,16 @@ The local branch `backup/production-before-maintenance-2026-11-28` preserves the
 
 ## Redesign Procedure
 
-1. Create a new working branch from `maintenance/2026-11-28`.
-2. Review the preserved route definitions in `src/App.tsx` and content in `src/data/`.
-3. Implement the replacement entry and visual styles on the new branch.
-4. Reconnect the application entry only when the replacement interface is ready for review.
-5. Run `npm run lint`, `npm run typecheck`, and `npm run build`.
-6. Verify the replacement interface at desktop and mobile widths.
-7. Create and inspect a Vercel preview before promoting a redesign to production.
+1. Confirm the GitHub repository and branch that will hold the current recovered source. The historical repository is `austncarsn/austin-portfolio`, but its recorded commit does not match the recovered production source.
+2. Publish the preserved backup branch and current maintenance source to the confirmed repository. Verify that the remote files match this checkout before enabling automatic Vercel deployments.
+3. Connect the verified repository to project `prj_0hBEDXuwHMl2ltqUiri7SaTf092y` and select the intended production branch.
+4. Create a new working branch from `maintenance/2026-11-28`.
+5. Review the preserved route definitions in `src/App.tsx` and content in `src/data/`. Confirm the replacement page structure and the separate storefront's role before implementation.
+6. Implement the replacement entry and visual styles on the new branch.
+7. Reconnect the application entry only when the replacement interface is ready for review.
+8. Run `npm run lint`, `npm run typecheck`, and `npm run build`.
+9. Verify the replacement interface at desktop and mobile widths.
+10. Create and inspect a Vercel preview before promoting a redesign to production.
 
 ## Rollback Procedure
 
@@ -52,4 +57,4 @@ The local branch `backup/production-before-maintenance-2026-11-28` preserves the
 
 ## Open Items
 
-The redesign itself remains pending review. Deployment identifiers and final validation results are recorded in `../DEPLOYMENT_REPORT.md`.
+The authoritative GitHub repository and production branch remain [unknown]. The current source is local and Vercel has no active Git connection. The redesign itself remains pending review. Deployment identifiers and final validation results are recorded in `../DEPLOYMENT_REPORT.md`. Current Vercel organization details are recorded in `../VERCEL_PROJECT_REFERENCE.md`.
