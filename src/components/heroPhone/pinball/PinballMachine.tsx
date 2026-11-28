@@ -622,10 +622,10 @@ function CabinetCorners({ neon }: { neon: string }) {
   ] as const;
   return (
     <>
-      {corners.map((c, i) => (
+      {corners.map(({ rotate, ...position }, i) => (
         <div
           key={i}
-          style={{ position: "absolute", pointerEvents: "none", zIndex: 10, transform: `rotate(${c.rotate}deg)`, ...c }}
+          style={{ position: "absolute", pointerEvents: "none", zIndex: 10, transform: `rotate(${rotate}deg)`, ...position }}
           aria-hidden="true"
         >
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none">

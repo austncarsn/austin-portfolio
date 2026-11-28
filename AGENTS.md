@@ -24,7 +24,12 @@ Preserve the archive, catalog, gallery, and art object feeling. Preserve light a
 - Playwright for visual tests
 - Vercel config in `vercel.json`
 
-Main app entry:
+Redesign entry:
+- `src/redesign/main.tsx`
+- `src/redesign/App.tsx`
+- `src/redesign/styles.css`
+
+Preserved application:
 - `src/main.tsx`
 - `src/App.tsx`
 
@@ -51,7 +56,7 @@ Project data and case study content live in `src/data/projects.ts`.
 - Screenshot capture: `npm run screenshots`
 - Uncodixfy check: `npm run check:uncodixfy`
 
-Note: `npm test` is currently a placeholder. Use lint, typecheck, build, and visual tests for meaningful verification when possible.
+The preview branch runs `tests/redesign.spec.ts` with `npm test` and responsive review checks with `npm run test:visual`. Previous visual specifications and baselines remain preserved but are excluded from the active test configuration.
 
 ## Design System Rules
 

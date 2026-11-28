@@ -1,6 +1,6 @@
 # Portfolio and Integrated Storefront Redesign Brief
 
-The confirmed direction is a portfolio with an integrated storefront. The recovered portfolio contains 13 project records, and the separate storefront contains eight showcase pieces. This brief organizes those existing materials for review while the live domain continues to display maintenance.
+The confirmed direction is a portfolio with an integrated storefront. The recovered portfolio contains 13 project records, and the separate storefront contains eight showcase pieces. The approved editorial direction is implemented on the preview branch while the live domain continues to display maintenance.
 
 ## Prerequisites
 
@@ -10,11 +10,11 @@ Use `austncarsn/austin-portfolio` as the source repository and `production` as t
 
 The portfolio remains the primary purpose. The storefront belongs within the same site navigation. The eight existing pieces have `showcase` status and `null` prices in the source catalog, so the first storefront version should present work and support inquiries.
 
-Payment readiness is [unknown]. The source includes an optional Stripe checkout path, but no payment flow has been verified. The current inquiry fallback returns inquiry details without sending or storing them. For example, its returned reference does not establish that a studio inquiry was delivered.
+The approved shop uses text inquiry links only. Cart, bag, and checkout are excluded from this release. Every inquiry opens an email draft addressed to `austncarsn@gmail.com`; opening a draft does not send a message.
 
 ## Proposed Page Structure
 
-This structure is pending review. Preserve all existing route definitions and content while building replacements on a separate branch.
+The approved homepage order is intro, work, shop, about, contact. Preserve existing routes and content on the separate preview branch. The reference routes retain their original interface in a separately loaded archive application.
 
 | Route | Purpose | Existing material | Proposed placement |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ This structure is pending review. Preserve all existing route definitions and co
 | `/workbench` | Interface experiments | Existing Workbench page | Secondary navigation |
 | `/history` | Previous website versions | Existing SiteHistory page | Secondary navigation |
 
-The storefront title `The Accents` comes from the existing catalog. Its continued use remains pending review. The proposed About and Contact routes are additions, not replacements for existing project URLs.
+The storefront title `The Accents` comes from the existing catalog. Its continued use is approved. The proposed About and Contact routes are additions, not replacements for existing project URLs.
 
 ## Portfolio Inventory
 
@@ -51,7 +51,7 @@ The following list contains all 13 project records found in `src/data/projects.t
 | REF/MAKE | `/work/refmake` | Live |
 | Cowboy 2050 Demo Shop | `/work/cowboy-2050` | Prototype |
 
-Choose featured projects after reviewing their evidence and relevance. English Grammar, Austin's Simple Syrup, and REF/MAKE have the dedicated `problem`, `myRole`, `approach`, `outcome`, and `nextImprovements` fields populated. Other records may express similar information in different fields and require editorial review.
+Signal Arcade, PromptVault, and Montana Civic Data are provisional featured projects from the supplied draft. The longer draft labels them as examples, while the shorter draft names them directly. Confirmation remains pending; no final selection is inferred. English Grammar, Austin's Simple Syrup, and REF/MAKE have the dedicated `problem`, `myRole`, `approach`, `outcome`, and `nextImprovements` fields populated. Other records may express similar information in different fields and require editorial review.
 
 ## Storefront Integration
 
@@ -59,7 +59,7 @@ Keep the existing Vite and React project as the production application. Port the
 
 Use the existing piece names, descriptions, and images as review material. Verify the correspondence between each image and its description before release. For example, `obsidian-profile` currently references `/assets/tulip-relief.webp`; the intended pairing is [unknown].
 
-Use clear showcase and inquiry wording while prices and fulfillment remain [unknown]. Enable purchases only after prices, availability, fulfillment, and payment behavior have been verified. For example, a piece with a `null` price should not display a fabricated price or an enabled purchase action.
+Use clear showcase and inquiry wording while prices and fulfillment remain [unknown]. Do not enable purchases for this release. For example, a piece with a `null` price uses an inquiry link without a price or purchase action.
 
 ## Content Decisions
 
@@ -78,6 +78,10 @@ The following structured metrics require supporting evidence before republicatio
 
 Preserve these claims in the backup. Omit unsupported claims from new public copy until evidence is supplied or checked. For example, a project can explain its intended outcome without presenting an unverified usage percentage.
 
+The approved visual direction uses warm white `#F7F7F2`, charcoal `#242421`, generous whitespace, large project and piece imagery, and restrained interaction. Existing dark theme support remains available. The main application loads only `src/redesign/styles.css`; the original global styles load only on preserved reference routes and the Signal Arcade exhibit.
+
+The current bio remains a placeholder. Final copy should contain two or three short paragraphs. Copy, dates, and the final Obsidian image are [unknown]. The Obsidian placeholder remains because the supplied draft permits it and does not confirm removal.
+
 ## Implementation Procedure
 
 1. Finish the GitHub and Vercel source connection and verify the maintenance deployment from the `production` branch.
@@ -95,9 +99,10 @@ Preserve these claims in the backup. Omit unsupported claims from new public cop
 
 - Confirmed portfolio with integrated storefront direction: complete.
 - Portfolio and storefront source inventory: complete.
-- Proposed page structure and integration approach: pending review.
-- New visual system and redesigned preview: pending review; implementation [incomplete].
+- Approved page structure and inquiry-only shop: complete.
+- Editorial homepage, 13 project pages, and eight piece pages: pending review.
+- Node.js 24 configuration: complete.
 
 ## Open Items
 
-The final page structure, storefront title, featured projects, biography, and visual direction remain pending review. Prices, payment readiness, fulfillment details, and support for existing numerical claims remain [unknown]. The complete machine-readable source inventory is `site-content-inventory.json` beside this brief. The live domain remains on the maintenance entry until a redesigned release is reviewed.
+The final featured selection, biography, Obsidian image, and project copy remain pending review. Supporting evidence for historical claims and current availability of external projects remain [unknown]. Unsupported numerical claims are omitted from the new interface. Existing screenshots remain archive evidence. The reference pages retain their previous visual design. Production publication remains pending review.

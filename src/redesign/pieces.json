@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "lady-portrait",
+    "name": "Lady portrait",
+    "category": "Portrait",
+    "finish": "Ivory",
+    "image": "/storefront/lady-portrait.webp",
+    "alt": "An ivory standing figure in a beaded gold oval frame.",
+    "description": "A full-length draped figure sculpted in low ivory relief and set within an antique beaded oval bezel. Designed as the signature heirloom piece of The Accents."
+  },
+  {
+    "slug": "tulip-relief",
+    "name": "Tulip relief",
+    "category": "Floral",
+    "finish": "Pale blue & silver",
+    "image": "/storefront/floral-relief.webp",
+    "alt": "A pale blue tulip relief inside a silver beaded oval.",
+    "description": "A single spring tulip rendered in soft celadon-blue porcelain tone with twin leaves, framed by a finely beaded brushed-silver border."
+  },
+  {
+    "slug": "classical-bust",
+    "name": "Classical bust",
+    "category": "Portrait",
+    "finish": "Sage ivory",
+    "image": "/storefront/classical-bust.webp",
+    "alt": "A sage green cameo showing a classical face in right-facing profile.",
+    "description": "A quiet right-facing classical profile cast in tonal sage green with an understated raised rim that lets the sculptural shadow lines lead."
+  },
+  {
+    "slug": "chrome-frame",
+    "name": "Chrome frame",
+    "category": "Ornamental",
+    "finish": "Butter yellow & chrome",
+    "image": "/storefront/chrome-frame.webp",
+    "alt": "A butter yellow portrait cameo set in a polished chrome oval frame.",
+    "description": "Pairs a warm sunlit butter-yellow relief with a crisp mirror-polished chrome bezel, balancing classical form against modern industrial shine."
+  },
+  {
+    "slug": "ornate-floral",
+    "name": "Ornate floral",
+    "category": "Floral",
+    "finish": "Antique white",
+    "image": "/storefront/ornate-floral.webp",
+    "alt": "A cream stitched plaque with a carved geometric floral diamond motif.",
+    "description": "An embossed cream plaque featuring a symmetrical diamond botanical medallion, accented with fine perimeter saddle-stitching and a brushed metallic rim."
+  },
+  {
+    "slug": "obsidian-profile",
+    "name": "Obsidian profile",
+    "category": "Portrait",
+    "finish": "Obsidian bronze",
+    "image": null,
+    "alt": "A dark obsidian oval cameo with a carved classical profile facing left.",
+    "description": "A dramatic left-facing classical portrait cast in deep obsidian bronze with a twisted rope inner border, designed as the dark twin to Grecian figure."
+  },
+  {
+    "slug": "grecian-figure",
+    "name": "Grecian figure",
+    "category": "Portrait",
+    "finish": "Vintage tan",
+    "image": "/storefront/grecian-figure.webp",
+    "alt": "A warm tan portrait cameo with a carved left-facing profile and rope oval border.",
+    "description": "Sculpted in warm sandstone tan with soft matte highlights and a matching braided oval rim, echoing weathered Mediterranean relief carvings."
+  },
+  {
+    "slug": "daisy-pin",
+    "name": "Daisy pin",
+    "category": "Pins",
+    "finish": "Teal & ochre",
+    "image": "/storefront/daisy-pin.webp",
+    "alt": "Two sculpted matte daisy pins in teal and ochre with contrasting round centers.",
+    "description": "A playful duo of domed botanical pins in matte slate teal and warm ochre, crafted to wear solo on a lapel or layered as a contrasting pair."
+  }
+]
