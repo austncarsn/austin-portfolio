@@ -1,0 +1,508 @@
+{
+  "status": "source inventory; claims and external availability not reverified",
+  "projects": [
+    {
+      "slug": "signal-arcade",
+      "title": "Signal Arcade",
+      "category": "AI Interface",
+      "status": "Live",
+      "date": "May 2026",
+      "route": "/work/signal-arcade",
+      "summary": "An interactive flip phone and pinball cabinet study for playful, tactile AI interface behavior.",
+      "role": [
+        "Interaction design",
+        "Frontend build",
+        "Canvas game integration"
+      ],
+      "liveUrl": null,
+      "url": "/work/signal-arcade",
+      "metrics": [],
+      "missingCaseStudyFields": [
+        "myRole",
+        "nextImprovements"
+      ],
+      "screenshots": [
+        {
+          "path": "/project-screenshots/signal-arcade.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "slug": "simple-syrup-brand",
+      "title": "Austin's Simple Syrup",
+      "category": "Brand System",
+      "status": "Prototype",
+      "date": "May 2026",
+      "route": "/work/simple-syrup-brand",
+      "summary": "A small batch syrup brand identity, generated end to end with AI under art direction — a shrimp mark, vintage apothecary label, full carton dieline, and finished bottle render, anchored by original logo SVGs.",
+      "role": [
+        "AI art direction",
+        "Brand identity",
+        "Packaging design",
+        "Product render"
+      ],
+      "liveUrl": null,
+      "url": "/work/simple-syrup-brand",
+      "metrics": [],
+      "missingCaseStudyFields": [],
+      "screenshots": [
+        {
+          "path": "/assets/simple-syrup/packaging.png",
+          "exists": true
+        },
+        {
+          "path": "/assets/simple-syrup/label.png",
+          "exists": true
+        },
+        {
+          "path": "/assets/simple-syrup/bottle.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "slug": "english-grammar-swift",
+      "title": "English Grammar",
+      "category": "Learning App",
+      "status": "In Progress",
+      "date": "July 2026",
+      "route": "/work/english-grammar-swift",
+      "summary": "A native SwiftUI grammar course that turns structured lessons into flashcards, practice, review, and durable mastery progress.",
+      "role": [
+        "Product design",
+        "SwiftUI development",
+        "Learning system architecture"
+      ],
+      "liveUrl": null,
+      "url": "/work/english-grammar-swift",
+      "metrics": [],
+      "missingCaseStudyFields": [],
+      "screenshots": [
+        {
+          "path": "/project-screenshots/english-grammar-home.webp",
+          "exists": true
+        },
+        {
+          "path": "/project-screenshots/english-grammar-lesson.webp",
+          "exists": true
+        },
+        {
+          "path": "/project-screenshots/english-grammar-flashcards.webp",
+          "exists": true
+        },
+        {
+          "path": "/project-screenshots/english-grammar-prereq.webp",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "slug": "promptvault",
+      "title": "PromptVault",
+      "category": "Prompt System",
+      "status": "Live",
+      "date": "May 2026",
+      "route": "/work/promptvault",
+      "summary": "An AI workflow system for organizing reusable prompts, design instructions, and model behavior patterns.",
+      "role": [
+        "Prompt architecture",
+        "Interface design",
+        "Frontend build"
+      ],
+      "liveUrl": "https://figma-prompt-generator.vercel.app/",
+      "url": "https://figma-prompt-generator.vercel.app/",
+      "metrics": [
+        {
+          "label": "Average prompt reuse",
+          "value": "3.2 per session"
+        },
+        {
+          "label": "Copy-to-clipboard rate",
+          "value": "72%"
+        }
+      ],
+      "missingCaseStudyFields": [
+        "myRole",
+        "nextImprovements"
+      ],
+      "screenshots": [
+        {
+          "path": "/project-screenshots/promptvault.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "slug": "montana-civic-data",
+      "title": "Montana Civic Data",
+      "category": "Data Site",
+      "status": "Live",
+      "date": "May 2026",
+      "route": "/work/montana-civic-data",
+      "summary": "A structured civic data interface focused on hierarchy, public information access, and regional content systems.",
+      "role": [
+        "Data modeling",
+        "Information architecture",
+        "Frontend build"
+      ],
+      "liveUrl": "https://montana-civic-data.vercel.app/",
+      "url": "https://montana-civic-data.vercel.app/",
+      "metrics": [
+        {
+          "label": "Indexed places",
+          "value": "1,324"
+        },
+        {
+          "label": "Average session length",
+          "value": "3m 14s"
+        }
+      ],
+      "missingCaseStudyFields": [
+        "myRole",
+        "nextImprovements"
+      ],
+      "screenshots": [
+        {
+          "path": "/project-screenshots/montana-civic-data.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "slug": "ai-text-sanitizer",
+      "title": "AI Text Sanitizer",
+      "category": "Tool",
+      "status": "Prototype",
+      "date": "May 2026",
+      "route": "/work/ai-text-sanitizer",
+      "summary": "A browser-based AI utility for cleaning robotic phrasing into clearer, human-readable text.",
+      "role": [
+        "Tool design",
+        "Frontend build",
+        "Text workflow design"
+      ],
+      "liveUrl": null,
+      "url": "/html-projects/sanitizer.html",
+      "metrics": [],
+      "missingCaseStudyFields": [
+        "problem",
+        "myRole",
+        "nextImprovements"
+      ],
+      "screenshots": [
+        {
+          "path": "/project-screenshots/ai-text-sanitizer-focused.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "slug": "cookie-mike",
+      "title": "Cookie Mike",
+      "category": "Web App",
+      "status": "Live",
+      "date": "Jan 2026",
+      "route": "/work/cookie-mike",
+      "summary": "A personal dashboard with a custom interface system, utility panels, and product-grade visual structure.",
+      "role": [
+        "Frontend build",
+        "Interface design",
+        "Tool composition"
+      ],
+      "liveUrl": "https://mikethecookie.com/",
+      "url": "https://mikethecookie.com/",
+      "metrics": [],
+      "missingCaseStudyFields": [
+        "problem",
+        "myRole",
+        "nextImprovements"
+      ],
+      "screenshots": [
+        {
+          "path": "/project-screenshots/cookie-mike.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "slug": "cameo-web",
+      "title": "Cameo Web",
+      "category": "Prototype",
+      "status": "Live",
+      "date": "Oct 2025",
+      "route": "/work/cameo-web",
+      "summary": "A web prototype for testing component structure and interaction direction.",
+      "role": [
+        "Prototype design",
+        "Frontend build"
+      ],
+      "liveUrl": "https://cameo-web.vercel.app/",
+      "url": "https://cameo-web.vercel.app/",
+      "metrics": [],
+      "missingCaseStudyFields": [
+        "problem",
+        "myRole",
+        "nextImprovements"
+      ],
+      "screenshots": [
+        {
+          "path": "/project-screenshots/cameo-web.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "slug": "alienbaby",
+      "title": "Alien Baby",
+      "category": "Design System",
+      "status": "Live",
+      "date": "May 2026",
+      "route": "/work/alienbaby",
+      "summary": "An experimental design system prototype for synthetic minimalism and AI interface patterns.",
+      "role": [
+        "Design system direction",
+        "Interface design",
+        "Frontend build"
+      ],
+      "liveUrl": "https://template-alien-baby-experimental.vercel.app/",
+      "url": "https://template-alien-baby-experimental.vercel.app/",
+      "metrics": [
+        {
+          "label": "Component examples",
+          "value": "24"
+        },
+        {
+          "label": "Token variables",
+          "value": "48"
+        }
+      ],
+      "missingCaseStudyFields": [
+        "myRole",
+        "nextImprovements"
+      ],
+      "screenshots": [
+        {
+          "path": "/project-screenshots/alienbaby.png",
+          "exists": true
+        },
+        {
+          "path": "/project-screenshots/chatgpt-08-27-24-2026-05-17.png",
+          "exists": true
+        },
+        {
+          "path": "/project-screenshots/chatgpt-08-26-02-2026-05-17.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "slug": "the-ironic-precision",
+      "title": "The Ironic Precision",
+      "category": "Design System",
+      "status": "In Progress",
+      "date": "May 2026",
+      "route": "/work/the-ironic-precision",
+      "summary": "A dark editorial design system exploring Swiss grid precision, restraint, and playful subversion.",
+      "role": [
+        "Design system direction",
+        "Interface design",
+        "Frontend build"
+      ],
+      "liveUrl": null,
+      "url": "https://ai-language-design-study-6dimg23zb-handoff-iq.vercel.app/",
+      "metrics": [],
+      "missingCaseStudyFields": [
+        "problem",
+        "myRole",
+        "nextImprovements"
+      ],
+      "screenshots": [
+        {
+          "path": "/project-screenshots/the-ironic-precision.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "slug": "east-texas-heritage",
+      "title": "East Texas Heritage",
+      "category": "Archive",
+      "status": "Live",
+      "date": "Aug 2025",
+      "route": "/work/east-texas-heritage",
+      "summary": "A regional history site for East Texas records, imagery, and local stories.",
+      "role": [
+        "Content architecture",
+        "Frontend build",
+        "Editorial design"
+      ],
+      "liveUrl": "https://east-texas-heritage.vercel.app/",
+      "url": "https://east-texas-heritage.vercel.app/",
+      "metrics": [],
+      "missingCaseStudyFields": [
+        "problem",
+        "myRole",
+        "nextImprovements"
+      ],
+      "screenshots": [
+        {
+          "path": "/project-screenshots/east-texas-heritage.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "slug": "refmake",
+      "title": "REF/MAKE",
+      "category": "Guide",
+      "status": "Live",
+      "date": "2026",
+      "route": "/work/refmake",
+      "summary": "A live reference guide for designers using Figma Make. It organizes prompt patterns, setup rules, common mistakes, and reusable examples into a structured system that is easier to scan than a long chat history or scattered notes.",
+      "role": [
+        "Research synthesis",
+        "Prompt systems",
+        "Information architecture",
+        "Interface design",
+        "Frontend implementation"
+      ],
+      "liveUrl": "https://refmake.vercel.app/",
+      "url": "https://refmake.vercel.app/",
+      "metrics": [],
+      "missingCaseStudyFields": [],
+      "screenshots": [
+        {
+          "path": "/project-screenshots/refmake.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "slug": "cowboy-2050",
+      "title": "Cowboy 2050 Demo Shop",
+      "category": "Brand Experience",
+      "status": "Prototype",
+      "date": "May 2026",
+      "route": "/work/cowboy-2050",
+      "summary": "A themed demo shop blending western archive references with future retail.",
+      "role": [
+        "Brand experience",
+        "Frontend build",
+        "Motion design"
+      ],
+      "liveUrl": "https://cowboy-2050-demo-shop.vercel.app/",
+      "url": "/work/cowboy-2050",
+      "metrics": [],
+      "missingCaseStudyFields": [
+        "problem",
+        "myRole",
+        "nextImprovements"
+      ],
+      "screenshots": [
+        {
+          "path": "/project-screenshots/cowboy-2050-hero.png",
+          "exists": true
+        },
+        {
+          "path": "/project-screenshots/cowboy-2050-edit.png",
+          "exists": true
+        },
+        {
+          "path": "/project-screenshots/cowboy-2050-wanted.png",
+          "exists": true
+        },
+        {
+          "path": "/project-screenshots/cowboy-2050-visit.png",
+          "exists": true
+        }
+      ]
+    }
+  ],
+  "storefront": {
+    "shopName": "The Accents",
+    "email": "austincarsn@gmail.com",
+    "items": [
+      {
+        "id": "001",
+        "slug": "lady-portrait",
+        "name": "Lady portrait",
+        "category": "Portrait",
+        "status": "showcase",
+        "price": null,
+        "image": "/assets/lady-portrait.webp",
+        "imageExists": true
+      },
+      {
+        "id": "002",
+        "slug": "tulip-relief",
+        "name": "Tulip relief",
+        "category": "Floral",
+        "status": "showcase",
+        "price": null,
+        "image": "/assets/floral-relief.webp",
+        "imageExists": true
+      },
+      {
+        "id": "003",
+        "slug": "classical-bust",
+        "name": "Classical bust",
+        "category": "Portrait",
+        "status": "showcase",
+        "price": null,
+        "image": "/assets/classical-bust.webp",
+        "imageExists": true
+      },
+      {
+        "id": "004",
+        "slug": "chrome-frame",
+        "name": "Chrome frame",
+        "category": "Ornamental",
+        "status": "showcase",
+        "price": null,
+        "image": "/assets/chrome-frame.webp",
+        "imageExists": true
+      },
+      {
+        "id": "005",
+        "slug": "ornate-floral",
+        "name": "Ornate floral",
+        "category": "Floral",
+        "status": "showcase",
+        "price": null,
+        "image": "/assets/ornate-floral.webp",
+        "imageExists": true
+      },
+      {
+        "id": "006",
+        "slug": "obsidian-profile",
+        "name": "Obsidian profile",
+        "category": "Portrait",
+        "status": "showcase",
+        "price": null,
+        "image": "/assets/tulip-relief.webp",
+        "imageExists": true
+      },
+      {
+        "id": "007",
+        "slug": "grecian-figure",
+        "name": "Grecian figure",
+        "category": "Portrait",
+        "status": "showcase",
+        "price": null,
+        "image": "/assets/grecian-figure.webp",
+        "imageExists": true
+      },
+      {
+        "id": "008",
+        "slug": "daisy-pin",
+        "name": "Daisy pin",
+        "category": "Pins",
+        "status": "showcase",
+        "price": null,
+        "image": "/assets/daisy-pin.webp",
+        "imageExists": true
+      }
+    ]
+  }
+}

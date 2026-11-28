@@ -17,7 +17,7 @@ Install Node.js 24 and the dependencies recorded in `package-lock.json`. Use a V
 | Team ID | `team_uyZfYX3TzGWcg7Ya6l8nQFDO` |
 | Public domain | `austincarson.dev` |
 
-`PROJECT_IDENTITY.json` records the connection status. The earlier `main` and feature branches remain historical source. The backup branch `backup/production-before-maintenance-2026-11-28` preserves the recovered source before the maintenance entry.
+Vercel is connected to this repository and tracks `production` for production deployments. GitHub also uses `production` as its default branch. `PROJECT_IDENTITY.json` records the stable project identifiers. The earlier `main` and feature branches remain historical source. The backup branch `backup/production-before-maintenance-2026-11-28` preserves the recovered source before the maintenance entry.
 
 ## Local Procedure
 
@@ -45,4 +45,4 @@ The separate Next.js storefront remains in its original checkout and local backu
 
 ## Open Items
 
-Redesign priorities and the storefront's future role remain pending review. Existing content claims and external project availability require validation before republication. Legacy visual tests still target the former interface and do not run in the production source check workflow. The package permits newer Node.js versions than the Node.js 24 project setting; the prior Vercel build selected Node.js 26.13.1.
+The confirmed direction is a portfolio with an integrated storefront and shared contact address `austncarsn@gmail.com`. `docs/redesign/BRIEF.md` records the proposed structure and remaining decisions. Existing content claims and external project availability require validation before republication. Legacy visual tests still target the former interface and do not run in the production source check workflow. The package permits newer Node.js versions than the Node.js 24 project setting; the prior Vercel build selected Node.js 26.13.1.
