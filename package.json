@@ -1,0 +1,50 @@
+{
+  "name": "austin-portfolio",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/check-node-version.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/check-node-version.mjs",
+    "build": "tsc && vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "screenshots": "node scripts/capture-project-screenshots.mjs",
+    "check:uncodixfy": "sh scripts/check-uncodixfy.sh",
+    "prepreview": "node scripts/check-node-version.mjs",
+    "test": "echo '[placeholder] No tests configured yet — see AGENTS.md' && exit 0",
+    "test:visual": "playwright test tests/visual.spec.ts",
+    "test:visual:update": "playwright test tests/visual.spec.ts --update-snapshots",
+    "preview": "vite preview"
+  },
+  "engines": {
+    "node": ">=20.19.0 || >=22.12.0"
+  },
+  "dependencies": {
+    "framer-motion": "^11.0.0",
+    "lucide-react": "^1.17.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.14.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@typescript-eslint/eslint-plugin": "^8.60.0",
+    "@typescript-eslint/parser": "^8.60.0",
+    "@vitejs/plugin-react": "^6.0.2",
+    "autoprefixer": "^10.4.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.0",
+    "playwright": "^1.60.0",
+    "postcss": "^8.4.0",
+    "react-refresh": "0.17.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.2.0",
+    "vercel": "^56.2.1",
+    "vite": "^8.0.14"
+  }
+}

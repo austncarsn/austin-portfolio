@@ -1,0 +1,9 @@
+{
+  "deployment": "dpl_DH8Top869FzteaNN5JZkGib5WsXA",
+  "verified_files": 310,
+  "sources": {
+    "local verified": 257,
+    "Vercel": 53
+  },
+  "all_sha1_match": true
+}

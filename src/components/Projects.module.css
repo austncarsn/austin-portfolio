@@ -1,0 +1,894 @@
+/* ==========================================================================
+   1. Layout & Containers
+   ========================================================================== */
+.section {
+  background: var(--paper);
+  padding: clamp(2.6rem, 6vw, 5.2rem) clamp(1rem, 3vw, 2rem) clamp(3.5rem, 7vw, 6.5rem);
+}
+
+/* (Superseded catalog-era block removed — the design-system cascade at
+   the end of this file is authoritative.) */
+
+/* Unified selection treatment: clear state without turning controls into heavy blocks. */
+.filterButton,
+.viewAllLink {
+  border-color: var(--rule);
+  background: transparent;
+}
+
+.filterButton[data-active="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bone);
+}
+
+.filterButton:hover:not([data-active="true"]),
+.viewAllLink:hover,
+.viewAllLink:focus-visible {
+  background: var(--paper-2);
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+
+.container {
+  margin: 0 auto;
+  max-width: var(--container-max);
+}
+
+.header {
+  align-items: end;
+  border-bottom: 1px solid var(--rule-strong);
+  display: grid;
+  gap: clamp(1rem, 4vw, 2rem);
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin-bottom: clamp(1.25rem, 3vw, 2.2rem);
+  padding-bottom: clamp(1.2rem, 3vw, 1.9rem);
+}
+
+/* ==========================================================================
+   2. Shared Typography & Header Elements
+   ========================================================================== */
+.kicker,
+.filters,
+.cardTopline,
+.cardFooter,
+.archiveHeader,
+.cardRole,
+.cardTags span {
+  font-family: var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kicker {
+  color: var(--ink-3);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin: 0 0 0.55rem;
+}
+
+.heading {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.45rem, 5.6vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  margin: 0 0 clamp(0.7rem, 1.6vw, 1rem);
+}
+
+.count {
+  color: var(--ink-3);
+  font-family: var(--font-body);
+  font-size: 0.28em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-left: 0.45em;
+  vertical-align: super;
+}
+
+.intro {
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.25vw, 1.1rem);
+  line-height: 1.65;
+  margin: 0;
+  max-width: 46rem;
+}
+
+/* ==========================================================================
+   3. Buttons, Links & Filters
+   ========================================================================== */
+.viewAllLink {
+  align-items: center;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  color: var(--ink);
+  display: inline-flex;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  gap: 0.65rem;
+  letter-spacing: 0.08em;
+  min-height: 2.5rem;
+  padding: 0.55rem 0.8rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color 160ms var(--ease),
+    border-color 160ms var(--ease),
+    color 160ms var(--ease),
+    transform 160ms var(--ease);
+}
+
+.viewAllLink:hover,
+.viewAllLink:focus-visible {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  transform: translateY(-1px);
+}
+
+.viewAllLink:focus-visible,
+.filterButton:focus-visible,
+.cardLink:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.filters {
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  gap: 0 clamp(1.1rem, 2.4vw, 1.9rem);
+  margin: 0 0 clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.filterButton {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--ink-3);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  margin-bottom: -1px;
+  min-height: 2.35rem;
+  padding: 0.55rem 0.1rem;
+  text-transform: inherit;
+  transition:
+    border-color 160ms var(--ease),
+    color 160ms var(--ease);
+}
+
+.filterButton:hover {
+  color: var(--ink);
+}
+
+.filterButton[data-active="true"] {
+  border-bottom-color: var(--color-accent);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   4. Grids & Lists
+   ========================================================================== */
+.featuredGrid,
+.archiveGrid {
+  display: grid;
+  gap: clamp(1.05rem, 2vw, 1.65rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: stretch;
+}
+
+.featuredGrid {
+  grid-template-columns: 1fr;
+  gap: clamp(1.2rem, 2.4vw, 2rem);
+  margin-bottom: clamp(2.6rem, 5vw, 4.4rem);
+}
+
+.archiveGrid {
+  border-top: 1px solid var(--rule);
+  gap: 0;
+  grid-template-columns: 1fr;
+}
+
+.archive {
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(1.4rem, 3vw, 2rem);
+}
+
+.archiveHeader {
+  align-items: baseline;
+  color: var(--ink-3);
+  display: flex;
+  font-size: 0.72rem;
+  font-weight: 700;
+  justify-content: space-between;
+  margin-bottom: 1.05rem;
+}
+
+.archiveHeading {
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+  font-weight: 780;
+  letter-spacing: 0;
+  line-height: 1.08;
+  margin: 0;
+  text-transform: none;
+}
+
+.shelfWrapper {
+  padding: 0;
+}
+
+/* ==========================================================================
+   5. Base Card Styles
+   ========================================================================== */
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.cardLink {
+  background: var(--bone);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-height: inherit;
+  overflow: hidden;
+  padding: clamp(1.2rem, 2vw, 1.6rem);
+  text-decoration: none;
+  transition: border-color 160ms var(--ease);
+}
+
+.cardLink:hover,
+.cardLink:focus-visible {
+  background: var(--paper-2);
+  border-color: var(--ink-3);
+}
+
+/* Dark Mode Card Styles */
+:global(.dark) .cardLink {
+  background: var(--bone);
+  border-color: var(--border-strong);
+}
+
+:global(.dark) .cardLink:hover,
+:global(.dark) .cardLink:focus-visible {
+  background: var(--paper-2);
+  border-color: var(--border-strong);
+}
+
+/* Card Internal Layout */
+.cardTopline {
+  color: var(--ink-3);
+  display: flex;
+  font-size: 0.7rem;
+  font-weight: 700;
+  gap: 1rem;
+  justify-content: space-between;
+  line-height: 1.35;
+  margin-bottom: 1rem;
+  order: 1;
+}
+
+.cardIndex {
+  color: var(--ink-4);
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.7rem;
+}
+
+.cardTopline > span:last-child:not(:only-child) {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.4em;
+}
+
+.cardTopline > span:last-child:not(:only-child)::before {
+  background: currentColor;
+  border-radius: 1px;
+  content: "";
+  height: 0.36em;
+  opacity: 0.7;
+  width: 0.36em;
+}
+
+.cardBody {
+  display: grid;
+  flex-grow: 1;
+  gap: 0.95rem;
+  margin-bottom: clamp(1rem, 1.6vw, 1.35rem);
+  order: 3;
+}
+
+.cardCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  min-width: 0;
+}
+
+.cardTitle {
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  font-weight: 750;
+  letter-spacing: 0;
+  line-height: 1.08;
+}
+
+.cardRole {
+  color: var(--ink-3);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.cardSummary {
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.62;
+  max-width: 32rem;
+}
+
+.cardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.65rem;
+  margin-top: 0.15rem;
+}
+
+.cardTags span {
+  color: var(--ink-3);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.cardTags span + span::before {
+  color: var(--ink-4);
+  content: "/";
+  margin-right: 0.65rem;
+}
+
+.cardFooter {
+  align-items: center;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-3);
+  display: flex;
+  font-size: 0.72rem;
+  font-weight: 700;
+  justify-content: space-between;
+  margin-top: auto;
+  order: 4;
+  padding-top: 0.95rem;
+}
+
+.cardArrow {
+  color: var(--ink);
+  font-size: 0.9rem;
+  transition: transform 180ms var(--ease);
+}
+
+.cardLink:hover .cardArrow,
+.cardLink:focus-visible .cardArrow {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardArrow,
+  .cardLink:hover .cardArrow,
+  .cardLink:focus-visible .cardArrow {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   6. Media & Images
+   ========================================================================== */
+.cardMedia {
+  aspect-ratio: 16 / 10;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  display: block;
+  margin: 0 0 1.15rem;
+  order: 2;
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+
+.cardMediaPhone {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 1.25rem 0 !important;
+}
+
+.cardMedia img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  width: 100%;
+}
+
+
+
+.cardCollage {
+  background: var(--rule);
+  display: grid;
+  gap: 2px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1.15fr 1fr;
+  padding: 0;
+}
+
+:global(.dark) .cardCollage {
+  background: var(--paper-2);
+}
+
+.cardCollage img {
+  background: var(--bone);
+  object-position: center;
+}
+
+.cardCollage img:first-child {
+  grid-column: 1 / -1;
+  object-position: center top;
+}
+
+
+
+/* ==========================================================================
+   7. Featured Card Overrides
+   ========================================================================== */
+.featuredCard {
+  min-height: clamp(22rem, 25vw, 27rem);
+}
+
+.featuredCard .cardTitle {
+  font-size: clamp(1.65rem, 2.55vw, 2.35rem);
+}
+
+.featuredCard .cardMedia {
+  min-height: clamp(10.5rem, 13vw, 14rem);
+}
+
+.featuredCard:first-child .cardLink {
+  border-radius: 2px;
+}
+
+.featuredCard:first-child .cardTitle {
+  font-size: clamp(2.15rem, 3.5vw, 3.45rem);
+  letter-spacing: -0.02em;
+}
+
+.featuredCard:first-child .cardSummary {
+  font-size: clamp(1.02rem, 1.3vw, 1.14rem);
+  max-width: 38rem;
+}
+
+.featuredCard:first-child .cardMedia {
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   8. Archive Index List
+   The archive is a scannable table of records — number, title, role,
+   category, arrow — separated by hairlines, not a grid of mini-cards.
+   ========================================================================== */
+.archiveRow {
+  border-bottom: 1px solid var(--rule);
+  display: block;
+}
+
+.rowLink {
+  align-items: baseline;
+  color: inherit;
+  column-gap: clamp(1rem, 2.5vw, 2rem);
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto 1.2rem;
+  padding: clamp(0.85rem, 1.6vw, 1.15rem) 0.25rem;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease);
+}
+
+.rowLink:hover,
+.rowLink:focus-visible {
+  background: var(--paper-2);
+}
+
+.rowLink:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.rowIndex {
+  color: var(--ink-4);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.rowMain {
+  align-items: baseline;
+  column-gap: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.rowTitle {
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.rowRole {
+  color: var(--ink-3);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.rowCategory {
+  color: var(--ink-3);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: right;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rowArrow {
+  color: var(--ink-3);
+  font-size: 0.85rem;
+  text-align: right;
+  transition:
+    color 160ms var(--ease),
+    transform 180ms var(--ease);
+}
+
+.rowLink:hover .rowArrow,
+.rowLink:focus-visible .rowArrow {
+  color: var(--ink);
+  transform: translate(2px, -2px);
+}
+
+.rowLink:hover .rowIndex,
+.rowLink:focus-visible .rowIndex {
+  color: var(--scroll-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rowArrow,
+  .rowLink:hover .rowArrow,
+  .rowLink:focus-visible .rowArrow {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   9. Hidden / Utility Elements
+   ========================================================================== */
+.cardMeta,
+.indexMeta,
+.mediaFallback,
+.statusDot,
+.cardMediaScanlines {
+  display: none;
+}
+
+/* ==========================================================================
+   10. Media Queries
+   ========================================================================== */
+@media (min-width: 900px) {
+  .featuredGrid {
+    align-items: stretch;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featuredGrid > li:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .featuredCard:first-child {
+    min-height: 0;
+  }
+
+  /* Lead feature: editorial split — text column left, full-height media right. */
+  .featuredCard:first-child .cardLink {
+    column-gap: clamp(1.6rem, 3vw, 2.75rem);
+    display: grid;
+    grid-template-areas:
+      "topline media"
+      "body media"
+      "footer media";
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .featuredCard:first-child .cardTopline {
+    grid-area: topline;
+  }
+
+  .featuredCard:first-child .cardBody {
+    /* Center the text block against the full-height media so the split
+       reads balanced instead of leaving a void above the footer. */
+    align-content: center;
+    grid-area: body;
+  }
+
+  .featuredCard:first-child .cardMedia {
+    aspect-ratio: auto;
+    grid-area: media;
+    height: 100%;
+    margin: 0;
+    min-height: clamp(18rem, 26vw, 26rem);
+  }
+
+  .featuredCard:first-child .cardCollage {
+    aspect-ratio: auto;
+  }
+
+  .featuredCard:first-child .cardFooter {
+    grid-area: footer;
+  }
+
+  /* If media fails to load, collapse back to a single column. */
+  .featuredCard:first-child .cardLink:not(:has(.cardMedia)) {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 899px) {
+  .featuredGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .featuredCard,
+  .featuredCard:first-child {
+    grid-row: auto;
+    min-height: auto;
+  }
+
+  .featuredCard:first-child .cardTitle {
+    font-size: clamp(1.75rem, 5vw, 2.65rem);
+  }
+
+  .featuredCard .cardMedia,
+  .featuredCard:first-child .cardMedia {
+    min-height: clamp(15rem, 42vw, 24rem);
+  }
+
+  .featuredCard:first-child .cardCollage {
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding-top: clamp(2rem, 10vw, 3rem);
+  }
+
+  .header {
+    align-items: start;
+    grid-template-columns: 1fr;
+  }
+
+  .viewAllLink {
+    width: fit-content;
+  }
+
+  /* Archive rows: drop the category column; index, title block, arrow remain. */
+  .rowLink {
+    grid-template-columns: 2.2rem minmax(0, 1fr) 1.2rem;
+  }
+
+  .rowCategory {
+    display: none;
+  }
+
+  .rowMain {
+    flex-direction: column;
+    row-gap: 0.15rem;
+  }
+
+  .featuredGrid > li:first-child {
+    grid-column: auto;
+  }
+
+  .featuredCard .cardMedia,
+  .featuredCard:first-child .cardMedia {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+
+  .featuredCard:first-child .cardCollage {
+    aspect-ratio: 4 / 5;
+  }
+
+  .cardTopline {
+    align-items: start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .cardFooter {
+    min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .cardLink {
+    padding: 1.1rem;
+  }
+
+  .featuredGrid {
+    gap: 1.1rem;
+  }
+
+  .featuredCard:first-child .cardSummary,
+  .cardSummary {
+    font-size: 0.96rem;
+  }
+}
+
+/* ==========================================================================
+   Final cascade — Austin Carson design system. Hairline structure,
+   bracketed mono tabs, dashed internal dividers, almost-square corners.
+   ========================================================================== */
+/* The hero's bottom rule already separates the sections — no border-top,
+   or the two hairlines would double up. */
+.section { border-top: 0; padding-block: var(--section-gap); }
+.header { border-bottom: 1px solid var(--rule); padding-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.kicker { color: var(--ink-3); font-size: 0.68rem; letter-spacing: var(--track-caps); }
+.intro { border-top: 1px dashed var(--rule); margin-top: 1.35rem; padding-top: 1rem; }
+.viewAllLink, .filterButton { border: 1px solid var(--rule); border-radius: var(--r-1); letter-spacing: var(--track-mono-tight); }
+.viewAllLink { min-height: 2.75rem; padding-inline: 1rem; }
+.filters { border-bottom: 1px solid var(--rule); flex-wrap: nowrap; gap: 0.55rem; overflow-x: auto; padding-bottom: 1.2rem; }
+.filterButton { flex: 0 0 auto; margin: 0; min-height: 2.75rem; padding: 0.6rem 1rem; transition: background-color 200ms var(--ease), color 200ms var(--ease), border-color 200ms var(--ease); }
+/* The single bracket pair comes from the JSX label text — no CSS-generated
+   brackets, so controls can never render as [[ TEXT ]]. */
+.filterButton[data-active="true"] { background: var(--ink); border-color: var(--ink); color: var(--bone); }
+.featuredGrid { gap: clamp(0.85rem, 2vw, 1.5rem); }
+.cardLink { background: var(--bone); border: 1px solid var(--rule); border-radius: var(--r-2); padding: 0; transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease), transform 200ms var(--ease); }
+.cardLink:hover, .cardLink:focus-visible { background: var(--bone); border-color: var(--ink-3); box-shadow: var(--shadow-card); transform: translate(-1px, -1px); }
+.cardTopline, .cardBody, .cardFooter { padding-left: clamp(1rem, 2vw, 1.45rem); padding-right: clamp(1rem, 2vw, 1.45rem); }
+.cardTopline { border-bottom: 1px dashed var(--rule); margin: 0; padding-bottom: 0.85rem; padding-top: 1rem; }
+.cardMedia { aspect-ratio: 4 / 3; background: var(--paper-2); border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; margin: 0 0 1.25rem; padding: clamp(0.7rem, 2vw, 1.4rem); }
+.cardMedia img { object-fit: contain; }
+.cardBody { margin-bottom: 1.25rem; }
+.cardFooter { border-top: 1px dashed var(--rule); padding-bottom: 0.9rem; padding-top: 0.9rem; }
+.archive { border-top: 1px solid var(--rule); }
+.archiveGrid, .archiveRow { border-color: var(--rule); }
+.rowLink { border-bottom-color: var(--rule); }
+
+@media (max-width: 720px) {
+  .header { align-items: start; grid-template-columns: 1fr; }
+  .viewAllLink { justify-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardLink:hover, .cardLink:focus-visible { transform: none; }
+}
+
+/* Type hierarchy — one display heading per section mast, mono everywhere else. */
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--type-heading-lg);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+
+.kicker,
+.cardTopline,
+.cardFooter,
+.cardRole,
+.cardTags span,
+.archiveHeader,
+.rowCategory,
+.rowIndex {
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  font-weight: 400;
+  letter-spacing: var(--track-mono);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.intro {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  letter-spacing: 0;
+  line-height: 1.62;
+  max-width: 62ch;
+  text-transform: none;
+}
+
+.cardTitle {
+  font-family: var(--font-mono);
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: var(--track-mono-tight);
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.featuredCard:first-child .cardTitle {
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+}
+
+.cardSummary {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.05vw, 1.02rem);
+  letter-spacing: 0;
+  line-height: 1.65;
+}
+
+.rowTitle,
+.archiveHeading {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: var(--track-mono-tight);
+  text-transform: uppercase;
+}
+
+.rowTitle {
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+}
+
+.rowRole {
+  font-size: 0.8rem;
+}
+
+.rowLink {
+  align-items: center;
+  padding-block: clamp(1.05rem, 1.8vw, 1.4rem);
+}
+
+.archiveHeading {
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+}
+
+.filterButton,
+.viewAllLink {
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+@media (max-width: 720px) {
+  .heading { font-size: clamp(2.4rem, 12vw, 3.6rem); }
+  .intro { font-size: 0.92rem; }
+}

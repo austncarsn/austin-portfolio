@@ -1,0 +1,18 @@
+.vercel
+.env*.local
+dist/
+node_modules/
+.DS_Store
+
+# Test / debug artifacts
+test-results/
+playwright-report/
+.hermes/
+*-debug.png
+
+# Stale favicon backups
+*.bak.*
+public/assets/favicons/backups/
+
+# Nested sub-project (separate Remotion repo, tracked on its own)
+remotion-gemini/
