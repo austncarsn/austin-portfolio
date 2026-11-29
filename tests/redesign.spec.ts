@@ -193,6 +193,7 @@ test('Gazpacho varies activities, stays inside the scene, and pauses accessibly'
   await expect(scene).toHaveAttribute('data-running', 'true');
   const activities = new Set<string>();
   const positions = new Set<number>();
+  let previousX: number | undefined;
   for (let second = 0; second < 80; second += 2) {
     await page.clock.runFor(2000);
     activities.add((await scene.getAttribute('data-activity'))!);
@@ -200,6 +201,8 @@ test('Gazpacho varies activities, stays inside the scene, and pauses accessibly'
     const path = await page.locator('.gazpacho-route').boundingBox();
     expect(actor!.x).toBeGreaterThanOrEqual(path!.x - 1);
     expect(actor!.x + actor!.width).toBeLessThanOrEqual(path!.x + path!.width + 1);
+    if (previousX !== undefined) expect(Math.abs(actor!.x - previousX)).toBeLessThanOrEqual(40);
+    previousX = actor!.x;
     positions.add(Math.round(actor!.x));
   }
   expect(activities.has('walk-right') || activities.has('walk-left')).toBe(true);

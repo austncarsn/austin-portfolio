@@ -54,7 +54,11 @@ Only magenta edge colors are replaced with neighboring character colors.
 The original file remains unchanged.
 
 Gazpacho chooses varied walking destinations and occasional greetings, hops, looking, and inspecting gestures.
-Quiet pauses separate activities.
+Quiet pauses of 3.5 to 7.5 seconds separate activities.
+Travel is limited to 18 pixels per second with gentle acceleration and stopping.
+Position updates follow each display frame using transforms.
+Sprite poses update separately without redrawing the whole scene every frame.
+Walking destinations stay nearby, and idle poses include a longer still hold.
 The control pauses or resumes the current activity.
 Motion pauses when the scene is offscreen or the browser tab is hidden.
 Reduced motion shows a still pose near the farm.

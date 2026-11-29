@@ -1,27 +1,27 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import './gazpacho.css';
 
 type Activity = 'idle' | 'walk-right' | 'walk-left' | 'wave' | 'hop' | 'inspect' | 'look';
 const animations: Record<Activity, { row: number; frames: number; step: number }> = {
-  idle: { row: 0, frames: 6, step: 190 },
-  'walk-right': { row: 1, frames: 8, step: 140 },
-  'walk-left': { row: 2, frames: 8, step: 140 },
-  wave: { row: 3, frames: 4, step: 210 },
-  hop: { row: 4, frames: 5, step: 170 },
-  inspect: { row: 8, frames: 6, step: 220 },
-  look: { row: 6, frames: 6, step: 220 },
+  idle: { row: 0, frames: 6, step: 240 },
+  'walk-right': { row: 1, frames: 8, step: 165 },
+  'walk-left': { row: 2, frames: 8, step: 165 },
+  wave: { row: 3, frames: 4, step: 275 },
+  hop: { row: 4, frames: 5, step: 210 },
+  inspect: { row: 8, frames: 6, step: 300 },
+  look: { row: 6, frames: 6, step: 300 },
 };
-type Actor = { activity: Activity; position: number; target: number; elapsed: number; duration: number; frame: number };
-const initialActor = (): Actor => ({ activity: 'idle', position: .2, target: .2, elapsed: 0, duration: 1300, frame: 0 });
+type Actor = { activity: Activity; position: number; target: number; speed: number; elapsed: number; duration: number; frame: number };
+const initialActor = (): Actor => ({ activity: 'idle', position: .2, target: .2, speed: 0, elapsed: 0, duration: 3800, frame: 0 });
 const between = (minimum: number, maximum: number) => minimum + Math.random() * (maximum - minimum);
 
 function nextActivity(actor: Actor): Actor {
   // Quiet pauses separate gestures. Walking can stop anywhere along the path.
-  if (actor.activity !== 'idle') return { ...actor, activity: 'idle', elapsed: 0, duration: between(1600, 4200), frame: 0 };
+  if (actor.activity !== 'idle') return { ...actor, activity: 'idle', speed: 0, elapsed: 0, duration: between(3500, 7500), frame: 0 };
   if (Math.random() < .52) {
-    let target = between(.04, .96);
-    if (Math.abs(target - actor.position) < .16) target = actor.position < .5 ? Math.min(.96, actor.position + .28) : Math.max(.04, actor.position - .28);
-    return { ...actor, activity: target > actor.position ? 'walk-right' : 'walk-left', target, elapsed: 0, duration: 0, frame: 0 };
+    let target = Math.max(.04, Math.min(.96, actor.position + between(-.22, .22)));
+    if (Math.abs(target - actor.position) < .08) target = actor.position < .5 ? Math.min(.96, actor.position + .12) : Math.max(.04, actor.position - .12);
+    return { ...actor, activity: target > actor.position ? 'walk-right' : 'walk-left', target, speed: 0, elapsed: 0, duration: 0, frame: 0 };
   }
   const gestures: Activity[] = ['wave', 'inspect', 'look', 'hop'];
   const activity = gestures[Math.floor(Math.random() * gestures.length)];
@@ -32,12 +32,25 @@ function nextActivity(actor: Actor): Actor {
 export default function GazpachoJourney() {
   const scene = useRef<HTMLElement>(null);
   const route = useRef<HTMLDivElement>(null);
+  const traveler = useRef<HTMLDivElement>(null);
+  const travelWidth = useRef(1);
   const actor = useRef<Actor>(initialActor());
   const [pose, setPose] = useState<Actor>(initialActor);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
   const [hidden, setHidden] = useState(document.hidden);
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useLayoutEffect(() => {
+    const updatePosition = () => {
+      travelWidth.current = Math.max(1, (route.current?.clientWidth || 200) - 96);
+      const position = reduced ? .78 : actor.current.position;
+      if (traveler.current) traveler.current.style.transform = `translate3d(${position * travelWidth.current}px, 0, 0)`;
+    };
+    updatePosition();
+    const observer = new ResizeObserver(updatePosition);
+    if (route.current) observer.observe(route.current);
+    return () => observer.disconnect();
+  }, [reduced]);
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.15 });
     if (scene.current) observer.observe(scene.current);
@@ -53,23 +66,30 @@ export default function GazpachoJourney() {
     if (!running) return;
     let request = 0;
     let previous = 0;
-    let paintElapsed = 0;
     const tick = (now: number) => {
       const delta = previous ? Math.min(now - previous, 64) : 0;
       previous = now;
       let current = { ...actor.current, elapsed: actor.current.elapsed + delta };
       if (current.activity === 'walk-left' || current.activity === 'walk-right') {
-        const distance = Math.max(1, (route.current?.clientWidth || 200) - 96);
-        const step = delta * 34 / 1000 / distance;
+        const distance = travelWidth.current;
         const difference = current.target - current.position;
+        const desiredSpeed = Math.min(18, Math.sqrt(2 * 24 * Math.abs(difference) * distance));
+        const previousSpeed = current.speed;
+        current.speed = Math.min(desiredSpeed, current.speed + 24 * delta / 1000);
+        const step = (previousSpeed + current.speed) / 2 * delta / 1000 / distance;
         current.position += Math.sign(difference) * Math.min(Math.abs(difference), step);
-        if (Math.abs(current.position - current.target) < .001) current = nextActivity(current);
+        if (Math.abs(current.position - current.target) * distance < .02) {
+          current.position = current.target;
+          current = nextActivity(current);
+        }
       } else if (current.elapsed >= current.duration) current = nextActivity(current);
       const animation = animations[current.activity];
-      current.frame = Math.floor(current.elapsed / animation.step) % animation.frames;
+      const frameTime = current.activity === 'idle' ? Math.max(0, current.elapsed % 4240 - 2800) : current.elapsed;
+      current.frame = Math.floor(frameTime / animation.step) % animation.frames;
+      // Position follows every display frame; React updates only when the pose changes.
+      if (traveler.current) traveler.current.style.transform = `translate3d(${current.position * travelWidth.current}px, 0, 0)`;
+      if (current.activity !== actor.current.activity || current.frame !== actor.current.frame) setPose(current);
       actor.current = current;
-      paintElapsed += delta;
-      if (paintElapsed >= 32) { setPose(current); paintElapsed = 0; }
       request = requestAnimationFrame(tick);
     };
     request = requestAnimationFrame(tick);
@@ -96,7 +116,7 @@ export default function GazpachoJourney() {
         <path d="m25 38-3-17 7 2-2 15m5 7 17-3-2 7-15-2m-7 5 3 17-7-2 2-15m-5-7L1 48l2-7 15 2" className="farm-outline" />
         <path d="M135 136v-22m16 22v-22m16 22v-22m-32 8h32" className="farm-outline" />
       </svg>
-      <div ref={route} className="gazpacho-route"><div className="gazpacho-traveler" style={{ left: `calc(${displayed.position * 100}% - ${displayed.position * 96}px)` }}><div className="gazpacho-sprite" style={{ backgroundPosition: `${-displayed.frame * 96}px ${-animation.row * 104}px` }} /></div></div>
+      <div ref={route} className="gazpacho-route"><div ref={traveler} className="gazpacho-traveler"><div className="gazpacho-sprite" style={{ backgroundPosition: `${-displayed.frame * 96}px ${-animation.row * 104}px` }} /></div></div>
     </div>
     <figcaption className="journey-caption"><span>Gazpacho, out and about.</span>{!reduced && <button type="button" onClick={() => setPaused(value => !value)}>{paused ? 'Resume Gazpacho' : 'Pause Gazpacho'}</button>}</figcaption>
   </figure>;

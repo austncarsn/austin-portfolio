@@ -14,6 +14,7 @@
   .farm-window { fill: var(--farm-line); }
   .gazpacho-route { position: absolute; left: 0; right: 120px; bottom: 13px; height: 104px; }
   .gazpacho-traveler { position: absolute; left: 0; width: 96px; height: 104px; }
+  .gazpacho-journey[data-running="true"] .gazpacho-traveler { will-change: transform; }
   .gazpacho-sprite { width: 96px; height: 104px; background-image: url('/assets/gazpacho/gazpacho-spritesheet-clean.png'); background-repeat: no-repeat; background-size: 768px 1144px; }
   .journey-caption { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: none; margin: 0; font-size: var(--type-label); color: var(--muted); }
   .journey-caption button { min-height: 44px; padding: 4px 0; border: 0; background: none; font-size: var(--type-label); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
