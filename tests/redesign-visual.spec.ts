@@ -1,6 +1,18 @@
 import { expect, test } from '@playwright/test';
 import { projects } from '../src/data/projects';
 
+function contrast(foreground: string, background: string) {
+  const luminance = (color: string) => {
+    const channels = color.match(/[\d.]+/g)!.slice(0, 3).map(Number).map(value => {
+      const channel = value / 255;
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+  };
+  const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+  return (values[0] + 0.05) / (values[1] + 0.05);
+}
+
 for (const width of [375, 768, 1440]) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`responsive layout ${width}px ${colorScheme}`, async ({ page }, testInfo) => {
@@ -14,10 +26,28 @@ for (const width of [375, 768, 1440]) {
         contentWidth: document.documentElement.scrollWidth,
         featuredColumns: getComputedStyle(document.querySelector('.featured-grid')!).gridTemplateColumns.split(' ').length,
         shopColumns: getComputedStyle(document.querySelector('.shop-grid')!).gridTemplateColumns.split(' ').length,
+        background: getComputedStyle(document.documentElement).backgroundColor,
+        primary: getComputedStyle(document.querySelector('h1')!).color,
+        muted: getComputedStyle(document.querySelector('.project-meta')!).color,
+        heroSize: parseFloat(getComputedStyle(document.querySelector('h1')!).fontSize),
+        sectionSize: parseFloat(getComputedStyle(document.querySelector('.section-heading h2')!).fontSize),
+        projectSize: parseFloat(getComputedStyle(document.querySelector('.featured-project h3')!).fontSize),
+        bodySize: parseFloat(getComputedStyle(document.querySelector('.featured-project > p')!).fontSize),
+        minimumTextSize: Math.min(...Array.from(document.querySelectorAll('#root *')).filter(element => element.getClientRects().length && Array.from(element.childNodes).some(node => node.nodeType === Node.TEXT_NODE && node.textContent?.trim())).map(element => parseFloat(getComputedStyle(element).fontSize))),
       }));
       expect(metrics.contentWidth).toBe(metrics.width);
       expect(metrics.featuredColumns).toBe(width < 641 ? 1 : 3);
       expect(metrics.shopColumns).toBe(width < 641 ? 1 : width < 1024 ? 2 : 3);
+      expect(metrics.background).toBe(colorScheme === 'dark' ? 'rgb(11, 12, 14)' : 'rgb(247, 247, 242)');
+      expect(metrics.heroSize).toBeGreaterThan(metrics.sectionSize);
+      expect(metrics.sectionSize).toBeGreaterThan(metrics.projectSize);
+      expect(metrics.projectSize).toBeGreaterThan(metrics.bodySize);
+      expect(metrics.bodySize).toBeGreaterThanOrEqual(18);
+      expect(metrics.minimumTextSize).toBeGreaterThanOrEqual(14);
+      const ratios = { primary: contrast(metrics.primary, metrics.background), muted: contrast(metrics.muted, metrics.background) };
+      expect(ratios.primary).toBeGreaterThanOrEqual(4.5);
+      expect(ratios.muted).toBeGreaterThanOrEqual(4.5);
+      await testInfo.attach('typography-audit', { body: JSON.stringify({ ...metrics, contrast: ratios }, null, 2), contentType: 'application/json' });
       const heroCopy = await page.locator('.hero-copy').boundingBox();
       const shelf = await page.getByRole('img', { name: "Three-tier white powder-coated shelves with thin red front edges" }).boundingBox();
       expect(heroCopy).not.toBeNull();

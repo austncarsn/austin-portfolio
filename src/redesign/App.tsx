@@ -35,6 +35,7 @@ function Header() {
   });
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0B0C0E' : '#F7F7F2');
   }, [dark]);
   useEffect(() => {
     if (explicitTheme) return;

@@ -62,6 +62,8 @@ The preview branch runs `tests/redesign.spec.ts` with `npm test` and responsive 
 
 - Light theme background: `#F7F7F2`.
 - Dark theme background: `#0B0C0E`.
+- Keep the initial HTML background and browser theme color aligned with the selected theme.
+- Use the shared typography scale. Main reading text is 18px, controls are 16px, and labels are at least 14px at the default root size.
 - Use near black text on light theme.
 - Use warm off white text on dark theme.
 - Talivo Text is the primary font for UI, body text, metadata, navigation, labels, buttons, forms, captions, and project descriptions.

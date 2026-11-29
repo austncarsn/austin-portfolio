@@ -4,6 +4,8 @@ The portfolio uses lowercase text and Talivo 0.10.3.
 The hero shelves have a white powder-coated finish with thin red front edges.
 The home link and browser tab use Austin's clearer hot-dog image.
 
+The subsequent [Typography Audit](TYPOGRAPHY_AUDIT.md) records the near-black theme and refined reading hierarchy.
+
 ## Prerequisites
 
 Use the review branch `redesign/portfolio-storefront`.
