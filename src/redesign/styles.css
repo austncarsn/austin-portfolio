@@ -25,6 +25,8 @@
 }
 
 @layer layout {
+  /* Keep negative decorative layers above the page canvas and below all content. */
+  #root { isolation: isolate; }
   .shell { width: min(100% - 112px, 1328px); margin-inline: auto; }
   main { min-height: 70vh; }
   .site-header-wrap { position: sticky; top: 0; z-index: 50; background: var(--paper); }
