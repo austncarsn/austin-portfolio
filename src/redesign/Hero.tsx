@@ -28,44 +28,23 @@ export default function Hero() {
     };
   }, []);
 
-  useEffect(() => {
-    if (reduced) hero.current?.style.setProperty('--hero-offset', '0px');
-    if (!running) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      if (!hero.current) return;
-      const offset = Math.max(-16, Math.min(16, -hero.current.getBoundingClientRect().top * .045));
-      hero.current.style.setProperty('--hero-offset', offset.toFixed(2) + 'px');
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    schedule();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-    };
-  }, [running, reduced]);
-
   return <section ref={hero} className="home-intro" aria-labelledby="home-title" data-running={running} data-reduced={reduced}>
-    <div className="hero-mist" aria-hidden="true"><span /><span /></div>
+    <div className="hero-mist" aria-hidden="true"><span /><span /><span /></div>
     <div className="hero-copy">
-      <p className="eyebrow">Independent portfolio & studio</p>
+      <GazpachoJourney />
+      <p className="eyebrow hero-eyebrow">INDEPENDENT PORTFOLIO &amp; STUDIO</p>
       <h1 id="home-title">austin carson</h1>
       <div className="intro-bottom">
         <p>Design engineer working with<br className="desktop-break" /> interfaces, prompts, and visual systems.</p>
         <Link className="text-link" to="/#work">Explore the work <ArrowDown className="ui-icon" aria-hidden="true" /></Link>
       </div>
+      {!reduced && <button className="hero-motion-toggle" type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused}>
+        {paused ? <Play className="ui-icon" aria-hidden="true" /> : <Pause className="ui-icon" aria-hidden="true" />}
+        {paused ? 'Resume atmosphere' : 'Pause atmosphere'}
+      </button>}
     </div>
-    <div className="hero-objects">
+    <div className="hero-shelf-column">
       <div className="hero-shelves" role="img" aria-label="Three-tier white powder-coated shelves with thin red front edges"><PowderShelfSystem /></div>
-      <GazpachoJourney />
     </div>
-    {!reduced && <button className="hero-motion-toggle" type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused}>
-      {paused ? <Play className="ui-icon" aria-hidden="true" /> : <Pause className="ui-icon" aria-hidden="true" />}
-      {paused ? 'Resume atmosphere' : 'Pause atmosphere'}
-    </button>}
   </section>;
 }
