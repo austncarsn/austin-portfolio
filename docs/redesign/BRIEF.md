@@ -33,7 +33,7 @@ The storefront title `The Accents` comes from the existing catalog. Its continue
 
 ## Portfolio Inventory
 
-The following list contains the original 13 records plus the newly identified VectorStudio project in `src/data/projects.ts`. Status values are copied from the source and are not verified statements of current availability. Every screenshot path returned by the source screenshot helper exists locally.
+The following list contains the original 13 records plus the newly identified VectorStudio project in `src/data/projects.ts` (non-exhaustive). The nine later additions are documented in `docs/projects/README.md`. Status values are copied from the source and are not verified statements of current availability. Every screenshot path returned by the source screenshot helper exists locally.
 
 | Project | Existing route | Source status |
 | --- | --- | --- |
@@ -81,7 +81,9 @@ Preserve these claims in the backup. Omit unsupported claims from new public cop
 
 The approved visual direction uses warm white `#F7F7F2`, charcoal `#242421`, generous whitespace, large project and piece imagery, and restrained interaction. Existing dark theme support remains available. The main application loads only `src/redesign/styles.css`; the original global styles load only on preserved reference routes and the Signal Arcade exhibit.
 
-The current bio remains a placeholder. Final copy should contain two or three short paragraphs. Copy, dates, and the final Obsidian image are [unknown]. The Obsidian placeholder remains because the supplied draft permits it and does not confirm removal.
+The user selected the font developed in the separate Talivo project. The available package is Talivo `0.10.1`; the request spelled the name Talvino. The preview uses Talivo Display Regular for major headings and Talivo Text for reading copy. The exact files and development status are documented in `TALIVO_FONT.md`. Korwin remains a project entry while its inclusion is pending review.
+
+The About page now has a two-paragraph draft based on the confirmed role and documented projects. Final wording remains pending review. Project dates and the final Obsidian image are [unknown]. The Obsidian placeholder remains because the supplied draft permits it and does not confirm removal.
 
 ## Implementation Procedure
 

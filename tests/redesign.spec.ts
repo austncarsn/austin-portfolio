@@ -24,9 +24,12 @@ for (const project of projects) {
     await expect(page.getByRole('heading', { name: 'Approach', exact: true })).toBeVisible();
     if (project.learned) await expect(page.getByRole('heading', { name: 'Learning', exact: true })).toBeVisible();
     if (project.evidence) {
+      await expect(page.getByRole('heading', { name: 'Evidence', exact: true })).not.toBeVisible();
+      expect(await page.locator('main').innerText()).not.toContain('[unknown]');
+      await page.locator('summary').filter({ hasText: 'Sources and project notes' }).click();
       await expect(page.getByRole('heading', { name: 'Evidence', exact: true })).toBeVisible();
       await expect(page.getByRole('heading', { name: 'Open Items', exact: true })).toBeVisible();
-      await expect(page.getByText('Pending review', { exact: true })).toBeVisible();
+      await expect(page.getByText('Documentation under review. Unresolved details remain marked [unknown].', { exact: true })).toBeVisible();
       for (const source of project.sources || []) {
         if (source.url) await expect(page.getByRole('link', { name: source.label + ' in a new tab', exact: true })).toHaveAttribute('href', source.url);
       }
@@ -56,11 +59,13 @@ for (const piece of pieces) {
   });
 }
 
-test('keyboard navigation, route focus, hash links, and theme persistence', async ({ page }) => {
+test('keyboard navigation, route focus, hash links, and theme persistence', async ({ page, browserName }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Austin Carson');
-  await page.keyboard.press('Tab');
+  // macOS WebKit uses Option+Tab for links when full keyboard access is off.
+  // https://github.com/microsoft/playwright/issues/5609
+  await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab');
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
@@ -74,6 +79,54 @@ test('keyboard navigation, route focus, hash links, and theme persistence', asyn
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
+});
+
+test('project search supports shared URLs, multiple words, empty results, and keyboard reset', async ({ page }) => {
+  await page.goto('/work?q=SVG+converter');
+  const query = page.getByRole('searchbox', { name: 'Find a project' });
+  await expect(query).toHaveValue('SVG converter');
+  await expect(page.locator('.project-list li')).toHaveCount(1);
+  await expect(page.locator('.project-list')).toContainText('VectorStudio');
+  await expect(page.getByRole('status')).toHaveText('1 project found');
+  await expect(page.locator('.featured-grid')).toHaveCount(0);
+  await query.fill('  swiftUI  ');
+  await expect(page.locator('.project-list')).toContainText('Accession Trainer');
+  await expect(page.locator('.project-list')).toContainText('English Grammar');
+  await expect(page.locator('.project-list li')).toHaveCount(2);
+  await query.fill('zz-no-project-zz');
+  await expect(page.getByRole('status')).toHaveText('0 projects found');
+  await expect(page.getByText(/No projects match this search/)).toBeVisible();
+  await page.getByRole('button', { name: 'Clear search', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await expect(query).toBeFocused();
+  await expect(query).toHaveValue('');
+  await expect(page).toHaveURL(/\/work$/);
+  await expect(page.locator('.featured-project')).toHaveCount(3);
+  await expect(page.locator('.project-list li')).toHaveCount(projects.length - 3);
+});
+
+test('project notes are keyboard accessible and reset between project routes', async ({ page }) => {
+  await page.goto('/work/korwin-design-system');
+  const summary = page.locator('summary');
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.project-notes')).toHaveAttribute('open', '');
+  await expect(page.getByRole('heading', { name: 'Evidence', exact: true })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Next project' }).getByRole('link').click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Color Rodeo');
+  await expect(page.locator('.project-notes')).not.toHaveAttribute('open', '');
+});
+
+test('About contains two supported paragraphs and the intended font loads locally', async ({ page }) => {
+  await page.goto('/about');
+  await expect(page.locator('.about-biography > p')).toHaveCount(2);
+  await expect(page.locator('.about-biography')).toContainText('pathology accessioning clerk');
+  await page.evaluate(() => document.fonts.ready);
+  for (const family of ['Talivo Display', 'Talivo Text']) {
+    expect(await page.evaluate(name => Array.from(document.fonts).some(font => font.family.replace(/["']/g, '') === name && font.status === 'loaded'), family)).toBe(true);
+  }
+  expect(await page.locator('h1').evaluate(el => getComputedStyle(el).fontFamily)).toContain('Talivo Display');
+  expect(await page.locator('.about-biography').evaluate(el => getComputedStyle(el).fontFamily)).toContain('Talivo Text');
 });
 
 test('unknown pages have a useful recovery link', async ({ page }) => {

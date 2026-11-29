@@ -1,0 +1,39 @@
+{
+  "packageVersion": "0.10.1",
+  "binaryRevision": "0.911",
+  "sourcePackage": "Talivo-v0.10.1/web",
+  "sourceReport": "Talivo-v0.10.1-Development-Report.md",
+  "status": "development candidate",
+  "files": [
+    {
+      "file": "public/assets/fonts/talivo-0.10.1/TalivoDisplay-Regular.woff2",
+      "bytes": 15548,
+      "sha256": "1f93329b7dc093ff4fcfb338a66c080d15c5b376b4b868419c14abdb15eebc5e",
+      "sourceMatches": true
+    },
+    {
+      "file": "public/assets/fonts/talivo-0.10.1/TalivoText-Italic.woff2",
+      "bytes": 18660,
+      "sha256": "42101f28c144da46102ea26300344c41c53732e5f3dd4d7afe909c5d449979a1",
+      "sourceMatches": true
+    },
+    {
+      "file": "public/assets/fonts/talivo-0.10.1/TalivoText-Medium.woff2",
+      "bytes": 16756,
+      "sha256": "de7f45736da93ac0e19c4506e6a57d9650bb37a1c2ab1ef4aabf1325f10de7af",
+      "sourceMatches": true
+    },
+    {
+      "file": "public/assets/fonts/talivo-0.10.1/TalivoText-Regular.woff2",
+      "bytes": 16684,
+      "sha256": "7775dcb193a794f025463ad1710184551bedf48b1ae4a110d2b56eb8f0388775",
+      "sourceMatches": true
+    },
+    {
+      "file": "public/assets/fonts/talivo-0.10.1/TalivoText-Semibold.woff2",
+      "bytes": 16852,
+      "sha256": "6f5918578deba6301293e5a8aafcb3b9852a80c5259fc158233816ee7ee20e17",
+      "sourceMatches": true
+    }
+  ]
+}

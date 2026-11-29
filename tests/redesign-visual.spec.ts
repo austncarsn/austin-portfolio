@@ -8,6 +8,7 @@ for (const width of [375, 768, 1440]) {
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
       await page.goto('/');
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
       const metrics = await page.evaluate(() => ({
         width: innerWidth,
         contentWidth: document.documentElement.scrollWidth,
@@ -26,7 +27,7 @@ for (const width of [375, 768, 1440]) {
       const screenshotPath = testInfo.outputPath(`homepage-${width}-${colorScheme}.png`);
       await page.screenshot({ path: screenshotPath, fullPage: true });
       await testInfo.attach(`homepage-${width}-${colorScheme}`, { path: screenshotPath, contentType: 'image/png' });
-      for (const route of ['/work/promptvault', '/shop/lady-portrait', '/contact', ...projects.filter(project => project.evidence).map(project => `/work/${project.slug}`)]) {
+      for (const route of ['/work?q=SVG+converter', '/work?q=zz-no-project-zz', '/work/promptvault', '/shop/lady-portrait', '/about', '/contact', ...projects.filter(project => project.evidence).map(project => `/work/${project.slug}`)]) {
         await page.goto(route);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
@@ -43,6 +44,9 @@ for (const width of [375, 768, 1440]) {
             await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
           }
           await page.screenshot({ path: testInfo.outputPath(`case-study-${width}-${colorScheme}.png`), fullPage: true });
+          await page.locator('summary').click();
+          await expect(page.getByRole('heading', { name: 'Evidence', exact: true })).toBeVisible();
+          expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
         }
       }
     });

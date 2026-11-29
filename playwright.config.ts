@@ -21,6 +21,14 @@ const config: PlaywrightTestConfig = {
         },
       },
     },
+    {
+      name: "firefox",
+      use: { browserName: "firefox", viewport: { width: 1280, height: 900 } },
+    },
+    {
+      name: "webkit",
+      use: { browserName: "webkit", viewport: { width: 1280, height: 900 } },
+    },
   ],
   use: {
     baseURL: "http://127.0.0.1:5187",

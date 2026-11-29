@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { getProjectScreenshots, type Project } from '../data/projects';
-import { BIO, CONTACT_EMAIL, editorialText as text, featuredSlugs, inquiryHref, pieces, projects, type Piece } from './content';
+import { ABOUT_PARAGRAPHS, BIO, CONTACT_EMAIL, editorialText as text, featuredSlugs, hasUnknown, inquiryHref, matchesProjectSearch, pieces, projects, type Piece } from './content';
 import './styles.css';
 
 function PageBehavior() {
@@ -104,15 +104,36 @@ function ProjectList({ items }: { items: Project[] }) {
 }
 
 function WorkSection({ standalone = false }: { standalone?: boolean }) {
+  const searchInput = useRef<HTMLInputElement>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const query = standalone ? searchParams.get('q') || '' : '';
+  const searching = Boolean(query.trim());
   const featured = featuredSlugs.flatMap(slug => projects.find(project => project.slug === slug) || []);
   const remaining = projects.filter(project => !featuredSlugs.includes(project.slug));
+  const matches = projects.filter(project => matchesProjectSearch(project, query));
+  function updateQuery(value: string) {
+    setSearchParams(previous => {
+      const next = new URLSearchParams(previous);
+      if (value) next.set('q', value);
+      else next.delete('q');
+      return next;
+    }, { replace: true });
+  }
   return <section id="work" className={`page-section ${standalone ? 'standalone-work' : ''}`} aria-labelledby="work-heading" tabIndex={-1}>
     {standalone ? <div className="page-intro"><p className="eyebrow">Portfolio / {projects.length} projects</p><h1 id="work-heading">Work</h1><p className="lead">Interfaces, prompts, and visual systems.</p></div>
       : <SectionHeading number="01" title="Work" detail="Interfaces, prompts, and visual systems." id="work-heading" />}
-    {standalone && <h2 className="visually-hidden">Featured work</h2>}
-    <div className="featured-grid">{featured.map((project, index) => <FeaturedProject key={project.slug} project={project} index={index} />)}</div>
-    {standalone ? <h2 className="list-heading">More work <span>{remaining.length.toString().padStart(2, '0')}</span></h2> : <h3 className="list-heading">More work <span>{remaining.length.toString().padStart(2, '0')}</span></h3>}
-    <ProjectList items={remaining} />
+    {standalone && <form className="work-search" role="search" onSubmit={event => event.preventDefault()}>
+      <label htmlFor="project-query">Find a project</label>
+      <div className="search-field"><input ref={searchInput} id="project-query" type="search" value={query} onChange={event => updateQuery(event.target.value)} placeholder="Search projects, disciplines, or tools" aria-describedby="project-results" />{query && <button type="button" onClick={() => { updateQuery(''); searchInput.current?.focus(); }}>Clear search</button>}</div>
+      <p id="project-results" role="status">{searching ? `${matches.length} ${matches.length === 1 ? 'project' : 'projects'} found` : `${projects.length} projects. Selected work first, followed by the full index.`}</p>
+    </form>}
+    {!searching && <>
+      {standalone && <h2 className="visually-hidden">Featured work</h2>}
+      <div className="featured-grid">{featured.map((project, index) => <FeaturedProject key={project.slug} project={project} index={index} />)}</div>
+    </>}
+    {standalone ? <h2 className="list-heading">{searching ? 'Search results' : 'Project index'} <span>{(searching ? matches.length : remaining.length).toString().padStart(2, '0')}</span></h2> : <h3 className="list-heading">Project index <span>{remaining.length.toString().padStart(2, '0')}</span></h3>}
+    {searching && !matches.length ? <p className="search-empty">No projects match this search. Try a project name, a discipline, or a tool such as React.</p> : <ProjectList items={searching ? matches : remaining} />}
+    {!standalone && <Link className="text-link index-link" to="/work">Explore the project index <span aria-hidden="true">↗</span></Link>}
   </section>;
 }
 
@@ -141,7 +162,10 @@ function AboutSection({ standalone = false }: { standalone?: boolean }) {
   return <section id="about" className="page-section about-section" aria-labelledby="about-heading" tabIndex={-1}>
     {standalone ? <div className="page-intro"><p className="eyebrow">Austin Carson</p><h1 id="about-heading">About</h1></div>
       : <SectionHeading number="03" title="About" id="about-heading" />}
-    <div className="about-copy"><p>{BIO}</p><Link className="text-link" to="/work">Explore the work</Link></div>
+    <div className={`about-copy ${standalone ? 'about-biography' : ''}`}>
+      {standalone ? ABOUT_PARAGRAPHS.map(paragraph => <p key={paragraph}>{paragraph}</p>) : <p>{BIO}</p>}
+      <Link className="text-link" to={standalone ? '/work' : '/about'}>{standalone ? 'Explore the work' : 'More about Austin'} <span aria-hidden="true">↗</span></Link>
+    </div>
   </section>;
 }
 
@@ -169,6 +193,26 @@ function TextSection({ heading, copy }: { heading: string; copy?: string }) {
   return <section className="case-section"><h2>{heading}</h2><p>{text(copy)}</p></section>;
 }
 
+function ProjectNotes({ project }: { project: Project }) {
+  const role = project.myRole || project.role?.join(', ') || '[unknown]';
+  const unresolved = [
+    { heading: 'Role', copy: hasUnknown(role) ? role : undefined },
+    { heading: 'Problem', copy: hasUnknown(project.problem) ? project.problem : undefined },
+    { heading: 'Outcome', copy: hasUnknown(project.outcome) ? project.outcome : undefined },
+  ].filter(item => item.copy);
+  if (!unresolved.length && !project.evidence && !project.sources?.length && !project.openItems?.length) return null;
+  return <details className="project-notes">
+    <summary>Sources and project notes</summary>
+    <div className="project-notes-content">
+      <p className="notes-status">Documentation under review. Unresolved details remain marked [unknown].</p>
+      {unresolved.map(item => <TextSection key={item.heading} heading={item.heading} copy={item.copy} />)}
+      <TextSection heading="Evidence" copy={project.evidence} />
+      {project.sources?.length && <section className="case-section"><h2>Sources</h2><ul>{project.sources.map(source => <li key={source.label}>{source.url ? <a className="text-link" href={source.url} target="_blank" rel="noopener noreferrer">{source.label}<span className="visually-hidden"> in a new tab</span></a> : source.label}</li>)}</ul></section>}
+      {project.openItems?.length && <section className="case-section"><h2>Open Items</h2><ul>{project.openItems.map(item => <li key={item}>{text(item)}</li>)}</ul></section>}
+    </div>
+  </details>;
+}
+
 function ProjectPage() {
   const { projectId } = useParams();
   const project = projects.find(item => item.slug === projectId);
@@ -176,36 +220,34 @@ function ProjectPage() {
   const images = getProjectScreenshots(project);
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const outbound = project.liveUrl || (/^https:\/\//.test(project.url) || project.url.startsWith('/html-projects/') ? project.url : undefined);
+  const knownRole = project.role?.filter(role => !hasUnknown(role));
   return <article className="detail-page">
     <Link className="text-link back-link" to="/work">Back to work</Link>
     <header className="detail-header">
-      <p className="eyebrow">{project.category} / {project.date}</p>
+      <p className="eyebrow">{project.category}{!project.date.startsWith('Documented') && ` / ${project.date}`}</p>
       <h1>{project.title}</h1><p className="lead">{text(project.summary)}</p>
       {outbound && <a className="text-link" href={outbound} target="_blank" rel="noopener noreferrer">Open project <span className="visually-hidden">in a new tab</span><span aria-hidden="true">↗</span></a>}
       {project.slug === 'signal-arcade' && <a className="text-link" href="/work/signal-arcade?view=archive">Open the interactive study <span aria-hidden="true">↗</span></a>}
     </header>
-    {images[0] && <figure className={`case-hero ${project.screenshotLayouts?.[0] === 'portrait' ? 'portrait' : ''}`}><img src={images[0]} alt={project.screenshotAlt || `${project.title} interface`} /><figcaption>{text(project.screenshotCaptions?.[0] || `${project.title}. Project image from the portfolio archive.`)}</figcaption></figure>}
+    {images[0] && <figure className={`case-hero ${project.screenshotLayouts?.[0] === 'portrait' ? 'portrait' : ''}`}><img src={images[0]} alt={project.screenshotAlt || `${project.title} interface`} /><figcaption>{project.evidence ? 'Interface screenshot, November 28, 2026. Claims shown within the image are unverified.' : text(project.screenshotCaptions?.[0] || `${project.title}. Project image from the portfolio archive.`)}</figcaption></figure>}
     <div className="case-body">
       <aside className="case-facts" aria-label="Project details"><dl>
-        {project.evidence && <><dt>Documentation</dt><dd>Pending review</dd></>}
-        <dt>Role</dt><dd>{project.role?.join(', ') || '[unknown]'}</dd>
+        {Boolean(knownRole?.length) && <><dt>Role</dt><dd>{knownRole?.join(', ')}</dd></>}
         <dt>Tools</dt><dd>{project.stack?.join(', ') || '[unknown]'}</dd>
         {project.focus?.length && <><dt>Focus</dt><dd>{project.focus.join(', ')}</dd></>}
       </dl></aside>
       <div className="case-copy">
         <TextSection heading="Context" copy={project.overview || project.description} />
-        <TextSection heading="Role" copy={project.myRole} />
-        <TextSection heading="Problem" copy={project.problem} />
+        <TextSection heading="Role" copy={hasUnknown(project.myRole) ? undefined : project.myRole} />
+        <TextSection heading="Problem" copy={hasUnknown(project.problem) ? undefined : project.problem} />
         <TextSection heading="Approach" copy={project.approach} />
         {project.approachSteps?.length && <ol className="approach-steps">{project.approachSteps.map(step => <li key={step.title}><h3>{text(step.title)}</h3><p>{text(step.body)}</p></li>)}</ol>}
         <TextSection heading="Implementation" copy={project.engineering} />
         {project.keyDecisions?.length && <section className="case-section"><h2>Key decisions</h2><ul>{project.keyDecisions.map(decision => <li key={decision}>{text(decision)}</li>)}</ul></section>}
-        <TextSection heading="Outcome" copy={project.outcome} />
+        <TextSection heading="Outcome" copy={hasUnknown(project.outcome) ? undefined : project.outcome} />
         <TextSection heading="Learning" copy={project.learned} />
-        <TextSection heading="Evidence" copy={project.evidence} />
-        {project.sources?.length && <section className="case-section"><h2>Sources</h2><ul>{project.sources.map(source => <li key={source.label}>{source.url ? <a className="text-link" href={source.url} target="_blank" rel="noopener noreferrer">{source.label}<span className="visually-hidden"> in a new tab</span></a> : source.label}</li>)}</ul></section>}
         {project.nextImprovements?.length && <section className="case-section"><h2>Next improvements</h2><ul>{project.nextImprovements.map(item => <li key={item}>{text(item)}</li>)}</ul></section>}
-        {project.openItems?.length && <section className="case-section"><h2>Open Items</h2><ul>{project.openItems.map(item => <li key={item}>{text(item)}</li>)}</ul></section>}
+        <ProjectNotes key={project.slug} project={project} />
       </div>
     </div>
     {images.length > 1 && <section className="case-gallery" aria-label="Additional project images">{images.slice(1).map((image, index) => <figure key={image} className={project.screenshotLayouts?.[index + 1] === 'portrait' ? 'portrait' : ''}><img src={image} alt={text(project.screenshotCaptions?.[index + 1] || `${project.title}, additional view ${index + 2}`)} loading="lazy" /><figcaption>{text(project.screenshotCaptions?.[index + 1] || `${project.title}, view ${index + 2}`)}</figcaption></figure>)}</section>}

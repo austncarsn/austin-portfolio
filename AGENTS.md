@@ -64,9 +64,10 @@ The preview branch runs `tests/redesign.spec.ts` with `npm test` and responsive 
 - Dark theme background: `#0B0C0E`.
 - Use near black text on light theme.
 - Use warm off white text on dark theme.
-- Inter or Inter Tight is the primary font for UI, body text, metadata, navigation, labels, buttons, forms, captions, and project descriptions.
-- Raptor is display only. Use it for the Austin Carson wordmark, the large homepage name, and major section headings.
-- Do not use Raptor for body text, nav, metadata, buttons, captions, project descriptions, or long case study prose.
+- Talivo Text is the primary font for UI, body text, metadata, navigation, labels, buttons, forms, captions, and project descriptions.
+- Talivo Display Regular is used for page titles, the large homepage name, and major homepage section headings.
+- Keep the packaged font version explicit. The preview uses Talivo 0.10.1, a development candidate. Do not change the font source project or substitute an unreviewed working build.
+- The Raptor trial font is retired. Preserve the archived application styling separately.
 - Avoid gradients, flashlight hover, cursor glow, noisy animation, excessive glow, and decorative motion.
 - Prefer clean spacing, thin borders, subtle background shifts, typography, hierarchy, and small transforms.
 - Keep cards and panels quiet. Avoid generic SaaS cards, neon tech styling, fake metrics, fake testimonials, and overbuilt dashboard aesthetics.
