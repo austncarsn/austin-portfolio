@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import './typography.css';
 
 // Load the original visual layer only for preserved reference pages and exhibits.
 // Full document links keep its CSS out of the redesigned portfolio.

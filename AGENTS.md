@@ -66,7 +66,9 @@ The preview branch runs `tests/redesign.spec.ts` with `npm test` and responsive 
 - Use warm off white text on dark theme.
 - Talivo Text is the primary font for UI, body text, metadata, navigation, labels, buttons, forms, captions, and project descriptions.
 - Talivo Display Regular is used for page titles, the large homepage name, and major homepage section headings.
-- Keep the packaged font version explicit. The preview uses Talivo 0.10.1, a development candidate. Do not change the font source project or substitute an unreviewed working build.
+- Keep the packaged font version explicit. The preview uses Talivo 0.10.3, a development candidate. Do not change the font source project or substitute an unreviewed working build.
+- Render portfolio text in lowercase through the shared presentation layer. Preserve original casing in data records, paths, and URLs.
+- The hero uses warm white powder-coated shelves with a thin #C83A2B red front edge. Preserve the original chrome components.
 - The Raptor trial font is retired. Preserve the archived application styling separately.
 - Avoid gradients, flashlight hover, cursor glow, noisy animation, excessive glow, and decorative motion.
 - Prefer clean spacing, thin borders, subtle background shifts, typography, hierarchy, and small transforms.

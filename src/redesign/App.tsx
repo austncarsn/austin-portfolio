@@ -3,7 +3,7 @@ import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useParams, us
 import { getProjectScreenshots, type Project } from '../data/projects';
 import { ABOUT_PARAGRAPHS, BIO, CONTACT_EMAIL, editorialText as text, featuredSlugs, hasUnknown, inquiryHref, matchesProjectSearch, pieces, projects, type Piece } from './content';
 import './styles.css';
-import ModularShelfSystem from './shelf/ModularShelfSystem';
+import PowderShelfSystem from './shelf/PowderShelfSystem';
 
 function PageBehavior() {
   const { pathname, hash } = useLocation();
@@ -12,7 +12,7 @@ function PageBehavior() {
     const project = projects.find(item => pathname === `/work/${item.slug}`);
     const piece = pieces.find(item => pathname === `/shop/${item.slug}`);
     const names: Record<string, string> = { '/work': 'Work', '/shop': 'The Accents', '/about': 'About', '/contact': 'Contact' };
-    document.title = `${project?.title || piece?.name || names[pathname] || 'Design engineer'} | Austin Carson`;
+    document.title = `${project?.title || piece?.name || names[pathname] || 'Design engineer'} | Austin Carson`.toLowerCase();
     const description = document.querySelector('meta[name="description"]');
     description?.setAttribute('content', text(project?.summary || piece?.description || BIO));
     const frame = requestAnimationFrame(() => {
@@ -50,7 +50,7 @@ function Header() {
     try { localStorage.setItem('portfolio-theme', next ? 'dark' : 'light'); } catch { /* Theme remains usable without storage. */ }
   }
   return <header className="site-header shell">
-    <Link className="brand-icon" to="/" aria-label="Austin Carson home"><img src="/assets/icons/hotdog-cursor.svg" alt="" width="48" height="48" /></Link>
+    <Link className="brand-icon" to="/" aria-label="Austin Carson home"><img src="/assets/icons/hotdog-logo.png" alt="" width="40" height="40" /></Link>
     <nav aria-label="Main navigation">
       <NavLink to="/work">Work</NavLink>
       <NavLink to="/shop">Shop</NavLink>
@@ -186,9 +186,8 @@ function Home() {
         <h1 id="home-title">Austin Carson</h1>
         <div className="intro-bottom"><p>Design engineer working with<br className="desktop-break" /> interfaces, prompts, and visual systems.</p><Link className="text-link" to="/#work">Explore the work <span aria-hidden="true">↓</span></Link></div>
       </div>
-      <div className="hero-shelves" role="img" aria-label="Three-tier chrome shelves from Austin's modular shelf system">
-        <div className="shelf-light" aria-hidden="true"><ModularShelfSystem width={300} height={380} shelvesPerBay={3} variant="chrome-light" /></div>
-        <div className="shelf-dark" aria-hidden="true"><ModularShelfSystem width={300} height={380} shelvesPerBay={3} variant="chrome-dark" /></div>
+      <div className="hero-shelves" role="img" aria-label="Three-tier white powder-coated shelves with thin red front edges">
+        <PowderShelfSystem />
       </div>
     </section>
     <WorkSection /><ShopSection /><AboutSection /><ContactSection />

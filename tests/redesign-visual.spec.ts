@@ -19,7 +19,7 @@ for (const width of [375, 768, 1440]) {
       expect(metrics.featuredColumns).toBe(width < 641 ? 1 : 3);
       expect(metrics.shopColumns).toBe(width < 641 ? 1 : width < 1024 ? 2 : 3);
       const heroCopy = await page.locator('.hero-copy').boundingBox();
-      const shelf = await page.getByRole('img', { name: "Three-tier chrome shelves from Austin's modular shelf system" }).boundingBox();
+      const shelf = await page.getByRole('img', { name: "Three-tier white powder-coated shelves with thin red front edges" }).boundingBox();
       expect(heroCopy).not.toBeNull();
       expect(shelf).not.toBeNull();
       if (width < 641) expect(shelf!.y).toBeGreaterThanOrEqual(heroCopy!.y + heroCopy!.height);

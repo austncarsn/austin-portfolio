@@ -1,5 +1,8 @@
 # Chrome Shelf Hero and Icon
 
+This record documents the preceding chrome version.
+The current material and logo revision is documented in [WHITE_SHELF_REVIEW.md](WHITE_SHELF_REVIEW.md).
+
 The hero uses Austin's existing modular chrome shelf artwork beside the introduction.
 The existing hot-dog icon serves as the top-left home link and browser tab icon.
 Talivo typography, portfolio content, and the inquiry storefront remain intact.

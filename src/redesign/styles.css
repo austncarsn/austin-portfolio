@@ -1,18 +1,5 @@
 @layer reset, theme, layout, portfolio-components, responsive;
 
-@font-face {
-  font-family: 'Talivo Display';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/assets/fonts/talivo-0.10.1/TalivoDisplay-Regular.woff2') format('woff2');
-}
-
-@font-face { font-family: 'Talivo Text'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/talivo-0.10.1/TalivoText-Regular.woff2') format('woff2'); }
-@font-face { font-family: 'Talivo Text'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/talivo-0.10.1/TalivoText-Medium.woff2') format('woff2'); }
-@font-face { font-family: 'Talivo Text'; font-style: normal; font-weight: 600; font-display: swap; src: url('/assets/fonts/talivo-0.10.1/TalivoText-Semibold.woff2') format('woff2'); }
-@font-face { font-family: 'Talivo Text'; font-style: italic; font-weight: 400; font-display: swap; src: url('/assets/fonts/talivo-0.10.1/TalivoText-Italic.woff2') format('woff2'); }
-
 @layer reset {
   *, *::before, *::after { box-sizing: border-box; }
   body, h1, h2, h3, p, figure { margin: 0; }
@@ -45,15 +32,14 @@
   .site-header nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; font-size: 14px; }
   .site-header nav a[aria-current], .site-header nav a:hover { text-decoration: underline; }
   .wordmark { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; text-decoration: none; }
-  .brand-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 56px; height: 56px; }
-  .brand-icon img { width: 48px; height: 48px; object-fit: contain; }
+  .brand-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; }
+  .brand-icon img { width: 40px; height: 40px; object-fit: contain; }
   .theme-toggle { background: transparent; border: 0; border-left: 1px solid var(--rule); padding: 0 0 0 24px; min-width: 58px; min-height: 44px; font-size: 12px; cursor: pointer; }
   .home-intro { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 72px); padding: 56px 0 64px; }
   .hero-copy { min-width: 0; }
   .hero-shelves { width: min(100%, 380px); justify-self: end; }
-  .shelf-dark { display: none; }
-  :root[data-theme="dark"] .shelf-light { display: none; }
-  :root[data-theme="dark"] .shelf-dark { display: block; }
+  .powder-shelf { display: block; width: 100%; height: auto; overflow: visible; --shelf-shadow-opacity: 0.12; }
+  :root[data-theme="dark"] .powder-shelf { --shelf-shadow-opacity: 0.28; }
   .chrome-shelf-frame { position: relative; margin-inline: auto; overflow: visible; }
   .chrome-shelf-hardware, .chrome-shelf-levels, .chrome-shelf-content { position: absolute; inset: 0; }
   .chrome-shelf-hardware { width: 100%; height: 100%; z-index: 1; pointer-events: none; }
@@ -89,7 +75,7 @@
 }
 
 @layer portfolio-components {
-  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: lowercase; letter-spacing: 0.12em; color: var(--muted); }
   .text-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-decoration: underline; text-decoration-thickness: 1px; padding-block: 8px; }
   .text-link span[aria-hidden] { margin-left: 10px; }
   .image-link { display: block; text-decoration: none; }
@@ -141,7 +127,7 @@
   figcaption { max-width: 85ch; font-size: 12px; line-height: 1.5; color: var(--muted); margin-top: 14px; }
   .case-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(32px, 8vw, 120px); padding: 56px 0; }
   .case-facts dl { margin: 0; max-width: 240px; }
-  .case-facts dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 9px; }
+  .case-facts dt { font-size: 11px; text-transform: lowercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 9px; }
   .case-facts dd { margin: 0 0 28px; font-size: 14px; }
   .case-copy { max-width: 720px; }
   .case-section { margin-bottom: 36px; }

@@ -2,6 +2,21 @@ import { expect, test } from '@playwright/test';
 import { projects } from '../src/data/projects';
 import pieces from '../src/redesign/pieces.json' with { type: 'json' };
 
+test('portfolio and reference pages render lowercase while preserving source labels', async ({ page }) => {
+  for (const path of ['/', '/work', '/work/svg-converter', '/shop/lady-portrait', '/about', '/contact', '/history', '/playbook', '/workbench']) {
+    await page.goto(path);
+    await expect(page.locator('#root')).not.toBeEmpty();
+    const rendered = await page.locator('#root').innerText();
+    expect(rendered).toBe(rendered.toLowerCase());
+  }
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const fonts = await page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.name).filter(name => name.endsWith('.woff2')));
+  expect(fonts.length).toBeGreaterThanOrEqual(2);
+  expect(fonts.every(name => name.includes('/talivo-0.10.3/'))).toBe(true);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Austin Carson');
+});
+
 test('homepage retains every project, all eight pieces, and the approved order', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Austin Carson');
