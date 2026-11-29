@@ -132,7 +132,7 @@ export default function PlaybookPage(): React.ReactElement {
   };
 
   React.useEffect(() => {
-    const title = "AI Agent Playbook — Cheat Sheet for Developers | Austin Carson";
+    const title = "AI Agent Playbook — Cheat Sheet for Developers | austin carson";
     document.title = title;
 
     const desc =

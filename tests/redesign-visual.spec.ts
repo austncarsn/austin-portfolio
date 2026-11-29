@@ -75,7 +75,7 @@ for (const width of [375, 768, 1440]) {
       expect(shelf).not.toBeNull();
       if (width < 641) expect(shelf!.y).toBeGreaterThanOrEqual(heroCopy!.y + heroCopy!.height);
       else expect(shelf!.x).toBeGreaterThanOrEqual(heroCopy!.x + heroCopy!.width);
-      const brand = page.getByRole('link', { name: 'Austin Carson home', exact: true });
+      const brand = page.getByRole('link', { name: 'austin carson home', exact: true });
       await expect.poll(() => brand.locator('img').evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
       const brandSize = await brand.boundingBox();
       expect(brandSize!.width).toBeGreaterThanOrEqual(44);

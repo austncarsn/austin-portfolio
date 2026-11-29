@@ -1,0 +1,12 @@
+@layer portfolio-components {
+  .footer-settings { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: var(--type-label); }
+  .hotdog-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
+  .hotdog-toggle:hover { color: var(--ink); }
+  .hotdog-sky { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
+  .falling-hotdog { position: absolute; top: -72px; left: clamp(0px, var(--drop-left), calc(100% - var(--drop-size))); width: var(--drop-size); height: var(--drop-size); object-fit: contain; user-select: none; animation: hotdog-fall var(--drop-duration) linear both; }
+  @keyframes hotdog-fall {
+    from { transform: translate3d(0, 0, 0) rotate(var(--drop-tilt)); }
+    to { transform: translate3d(0, calc(100dvh + 96px), 0) rotate(var(--drop-tilt)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .hotdog-sky { display: none; } .falling-hotdog { animation: none; } }
+}

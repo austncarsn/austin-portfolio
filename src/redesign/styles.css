@@ -34,7 +34,7 @@
   .wordmark { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; text-decoration: none; }
   .brand-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; }
   .brand-icon img { width: 40px; height: 40px; object-fit: contain; }
-  .theme-toggle { background: transparent; border: 0; border-left: 1px solid var(--rule); padding: 0 0 0 24px; min-width: 58px; min-height: 44px; font-size: var(--type-label); cursor: pointer; }
+  .theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 0; border-left: 1px solid var(--rule); padding: 0 0 0 24px; min-width: 58px; min-height: 44px; font-size: var(--type-label); cursor: pointer; }
   .home-intro { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 72px); padding: 56px 0 64px; }
   .hero-copy { min-width: 0; }
   .hero-shelves { width: min(100%, 380px); justify-self: end; }
@@ -76,8 +76,9 @@
 }
 
 @layer portfolio-components {
-  .eyebrow { font-size: var(--type-label); font-weight: 600; text-transform: lowercase; letter-spacing: 0.04em; color: var(--muted); }
-  .text-link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--type-control); text-decoration: underline; text-decoration-thickness: 1px; padding-block: 8px; }
+  .eyebrow { font-size: var(--type-label); font-weight: 600; letter-spacing: 0.04em; color: var(--muted); }
+  .ui-icon { display: inline-block; width: 18px; height: 18px; flex: none; stroke-width: 1.65; vertical-align: middle; }
+  .text-link { gap: 10px; display: inline-flex; align-items: center; min-height: 44px; font-size: var(--type-control); text-decoration: underline; text-decoration-thickness: 1px; padding-block: 8px; }
   .text-link span[aria-hidden] { margin-left: 10px; }
   .image-link { display: block; text-decoration: none; }
   .project-image { aspect-ratio: 1.5; padding: 12px; background: var(--image); display: flex; align-items: center; overflow: hidden; }
@@ -112,10 +113,10 @@
   .index-link { margin-top: 20px; }
   .work-search { margin-bottom: 48px; max-width: 800px; }
   .work-search label { display: block; font-size: var(--type-label); margin-bottom: 8px; }
-  .search-field { display: flex; gap: 20px; border-bottom: 1px solid var(--ink); }
+  .search-field { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--ink); }
   .search-field input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); padding: 14px 0; border-radius: 0; }
   .search-field input::placeholder { color: var(--muted); opacity: 1; }
-  .search-field button { flex: none; min-height: 44px; padding: 8px 0; border: 0; background: transparent; text-decoration: underline; text-underline-offset: 4px; font-size: var(--type-label); cursor: pointer; }
+  .search-field button { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 44px; padding: 8px 0; border: 0; background: transparent; text-decoration: underline; text-underline-offset: 4px; font-size: var(--type-label); cursor: pointer; }
   .work-search [role="status"] { font-size: var(--type-label); color: var(--muted); margin-top: 14px; }
   .search-empty { padding: 24px 0 40px; border-bottom: 1px solid var(--rule); color: var(--muted); max-width: 65ch; }
   .piece-image { aspect-ratio: 1; background: var(--image); }
@@ -140,7 +141,7 @@
   figcaption { max-width: 72ch; font-size: var(--type-label); line-height: 1.6; color: var(--muted); margin-top: 14px; }
   .case-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(32px, 8vw, 120px); padding: 56px 0; }
   .case-facts dl { margin: 0; max-width: 240px; position: sticky; top: 32px; }
-  .case-facts dt { font-size: var(--type-label); text-transform: lowercase; letter-spacing: 0.03em; color: var(--muted); margin-bottom: 9px; }
+  .case-facts dt { font-size: var(--type-label); letter-spacing: 0.03em; color: var(--muted); margin-bottom: 9px; }
   .case-facts dd { margin: 0 0 28px; font-size: var(--type-control); }
   .case-copy { max-width: 62ch; }
   .case-section { margin-bottom: 44px; padding-top: 22px; border-top: 1px solid var(--rule); }
@@ -163,7 +164,7 @@
   .case-gallery img { width: 100%; max-height: 700px; object-fit: contain; background: var(--image); }
   .case-gallery .portrait img { height: 600px; padding: 24px; }
   .next-project { border-top: 1px solid var(--rule); padding-top: 38px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
-  .next-project a { font-size: clamp(26px, 4vw, 44px); letter-spacing: -0.04em; text-decoration: none; line-height: 1.25; }
+  .next-project a { display: inline-flex; align-items: center; gap: 12px; font-size: clamp(26px, 4vw, 44px); letter-spacing: -0.04em; text-decoration: none; line-height: 1.25; }
   .next-project a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
   .piece-detail { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 6vw, 88px); margin-bottom: 80px; align-items: start; }
   .piece-description { padding-top: 18px; }
@@ -219,7 +220,7 @@
     .list-arrow { grid-column: 3; grid-row: 1; }
     .work-search { margin-bottom: 36px; }
     .search-field { flex-wrap: wrap; gap: 0 16px; }
-    .search-field input { flex-basis: 100%; }
+    .search-field input { flex-basis: calc(100% - 34px); }
     .search-field button { margin-left: auto; }
     .shop-grid { row-gap: 34px; }
     .piece-meta { flex-wrap: nowrap; }

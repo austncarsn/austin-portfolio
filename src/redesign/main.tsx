@@ -18,5 +18,5 @@ entry.then(({ default: App }) => {
   );
 }).catch(() => {
   const root = document.getElementById('root');
-  if (root) root.innerHTML = '<main style="padding:3rem;font-family:system-ui"><h1>Austin Carson</h1><p>The page could not load. Reload to try again.</p><a href="mailto:austncarsn@gmail.com">austncarsn@gmail.com</a></main>';
+  if (root) root.innerHTML = '<main style="padding:3rem;font-family:system-ui"><h1>austin carson</h1><p>The page could not load. Reload to try again.</p><a href="mailto:austncarsn@gmail.com">austncarsn@gmail.com</a></main>';
 });

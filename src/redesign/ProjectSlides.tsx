@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { ArrowRight, ArrowUpRight, Minus, Plus, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getProjectScreenshots, type Project } from '../data/projects';
 import { editorialText, featuredSlugs, orderedProjects } from './content';
@@ -22,15 +23,15 @@ function OpenProject({ project, onClose }: { project: Project; onClose: () => vo
     <div className="slide-notes">
       <p className="eyebrow">{project.category}</p>
       <p className="slide-summary">{editorialText(project.summary)}</p>
-      <Link className="text-link" to={`/work/${project.slug}`}>Project notes <span aria-hidden="true">→</span></Link>
+      <Link className="text-link" to={`/work/${project.slug}`}>Project notes <ArrowRight className="ui-icon" aria-hidden="true" /></Link>
     </div>
     <div className="slide-viewer">
       <div className="slide-toolbar">
         <span className="viewer-label">{preview ? 'Project preview' : 'Live app'}</span>
         <div className="viewer-actions">
           {embedUrl && <button type="button" onClick={() => { setPreview(value => !value); setWaiting(true); setSlow(false); }}>{preview ? 'Show live app' : 'View preview'}</button>}
-          {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Open app <span className="visually-hidden">in a new tab</span><span aria-hidden="true"> ↗</span></a>}
-          <button type="button" onClick={onClose} aria-label={`Close ${project.title}`}>Close <span aria-hidden="true">×</span></button>
+          {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Open app <span className="visually-hidden">in a new tab</span><ArrowUpRight className="ui-icon" aria-hidden="true" /></a>}
+          <button type="button" onClick={onClose} aria-label={`Close ${project.title}`}>Close <X className="ui-icon" aria-hidden="true" /></button>
         </div>
       </div>
       {!preview && embedUrl ? <>
@@ -71,11 +72,11 @@ export default function ProjectSlides({ items, standalone }: { items: Project[];
           <span className="slide-catalog"><span className="slide-number">{number}</span><span>{featuredSlugs.includes(project.slug) ? 'Selected work' : project.category}</span></span>
           <span className="slide-title" id={`slide-title-${project.slug}`}>{project.title}</span>
           <span className="slide-description">{editorialText(project.summary)}</span>
-          <span className="slide-action" aria-hidden="true">{open ? 'Close project' : 'Explore project'} <span>{open ? '−' : '↗'}</span></span>
+          <span className="slide-action" aria-hidden="true">{open ? 'Close project' : 'Explore project'} <span>{open ? <Minus className="ui-icon" /> : <ArrowUpRight className="ui-icon" />}</span></span>
         </span>
         <span className="slide-glass" aria-hidden="true">
           {image ? <span className="slide-specimen"><img src={image} alt="" width="240" height="160" loading="lazy" /></span> : <span className="slide-specimen slide-specimen-type">{project.category}</span>}
-          <span className="slide-corner">{open ? '−' : '+'}</span>
+          <span className="slide-corner">{open ? <Minus className="ui-icon" /> : <Plus className="ui-icon" />}</span>
         </span>
       </button></Heading>
       <div id={`slide-panel-${project.slug}`} className="slide-panel" role="region" aria-labelledby={`slide-title-${project.slug}`} hidden={!open}>

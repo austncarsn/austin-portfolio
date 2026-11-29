@@ -56,7 +56,7 @@ export default function Footer(): JSX.Element {
         <section id="about" className="sfv2-panel sfv2-panel--about" aria-labelledby="footer-about">
           <p className="sfv2-panel-label">About</p>
           <h2 id="footer-about" className="sfv2-panel-heading">
-            Austin Carson builds refined interfaces, AI tools, and visual systems.
+            austin carson builds refined interfaces, AI tools, and visual systems.
           </h2>
           <p className="sfv2-panel-copy">
             A portfolio of experiments, practical products, and design artifacts shaped with
@@ -99,7 +99,7 @@ export default function Footer(): JSX.Element {
         <div className="sfv2-bottom-left">
           <img src="/assets/images/simple-syrup-logo.svg" alt="" className="sfv2-foot-flower" loading="lazy" decoding="async" />
           <div className="sfv2-bottom-copy">
-          <p>© {new Date().getFullYear()} Austin Carson</p>
+          <p>© {new Date().getFullYear()} austin carson</p>
           <p>Design engineer</p>
           <p>AI prompt engineer</p>
           <p>Creative technologist</p>

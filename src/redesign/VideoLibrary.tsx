@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import { films, type Film } from './films';
 import './video-library.css';
 
@@ -53,7 +54,7 @@ export default function VideoLibrary() {
   return <div className="film-exhibit">
     <Starfield />
     <header className="film-intro">
-      <div><p className="film-eyebrow">Austin Carson / AI video library</p><h1>Moving images.</h1></div>
+      <div><p className="film-eyebrow">austin carson / AI video library</p><h1>Moving images.</h1></div>
       <p className="film-intro-copy">A collection of generated scenes, visual experiments, and imagined worlds.</p>
     </header>
     <section className="film-console" aria-labelledby="film-title">
@@ -63,7 +64,7 @@ export default function VideoLibrary() {
         <div className="film-screen" data-format={selected.format.toLowerCase()} style={{ aspectRatio: `${selected.width} / ${selected.height}` }}>
           <video key={selected.slug} ref={video} src={selected.src} poster={selected.poster} width={selected.width} height={selected.height} controls playsInline preload="metadata" aria-label={selected.title} aria-describedby="film-description" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setError(true)} />
         </div>
-        <div className="film-now-playing"><div><h2 id="film-title" ref={playerHeading} tabIndex={-1}>{selected.title}</h2><p id="film-description">{selected.description}</p></div><button className="film-play" type="button" onClick={togglePlayback}>{playing ? 'Pause film' : 'Play film'}<span aria-hidden="true">{playing ? 'Ⅱ' : '▷'}</span></button></div>
+        <div className="film-now-playing"><div><h2 id="film-title" ref={playerHeading} tabIndex={-1}>{selected.title}</h2><p id="film-description">{selected.description}</p></div><button className="film-play" type="button" onClick={togglePlayback}>{playing ? 'Pause film' : 'Play film'}<span aria-hidden="true">{playing ? <Pause className="ui-icon" /> : <Play className="ui-icon" />}</span></button></div>
         {error && <p className="film-error" role="status">Playback is unavailable here. <a href={selected.src}>Open the video file</a>.</p>}
       </div>
     </section>
@@ -72,6 +73,6 @@ export default function VideoLibrary() {
       <div className="film-filters" role="group" aria-label="Filter films">{categories.map(item => <button type="button" key={item} aria-pressed={item === category} onClick={() => setCategory(item)}>{item}</button>)}</div>
       <ul className="film-grid">{matches.map(film => <li key={film.slug}><button type="button" className="film-card" aria-pressed={selected.slug === film.slug} aria-label={`Select ${film.title}`} onClick={() => select(film)}><span className="film-poster"><img src={film.poster} alt="" width="640" height="400" loading="lazy" /><span>{duration(film.duration)}</span></span><span className="film-card-info"><span className="film-card-title">{film.title}</span><span>{film.category}</span></span></button></li>)}</ul>
     </section>
-    <Link className="film-return" to="/">Return to the portfolio <span aria-hidden="true">↗</span></Link>
+    <Link className="film-return" to="/">Return to the portfolio <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>
   </div>;
 }

@@ -2,9 +2,9 @@ import { projects as originalProjects } from '../data/projects';
 import pieces from './pieces.json';
 
 export const CONTACT_EMAIL = 'austncarsn@gmail.com';
-export const BIO = 'Austin is a solo design engineer who documents prompts, React builds, and the decisions behind the work.';
+export const BIO = 'austin carson is a solo design engineer who documents prompts, React builds, and the decisions behind the work.';
 export const ABOUT_PARAGRAPHS = [
-  'Austin Carson is a solo design engineer and pathology accessioning clerk. The portfolio brings together browser tools, native learning interfaces, visual systems, and studio studies.',
+  'austin carson is a solo design engineer and pathology accessioning clerk. The portfolio brings together browser tools, native learning interfaces, visual systems, and studio studies.',
   'Current work includes VectorStudio, an image to SVG converter. Other projects explore reusable prompts, civic information, color tools, and procedure-based learning. The project notes document the available source, design approach, and work still in progress.',
 ];
 
@@ -22,11 +22,25 @@ export function hasUnknown(value?: string): boolean {
 export const featuredSlugs = ['svg-converter', 'promptvault', 'montana-civic-data'];
 
 export function editorialText(value: string): string {
-  return value.replace(/\s*[\u2013\u2014]\s*/g, '. ').replace(/\.\s*\./g, '.');
+  return value.replace(/\bAustin Carson\b/g, 'austin carson').replace(/\s*[\u2013\u2014]\s*/g, '. ').replace(/\.\s*\./g, '.');
 }
 
+const sentenceLabels: Record<string, string> = {
+  'Video Workflow': 'Video workflow', 'Design System': 'Design system',
+  'Color Tool': 'Color tool', 'SVG Collection': 'SVG collection',
+  'Learning Interface': 'Learning interface', 'Icon System': 'Icon system',
+  'Motion Study': 'Motion study', 'Prompt Tool': 'Prompt tool',
+  'Native Learning Tool': 'Native learning tool', 'SVG Converter': 'SVG converter',
+  'AI Interface': 'AI interface', 'Brand System': 'Brand system',
+  'Learning App': 'Learning app', 'Prompt System': 'Prompt system',
+  'Data Site': 'Data site', 'Web App': 'Web app',
+  'Editorial Design System': 'Editorial design system', 'Regional History Site': 'Regional history site',
+  'Brand Experience': 'Brand experience', 'Demo Shop': 'Demo shop',
+};
+
 // Keep the source record intact. Do not publish unverified metrics or curriculum counts.
-export const projects = originalProjects.map(project => {
+export const projects = originalProjects.map(source => {
+  const project = { ...source, category: sentenceLabels[source.category] || source.category, type: source.type && (sentenceLabels[source.type] || source.type) };
   if (project.slug === 'english-grammar-swift') {
     return {
       ...project,
