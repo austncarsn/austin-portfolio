@@ -6,17 +6,20 @@ import './styles.css';
 import PowderShelfSystem from './shelf/PowderShelfSystem';
 import ProjectSlides from './ProjectSlides';
 import GazpachoJourney from './GazpachoJourney';
+import VideoLibrary, { VideoPortal } from './VideoLibrary';
 
 function PageBehavior() {
   const { pathname, hash } = useLocation();
   const firstVisit = useRef(true);
   useEffect(() => {
+    if (pathname === '/films') document.documentElement.dataset.exhibit = 'films';
+    else delete document.documentElement.dataset.exhibit;
     const project = projects.find(item => pathname === `/work/${item.slug}`);
     const piece = pieces.find(item => pathname === `/shop/${item.slug}`);
-    const names: Record<string, string> = { '/work': 'Work', '/shop': 'The Accents', '/about': 'About', '/contact': 'Contact' };
+    const names: Record<string, string> = { '/films': 'Films', '/work': 'Work', '/shop': 'The Accents', '/about': 'About', '/contact': 'Contact' };
     document.title = `${project?.title || piece?.name || names[pathname] || 'Design engineer'} | Austin Carson`.toLowerCase();
     const description = document.querySelector('meta[name="description"]');
-    description?.setAttribute('content', text(project?.summary || piece?.description || BIO));
+    description?.setAttribute('content', text(pathname === '/films' ? 'AI-generated films, visual experiments, and imagined worlds by Austin Carson.' : project?.summary || piece?.description || BIO));
     const frame = requestAnimationFrame(() => {
       const target = hash ? document.getElementById(hash.slice(1)) : document.querySelector<HTMLElement>('main');
       if (!firstVisit.current) target?.focus({ preventScroll: true });
@@ -30,6 +33,7 @@ function PageBehavior() {
 }
 
 function Header() {
+  const { pathname } = useLocation();
   const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark');
   const [explicitTheme, setExplicitTheme] = useState(() => {
     try { return ['light', 'dark'].includes(localStorage.getItem('portfolio-theme') || ''); }
@@ -37,8 +41,8 @@ function Header() {
   });
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0B0C0E' : '#F7F7F2');
-  }, [dark]);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', pathname === '/films' ? '#070B11' : dark ? '#0B0C0E' : '#F7F7F2');
+  }, [dark, pathname]);
   useEffect(() => {
     if (explicitTheme) return;
     const media = window.matchMedia('(prefers-color-scheme: dark)');
@@ -57,10 +61,11 @@ function Header() {
     <nav aria-label="Main navigation">
       <NavLink to="/work">Work</NavLink>
       <NavLink to="/shop">Shop</NavLink>
+      <NavLink to="/films">Films</NavLink>
       <NavLink to="/about">About</NavLink>
       <NavLink to="/contact">Contact</NavLink>
     </nav>
-    <button className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${dark ? 'light' : 'dark'} theme`}>{dark ? 'Light' : 'Dark'}</button>
+    {pathname !== '/films' && <button className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${dark ? 'light' : 'dark'} theme`}>{dark ? 'Light' : 'Dark'}</button>}
   </header>;
 }
 
@@ -130,7 +135,7 @@ function PieceImage({ piece, eager = false }: { piece: Piece; eager?: boolean })
 function ShopSection({ standalone = false }: { standalone?: boolean }) {
   return <section id="shop" className="page-section" aria-labelledby="shop-heading" tabIndex={-1}>
     {standalone ? <div className="page-intro"><p className="eyebrow">The studio collection</p><h1 id="shop-heading">The Accents</h1><p className="lead">Portraits, florals, and ornamental studies.</p><p>Studio mockups. Inquiries by email.</p></div>
-      : <SectionHeading number="02" title="The Accents" detail="Studio mockups. Inquiries by email." id="shop-heading" />}
+      : <SectionHeading number="03" title="The Accents" detail="Studio mockups. Inquiries by email." id="shop-heading" />}
     {standalone && <h2 className="visually-hidden">Collection</h2>}
     <div className="shop-grid">{pieces.map(piece => <article className="piece-card" key={piece.slug}>
       <Link to={`/shop/${piece.slug}`} className="image-link" tabIndex={-1} aria-hidden="true"><PieceImage piece={piece} /></Link>
@@ -144,7 +149,7 @@ function ShopSection({ standalone = false }: { standalone?: boolean }) {
 function AboutSection({ standalone = false }: { standalone?: boolean }) {
   return <section id="about" className="page-section about-section" aria-labelledby="about-heading" tabIndex={-1}>
     {standalone ? <div className="page-intro"><p className="eyebrow">Austin Carson</p><h1 id="about-heading">About</h1></div>
-      : <SectionHeading number="03" title="About" id="about-heading" />}
+      : <SectionHeading number="04" title="About" id="about-heading" />}
     <div className={`about-copy ${standalone ? 'about-biography' : ''}`}>
       {standalone ? ABOUT_PARAGRAPHS.map(paragraph => <p key={paragraph}>{paragraph}</p>) : <p>{BIO}</p>}
       <Link className="text-link" to={standalone ? '/work' : '/about'}>{standalone ? 'Explore the work' : 'More about Austin'} <span aria-hidden="true">↗</span></Link>
@@ -155,7 +160,7 @@ function AboutSection({ standalone = false }: { standalone?: boolean }) {
 function ContactSection({ standalone = false }: { standalone?: boolean }) {
   return <section id="contact" className="page-section contact-section" aria-labelledby="contact-heading" tabIndex={-1}>
     {standalone ? <div className="page-intro"><p className="eyebrow">Get in touch</p><h1 id="contact-heading">Contact</h1></div>
-      : <SectionHeading number="04" title="Contact" id="contact-heading" />}
+      : <SectionHeading number="05" title="Contact" id="contact-heading" />}
     <a className="contact-email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
   </section>;
 }
@@ -173,7 +178,7 @@ function Home() {
       </div>
     </section>
     <GazpachoJourney />
-    <WorkSection /><ShopSection /><AboutSection /><ContactSection />
+    <WorkSection /><VideoPortal /><ShopSection /><AboutSection /><ContactSection />
   </>;
 }
 
@@ -272,6 +277,7 @@ export default function App() {
       <Route path="/" element={<Home />} />
       <Route path="/work" element={<WorkSection standalone />} />
       <Route path="/work/:projectId" element={<ProjectPage />} />
+      <Route path="/films" element={<VideoLibrary />} />
       <Route path="/shop" element={<ShopSection standalone />} />
       <Route path="/shop/:slug" element={<PiecePage />} />
       <Route path="/about" element={<AboutSection standalone />} />

@@ -15,8 +15,9 @@
         var theme = localStorage.getItem('portfolio-theme');
         document.documentElement.dataset.theme = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
       } catch (_) { document.documentElement.dataset.theme = 'light'; }
+      if (location.pathname.replace(/\/$/, '') === '/films') document.documentElement.dataset.exhibit = 'films';
     </script>
-    <style>html{background:#F7F7F2}html[data-theme="dark"]{background:#0B0C0E}</style>
+    <style>html{background:#F7F7F2}html[data-theme="dark"]{background:#0B0C0E}html[data-exhibit="films"]{background:#070B11}</style>
   </head>
   <body>
     <div id="root"></div>

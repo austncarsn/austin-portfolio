@@ -37,6 +37,7 @@ Main routes:
 - `/`
 - `/work`
 - `/work/:projectId`
+- `/films`
 - `/history`
 - `/playbook`
 
@@ -71,6 +72,10 @@ The preview branch runs `tests/redesign.spec.ts` with `npm test` and responsive 
 - Keep the packaged font version explicit. The preview uses Talivo 0.10.3, a development candidate. Do not change the font source project or substitute an unreviewed working build.
 - Render portfolio text in lowercase through the shared presentation layer. Preserve original casing in data records, paths, and URLs.
 - The hero uses warm white powder-coated shelves with a thin #C83A2B red front edge. Preserve the original chrome components.
+- Work uses histology-inspired project slides. The selected three projects lead the same 23-project library. One slide opens at a time.
+- Gazpacho uses the original pet sprite sheet between the hero and Work. Preserve pause, replay, off-screen suspension, and reduced-motion behavior.
+- The film library is a separate near-black starship-console exhibit at `/films`. Its amber, ice, and violet accents are intentional. Preserve the portfolio theme when leaving the exhibit.
+- The crystal banana shelf decoration is deferred. Do not substitute the banana sticker.
 - The Raptor trial font is retired. Preserve the archived application styling separately.
 - Avoid gradients, flashlight hover, cursor glow, noisy animation, excessive glow, and decorative motion.
 - Prefer clean spacing, thin borders, subtle background shifts, typography, hierarchy, and small transforms.

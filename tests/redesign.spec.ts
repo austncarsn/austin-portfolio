@@ -3,7 +3,7 @@ import { projects } from '../src/data/projects';
 import pieces from '../src/redesign/pieces.json' with { type: 'json' };
 
 test('portfolio and reference pages render lowercase while preserving source labels', async ({ page }) => {
-  for (const path of ['/', '/work', '/work/svg-converter', '/shop/lady-portrait', '/about', '/contact', '/history', '/playbook', '/workbench']) {
+  for (const path of ['/', '/work', '/work/svg-converter', '/shop/lady-portrait', '/films', '/about', '/contact', '/history', '/playbook', '/workbench']) {
     await page.goto(path);
     await expect(page.locator('#root')).not.toBeEmpty();
     const rendered = await page.locator('#root').innerText();
@@ -24,7 +24,7 @@ test('homepage retains every project, all eight pieces, and the approved order',
     await expect(page.getByRole('button', { name: project.title, exact: true })).toHaveCount(1);
   }
   await expect(page.locator('.piece-card')).toHaveCount(8);
-  expect(await page.locator('main > section').evaluateAll(elements => elements.map(el => el.id))).toEqual(['', 'work', 'shop', 'about', 'contact']);
+  expect(await page.locator('main > section').evaluateAll(elements => elements.map(el => el.id))).toEqual(['', 'work', 'films', 'shop', 'about', 'contact']);
   expect(await page.locator('link[rel="stylesheet"], style').evaluateAll(elements => elements.map(el => el.getAttribute('href') || el.getAttribute('data-vite-dev-id') || '').join(' '))).not.toContain('globals.css');
   await expect(page.locator('body')).not.toContainText('72%');
 });
@@ -210,6 +210,41 @@ test('About contains two supported paragraphs and the intended font loads locall
   }
   expect(await page.locator('h1').evaluate(el => getComputedStyle(el).fontFamily)).toContain('Talivo Display');
   expect(await page.locator('.about-biography').evaluate(el => getComputedStyle(el).fontFamily)).toContain('Talivo Text');
+});
+
+test('film library supports entry, filters, selection links, and theme restoration', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Enter the screening room', exact: true }).click();
+  await expect(page).toHaveURL(/\/films$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Moving images.');
+  await expect(page.locator('html')).toHaveAttribute('data-exhibit', 'films');
+  await expect(page.locator('.film-card')).toHaveCount(6);
+  await page.getByRole('group', { name: 'Filter films' }).getByRole('button', { name: 'Motion', exact: true }).click();
+  await expect(page.locator('.film-card')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Select Ethereal flames', exact: true }).click();
+  await expect(page).toHaveURL(/film=ethereal-flames/);
+  await expect(page.locator('#film-title')).toHaveText('Ethereal flames');
+  await expect(page.locator('#film-title')).toBeFocused();
+  await expect(page.locator('video')).toHaveCount(1);
+  await expect(page.locator('video')).toHaveAttribute('src', '/assets/films/ethereal-flames.mp4');
+  await page.reload();
+  await expect(page.locator('#film-title')).toHaveText('Ethereal flames');
+  await page.getByRole('link', { name: 'Return to the portfolio', exact: true }).click();
+  await expect(page.locator('html')).not.toHaveAttribute('data-exhibit', 'films');
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(247, 247, 242)');
+});
+
+test('film playback starts only on request and can pause', async ({ page }) => {
+  await page.goto('/films?film=cosmic-stardust');
+  const video = page.locator('video');
+  await expect.poll(() => video.evaluate(el => (el as HTMLVideoElement).readyState)).toBeGreaterThanOrEqual(1);
+  expect(await video.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true);
+  await page.getByRole('button', { name: 'Play film', exact: true }).click();
+  await expect.poll(() => video.evaluate(el => (el as HTMLVideoElement).currentTime)).toBeGreaterThan(0);
+  await page.getByRole('button', { name: 'Pause film', exact: true }).click();
+  expect(await video.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true);
+  await expect(page.locator('.film-error')).toHaveCount(0);
 });
 
 test('unknown pages have a useful recovery link', async ({ page }) => {

@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "cosmic-stardust",
+    "sourceFile": "Cosmic_Stardust_Video_Generation.mp4",
+    "sourceSha256": "44e71e148f0e864eed6f843340a3695c31e5944f7867c397f026fa6e45f1eb9e",
+    "outputSha256": "ddebcee3381ecdf1ee4179607e9a3a091263f43199c2ceea468f4b5094e9fe7d",
+    "outputBytes": 3881344,
+    "sourceDuration": 8.0,
+    "reviewStatus": "pending review",
+    "model": "[unknown]",
+    "generationPrompt": "[unknown]"
+  },
+  {
+    "slug": "celestial-ram",
+    "sourceFile": "Celestial_Ram_Video_Generation.mp4",
+    "sourceSha256": "e93bd3d2c80a8a2061c0baa4c4f925c31125bd435565cf17cc340f989a48e4a6",
+    "outputSha256": "fc945a4321978b08b66f8581cd61eef57e99666be35c1f1b63529d96b937d453",
+    "outputBytes": 6472839,
+    "sourceDuration": 8.0,
+    "reviewStatus": "pending review",
+    "model": "[unknown]",
+    "generationPrompt": "[unknown]"
+  },
+  {
+    "slug": "amethyst-orbit",
+    "sourceFile": "Wan_Video_Generate_Glowing translucent crystals with soft inner light, _amethyst.mp4",
+    "sourceSha256": "011cfac01067dc9e19f3a669a4427f1a87a46f67938bb9384a71841643e00007",
+    "outputSha256": "4d1ba19760d5ed6604e1d046f3e79b4277ad28574c2c67dc4293c3e1e4e7fc49",
+    "outputBytes": 4741956,
+    "sourceDuration": 15.07,
+    "reviewStatus": "pending review",
+    "model": "[unknown]",
+    "generationPrompt": "[unknown]"
+  },
+  {
+    "slug": "ethereal-flames",
+    "sourceFile": "Ethereal_flames_dancing_in_slow_motion_with_deep___crimson_and_molten_gold_colors,_magical_fire___pa_seed2317935676.mp4",
+    "sourceSha256": "4bcec1c08f08d3971cf17b10fd3211c0c235b1f073f3c9728396cea6633f027c",
+    "outputSha256": "083b2e93e15210cc21696a5c588d6ce4879475d4b99c3a8fb703c55b6e34e28f",
+    "outputBytes": 860379,
+    "sourceDuration": 5.033333,
+    "reviewStatus": "pending review",
+    "model": "[unknown]",
+    "generationPrompt": "[unknown]"
+  },
+  {
+    "slug": "retro-racing-thrills",
+    "sourceFile": "20250721_0004_Retro Racing Thrills_remix_01k0nnwme2ehzacfzva6cczhsp.mp4",
+    "sourceSha256": "a7cf32feecc1341aa081507ed5b92a8cbbb239541e146433a6f83571f5dad4b3",
+    "outputSha256": "c52146950646b49a0edf847ddceb38e28e766dab427085f66600fa667e4b673f",
+    "outputBytes": 823238,
+    "sourceDuration": 5.0,
+    "reviewStatus": "pending review",
+    "model": "[unknown]",
+    "generationPrompt": "[unknown]"
+  },
+  {
+    "slug": "peaceful-panda-moments",
+    "sourceFile": "20250726_1715_Peaceful Panda Moments_storyboard_01k14g98sve6r8wagkvsntp3y0.mp4",
+    "sourceSha256": "f42558b1491de534047febe068e89818860dcd7117918aaafd027067275ee3dd",
+    "outputSha256": "f2307d2651e3cba0fdbd1d1133b6a8c75c0e8057f5e0596143b84a423c7c0864",
+    "outputBytes": 2075298,
+    "sourceDuration": 5.0,
+    "reviewStatus": "pending review",
+    "model": "[unknown]",
+    "generationPrompt": "[unknown]"
+  }
+]

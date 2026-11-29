@@ -90,10 +90,18 @@ for (const width of [375, 768, 1440]) {
       await page.getByRole('button', { name: 'Close VectorStudio', exact: true }).click();
       await page.locator('.gazpacho-journey').evaluate(element => element.scrollIntoView({ block: 'center' }));
       await page.screenshot({ path: testInfo.outputPath(`gazpacho-${width}-${colorScheme}.png`) });
-      for (const route of ['/work?q=SVG+converter', '/work?q=zz-no-project-zz', '/work/promptvault', '/shop/lady-portrait', '/about', '/contact', ...projects.filter(project => project.evidence).map(project => `/work/${project.slug}`)]) {
+      for (const route of ['/work?q=SVG+converter', '/work?q=zz-no-project-zz', '/work/promptvault', '/shop/lady-portrait', '/films', '/about', '/contact', ...projects.filter(project => project.evidence).map(project => `/work/${project.slug}`)]) {
         await page.goto(route);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        if (route === '/films') {
+          await page.evaluate(() => document.fonts.ready);
+          await expect(page.locator('.film-card')).toHaveCount(6);
+          expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(7, 11, 17)');
+          const colors = await page.locator('.film-intro-copy').evaluate(el => ({ text: getComputedStyle(el).color, background: getComputedStyle(document.documentElement).backgroundColor }));
+          expect(contrast(colors.text, colors.background)).toBeGreaterThanOrEqual(4.5);
+          await page.screenshot({ path: testInfo.outputPath(`films-${width}-${colorScheme}.png`), fullPage: true });
+        }
         if (route === '/work/korwin-design-system') {
           if (width === 375) {
             const labelsOverlap = await page.locator('.case-facts dt').evaluateAll(labels => labels.some(label => {
