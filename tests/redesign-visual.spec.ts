@@ -18,6 +18,17 @@ for (const width of [375, 768, 1440]) {
       expect(metrics.contentWidth).toBe(metrics.width);
       expect(metrics.featuredColumns).toBe(width < 641 ? 1 : 3);
       expect(metrics.shopColumns).toBe(width < 641 ? 1 : width < 1024 ? 2 : 3);
+      const heroCopy = await page.locator('.hero-copy').boundingBox();
+      const shelf = await page.getByRole('img', { name: "Three-tier chrome shelves from Austin's modular shelf system" }).boundingBox();
+      expect(heroCopy).not.toBeNull();
+      expect(shelf).not.toBeNull();
+      if (width < 641) expect(shelf!.y).toBeGreaterThanOrEqual(heroCopy!.y + heroCopy!.height);
+      else expect(shelf!.x).toBeGreaterThanOrEqual(heroCopy!.x + heroCopy!.width);
+      const brand = page.getByRole('link', { name: 'Austin Carson home', exact: true });
+      await expect.poll(() => brand.locator('img').evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      const brandSize = await brand.boundingBox();
+      expect(brandSize!.width).toBeGreaterThanOrEqual(44);
+      expect(brandSize!.height).toBeGreaterThanOrEqual(44);
       for (const image of await page.locator('main img').all()) {
         await image.scrollIntoViewIfNeeded();
         await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
