@@ -1,0 +1,299 @@
+{
+  "thumbnails": {
+    "/project-screenshots/korwin-design-system.png": [
+      {
+        "src": "/assets/optimized/korwin-design-system-d825becc8b0d10f2.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/korwin-design-system-6666191b8b7d5ce8.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/korwin-design-system-4def358d66cd6b97.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/color-rodeo.png": [
+      {
+        "src": "/assets/optimized/color-rodeo-abeb1f3f8297170f.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/color-rodeo-3ee8caf3be959f8c.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/color-rodeo-433db151c16b6041.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/floral-design-system.png": [
+      {
+        "src": "/assets/optimized/floral-design-system-4671da37831af91e.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/floral-design-system-cffbbcf4619e8b6b.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/floral-design-system-078249620203dcf5.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/biology-virtual-textbook.png": [
+      {
+        "src": "/assets/optimized/biology-virtual-textbook-a3feca4703c80060.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/biology-virtual-textbook-b89e1059f31704d4.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/biology-virtual-textbook-26f4104d2082c297.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/american-heritage-icons.png": [
+      {
+        "src": "/assets/optimized/american-heritage-icons-8160d5eeafdc03e2.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/american-heritage-icons-8c95c9ed2a7dd87f.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/american-heritage-icons-b8471cf50d772496.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/scroll-animation-library.png": [
+      {
+        "src": "/assets/optimized/scroll-animation-library-a214b0350563a0be.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/scroll-animation-library-8b06993c279e8762.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/scroll-animation-library-0cd4f18d062cec0f.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/ai-vehicle-prompt-studio.png": [
+      {
+        "src": "/assets/optimized/ai-vehicle-prompt-studio-055ce7c0effdaf01.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/ai-vehicle-prompt-studio-ea0f7d824865f922.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/ai-vehicle-prompt-studio-beca0ebf53665d6a.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/svg-converter.png": [
+      {
+        "src": "/assets/optimized/svg-converter-03485db9bd025b93.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/svg-converter-6d740734d2edd001.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/svg-converter-53d78cb259e34b03.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/signal-arcade.png": [
+      {
+        "src": "/assets/optimized/signal-arcade-220be861c5cd521a.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/signal-arcade-dc222c24d0ec3a74.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/signal-arcade-15be6b26bdcb942b.webp",
+        "width": 695
+      }
+    ],
+    "/assets/simple-syrup/packaging.png": [
+      {
+        "src": "/assets/optimized/packaging-1817fa2c7949032d.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/packaging-bc8b2ece22a1a8cb.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/packaging-54fef6ece217b582.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/english-grammar-home.webp": [
+      {
+        "src": "/assets/optimized/english-grammar-home-6bbf138051b40261.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/english-grammar-home-d83eba657d4ee567.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/english-grammar-home-8a11ea40a1bbe875.webp",
+        "width": 804
+      }
+    ],
+    "/project-screenshots/promptvault.png": [
+      {
+        "src": "/assets/optimized/promptvault-007718c05b9c6fb2.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/promptvault-56f6f4550360ff20.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/promptvault-3407af98952ca6ba.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/montana-civic-data.png": [
+      {
+        "src": "/assets/optimized/montana-civic-data-e2ca84567720e90f.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/montana-civic-data-1905eee7a3716550.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/montana-civic-data-c4ea3c6425f7e6d3.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/ai-text-sanitizer-focused.png": [
+      {
+        "src": "/assets/optimized/ai-text-sanitizer-focused-b182caeb58c25988.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/ai-text-sanitizer-focused-42fca4dc33031efa.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/ai-text-sanitizer-focused-91888df81fa3985a.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/cookie-mike.png": [
+      {
+        "src": "/assets/optimized/cookie-mike-b7ff93f1ba5dfa41.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/cookie-mike-87a27238ff00d520.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/cookie-mike-59ab00b9adc796e4.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/cameo-web.png": [
+      {
+        "src": "/assets/optimized/cameo-web-44d42f1e6174b9c8.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/cameo-web-2c18ac21e4a310b2.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/cameo-web-bf55223d367a382b.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/alienbaby.png": [
+      {
+        "src": "/assets/optimized/alienbaby-096d74aaaf5f7e17.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/alienbaby-5e3c0210fbd91136.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/alienbaby-ccb2bd68bb859c63.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/the-ironic-precision.png": [
+      {
+        "src": "/assets/optimized/the-ironic-precision-530ad8152c993d98.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/the-ironic-precision-815f3f62d0301df6.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/the-ironic-precision-eebed8c5d74201fe.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/east-texas-heritage.png": [
+      {
+        "src": "/assets/optimized/east-texas-heritage-8948074dac0fdc69.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/east-texas-heritage-a083b6f9dfe3e26e.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/east-texas-heritage-1a30acce4f54c018.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/refmake.png": [
+      {
+        "src": "/assets/optimized/refmake-dc24324889da1253.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/refmake-e781bf45b776eff0.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/refmake-9f0b3349b2cd9e5a.webp",
+        "width": 960
+      }
+    ],
+    "/project-screenshots/cowboy-2050-hero.png": [
+      {
+        "src": "/assets/optimized/cowboy-2050-hero-466b7afb0a4a66b1.webp",
+        "width": 240
+      },
+      {
+        "src": "/assets/optimized/cowboy-2050-hero-9bfa52a7fe66cfac.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/cowboy-2050-hero-62fff740668b1376.webp",
+        "width": 960
+      }
+    ]
+  },
+  "gazpacho": "/assets/optimized/gazpacho-spritesheet-clean-88b6fc79d1553cb9.webp"
+}

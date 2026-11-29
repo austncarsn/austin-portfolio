@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { getProjectScreenshots, type Project } from '../data/projects';
 import { editorialText, featuredSlugs, orderedProjects } from './content';
 import { EMBED_URLS } from './projectEmbeds';
+import ProjectThumbnail from './ProjectThumbnail';
 import './project-slides.css';
 
 const orderedSlugs = orderedProjects.map(project => project.slug);
@@ -75,7 +76,7 @@ export default function ProjectSlides({ items, standalone }: { items: Project[];
           <span className="slide-action" aria-hidden="true">{open ? 'Close preview' : 'Open preview'} <span>{open ? <Minus className="ui-icon" /> : <Plus className="ui-icon" />}</span></span>
         </span>
         <span className="slide-glass" aria-hidden="true">
-          {image ? <span className="slide-specimen"><img src={image} alt="" width="240" height="160" loading="lazy" /></span> : <span className="slide-specimen slide-specimen-type">{project.category}</span>}
+          {image ? <span className="slide-specimen"><ProjectThumbnail src={image} featured={featuredSlugs.includes(project.slug)} /></span> : <span className="slide-specimen slide-specimen-type">{project.category}</span>}
         </span>
       </button></Heading>
       <div id={`slide-panel-${project.slug}`} className="slide-panel" role="region" aria-labelledby={`slide-title-${project.slug}`} hidden={!open}>

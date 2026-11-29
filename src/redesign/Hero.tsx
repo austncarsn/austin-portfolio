@@ -36,7 +36,6 @@ export default function Hero() {
       <h1 id="home-title">austin carson</h1>
       <div className="intro-bottom">
         <p>Design engineer working with<br className="desktop-break" /> interfaces, prompts, and visual systems.</p>
-        <Link className="text-link" to="/#work">Explore the work <ArrowDown className="ui-icon" aria-hidden="true" /></Link>
       </div>
       {!reduced && <button className="hero-motion-toggle" type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused}>
         {paused ? <Play className="ui-icon" aria-hidden="true" /> : <Pause className="ui-icon" aria-hidden="true" />}
@@ -45,6 +44,7 @@ export default function Hero() {
     </div>
     <div className="hero-shelf-column">
       <div className="hero-shelves" role="img" aria-label="Three-tier white powder-coated shelves with thin red front edges"><PowderShelfSystem /></div>
+      <Link className="text-link hero-work-link" to="/#work">Explore the work <ArrowDown className="ui-icon" aria-hidden="true" /></Link>
     </div>
   </section>;
 }
