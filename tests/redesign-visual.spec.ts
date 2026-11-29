@@ -36,7 +36,16 @@ for (const width of [375, 768, 1440]) {
         minimumTextSize: Math.min(...Array.from(document.querySelectorAll('#root *')).filter(element => element.getClientRects().length && Array.from(element.childNodes).some(node => node.nodeType === Node.TEXT_NODE && node.textContent?.trim())).map(element => parseFloat(getComputedStyle(element).fontSize))),
       }));
       expect(metrics.contentWidth).toBe(metrics.width);
-      expect(metrics.libraryColumns).toBe(width < 1024 ? 1 : 2);
+      expect(metrics.libraryColumns).toBe(width < 1024 ? 1 : 6);
+      if (width === 1440) {
+        const featured = await page.locator('.project-slide[data-featured="true"]').all();
+        const bounds = await Promise.all(featured.map(slide => slide.boundingBox()));
+        expect(bounds).toHaveLength(3);
+        expect(new Set(bounds.map(box => box!.y)).size).toBe(1);
+        expect(new Set(bounds.map(box => Math.round(box!.height))).size).toBe(1);
+        const regular = await page.locator('.project-slide[data-featured="false"]').first().boundingBox();
+        expect(regular!.y).toBeGreaterThan(bounds[0]!.y + bounds[0]!.height);
+      }
       expect(metrics.shopColumns).toBe(width < 641 ? 1 : width < 1024 ? 2 : 3);
       expect(metrics.background).toBe(colorScheme === 'dark' ? 'rgb(11, 12, 14)' : 'rgb(247, 247, 242)');
       expect(metrics.heroSize).toBeGreaterThan(metrics.sectionSize);

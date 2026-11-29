@@ -43,6 +43,12 @@ export const projects = originalProjects.map(project => {
   return project;
 });
 
+// One reading order for the library, catalog numbers, and case navigation.
+export const orderedProjects = [
+  ...featuredSlugs.flatMap(slug => projects.find(project => project.slug === slug) || []),
+  ...projects.filter(project => !featuredSlugs.includes(project.slug)),
+];
+
 export { pieces };
 export type Piece = (typeof pieces)[number];
 

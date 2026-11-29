@@ -134,15 +134,16 @@
   .detail-header h1 { font-size: var(--type-page); margin: 20px 0 28px; }
   .lead { font-size: var(--type-lead); font-weight: 400; line-height: 1.45; letter-spacing: -0.015em; }
   .detail-header .text-link { margin-top: 22px; }
+  .case-type { color: var(--muted); font-size: var(--type-control); margin-top: 20px; }
   .case-hero img { width: 100%; max-height: 720px; object-fit: contain; background: var(--image); }
   .case-hero.portrait img { max-height: 680px; padding: 32px; }
   figcaption { max-width: 72ch; font-size: var(--type-label); line-height: 1.6; color: var(--muted); margin-top: 14px; }
   .case-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(32px, 8vw, 120px); padding: 56px 0; }
-  .case-facts dl { margin: 0; max-width: 240px; }
+  .case-facts dl { margin: 0; max-width: 240px; position: sticky; top: 32px; }
   .case-facts dt { font-size: var(--type-label); text-transform: lowercase; letter-spacing: 0.03em; color: var(--muted); margin-bottom: 9px; }
   .case-facts dd { margin: 0 0 28px; font-size: var(--type-control); }
   .case-copy { max-width: 62ch; }
-  .case-section { margin-bottom: 36px; }
+  .case-section { margin-bottom: 44px; padding-top: 22px; border-top: 1px solid var(--rule); }
   .case-section h2 { font-size: var(--type-subhead); font-weight: 600; line-height: 1.25; letter-spacing: -0.005em; margin-bottom: 18px; }
   .case-section p, .case-section li, .approach-steps p { color: var(--ink); font-size: var(--type-body); line-height: 1.75; }
   .case-section p + p { margin-top: 1em; }
@@ -235,7 +236,7 @@
     .detail-header h1 { overflow-wrap: anywhere; }
     .lead { font-size: 22px; }
     .case-body { grid-template-columns: 1fr; gap: 28px; padding: 42px 0; }
-    .case-facts dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 14px 20px; max-width: none; border-bottom: 1px solid var(--rule); padding-bottom: 28px; }
+  .case-facts dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 14px 20px; max-width: none; border-bottom: 1px solid var(--rule); padding-bottom: 28px; position: static; }
     .case-facts dt, .case-facts dd { margin: 0; }
     .case-gallery .portrait img { height: auto; max-height: 640px; }
     .case-hero.portrait img { max-height: 560px; padding: 20px; }

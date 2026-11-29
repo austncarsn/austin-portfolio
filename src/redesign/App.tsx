@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { getProjectScreenshots, type Project } from '../data/projects';
-import { ABOUT_PARAGRAPHS, BIO, CONTACT_EMAIL, editorialText as text, featuredSlugs, hasUnknown, inquiryHref, matchesProjectSearch, pieces, projects, type Piece } from './content';
+import { ABOUT_PARAGRAPHS, BIO, CONTACT_EMAIL, editorialText as text, hasUnknown, inquiryHref, matchesProjectSearch, orderedProjects, pieces, projects, type Piece } from './content';
 import './styles.css';
 import PowderShelfSystem from './shelf/PowderShelfSystem';
 import ProjectSlides from './ProjectSlides';
@@ -20,6 +20,10 @@ function PageBehavior() {
     document.title = `${project?.title || piece?.name || names[pathname] || 'Design engineer'} | Austin Carson`.toLowerCase();
     const description = document.querySelector('meta[name="description"]');
     description?.setAttribute('content', text(pathname === '/films' ? 'AI-generated films, visual experiments, and imagined worlds by Austin Carson.' : project?.summary || piece?.description || BIO));
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://austincarson.dev${pathname === '/' ? '/' : pathname.replace(/\/$/, '')}`);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description?.getAttribute('content') || BIO);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', `https://austincarson.dev${pathname}`);
     const frame = requestAnimationFrame(() => {
       const target = hash ? document.getElementById(hash.slice(1)) : document.querySelector<HTMLElement>('main');
       if (!firstVisit.current) target?.focus({ preventScroll: true });
@@ -94,9 +98,7 @@ function WorkSection({ standalone = false }: { standalone?: boolean }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const query = standalone ? searchParams.get('q') || '' : '';
   const searching = Boolean(query.trim());
-  const featured = featuredSlugs.flatMap(slug => projects.find(project => project.slug === slug) || []);
-  const remaining = projects.filter(project => !featuredSlugs.includes(project.slug));
-  const ordered = [...featured, ...remaining];
+  const ordered = orderedProjects;
   const matches = ordered.filter(project => matchesProjectSearch(project, query));
   function updateQuery(value: string) {
     setSearchParams(previous => {
@@ -212,7 +214,7 @@ function ProjectPage() {
   const project = projects.find(item => item.slug === projectId);
   if (!project) return <NotFound />;
   const images = getProjectScreenshots(project);
-  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const next = orderedProjects[(orderedProjects.indexOf(project) + 1) % orderedProjects.length];
   const outbound = project.liveUrl || (/^https:\/\//.test(project.url) || project.url.startsWith('/html-projects/') ? project.url : undefined);
   const knownRole = project.role?.filter(role => !hasUnknown(role));
   return <article className="detail-page">
@@ -220,10 +222,11 @@ function ProjectPage() {
     <header className="detail-header">
       <p className="eyebrow">{project.category}{!project.date.startsWith('Documented') && ` / ${project.date}`}</p>
       <h1>{project.title}</h1><p className="lead">{text(project.summary)}</p>
+      <p className="case-type">{project.type || project.category}{project.status && ` / ${project.status}`}</p>
       {outbound && <a className="text-link" href={outbound} target="_blank" rel="noopener noreferrer">Open project <span className="visually-hidden">in a new tab</span><span aria-hidden="true">↗</span></a>}
       {project.slug === 'signal-arcade' && <a className="text-link" href="/work/signal-arcade?view=archive">Open the interactive study <span aria-hidden="true">↗</span></a>}
     </header>
-    {images[0] && <figure className={`case-hero ${project.screenshotLayouts?.[0] === 'portrait' ? 'portrait' : ''}`}><img src={images[0]} alt={project.screenshotAlt || `${project.title} interface`} /><figcaption>{project.evidence ? 'Interface screenshot, November 28, 2026. Claims shown within the image are unverified.' : text(project.screenshotCaptions?.[0] || `${project.title}. Project image from the portfolio archive.`)}</figcaption></figure>}
+    {images[0] && <figure className={`case-hero ${project.screenshotLayouts?.[0] === 'portrait' ? 'portrait' : ''}`}><img src={images[0]} alt={project.screenshotAlt || `${project.title} interface`} /><figcaption>{text(project.screenshotCaptions?.[0] || `${project.title}. Project image from the portfolio archive.`)}</figcaption></figure>}
     <div className="case-body">
       <aside className="case-facts" aria-label="Project details"><dl>
         {Boolean(knownRole?.length) && <><dt>Role</dt><dd>{knownRole?.join(', ')}</dd></>}

@@ -134,6 +134,19 @@ test('project search supports shared URLs, multiple words, empty results, and ke
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chronoflora Studio');
 });
 
+test('featured case navigation follows the project index and updates canonical URLs', async ({ page }) => {
+  await page.goto('/work/svg-converter');
+  const next = page.getByRole('navigation', { name: 'Next project' }).getByRole('link');
+  await expect(next).toHaveText('PromptVault ↗');
+  await next.click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('PromptVault');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://austincarson.dev/work/promptvault');
+  await expect(next).toHaveText('Montana Civic Data ↗');
+  await next.click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Montana Civic Data');
+  await expect(next).toHaveText('Chronoflora Studio ↗');
+});
+
 test('project notes are keyboard accessible and reset between project routes', async ({ page }) => {
   await page.goto('/work/korwin-design-system');
   const summary = page.locator('summary');
