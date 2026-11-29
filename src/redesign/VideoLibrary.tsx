@@ -62,9 +62,11 @@ export default function VideoLibrary() {
       <div className="console-main" data-playing={playing}>
         <div className="screen-label"><span>{selected.category} / {selected.format}</span><span>{duration(selected.duration)}</span></div>
         <div className="film-screen" data-format={selected.format.toLowerCase()} style={{ aspectRatio: `${selected.width} / ${selected.height}` }}>
-          <video key={selected.slug} ref={video} src={selected.src} poster={selected.poster} width={selected.width} height={selected.height} controls playsInline preload="metadata" aria-label={selected.title} aria-describedby="film-description" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setError(true)} />
+          <video key={selected.slug} ref={video} src={selected.src} poster={selected.poster} width={selected.width} height={selected.height} controls playsInline preload="metadata" aria-label={selected.title} aria-describedby="film-description" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setError(true)}>
+            {selected.hasAudio && <track kind="captions" src={selected.captions} srcLang="en" label="English" />}
+          </video>
         </div>
-        <div className="film-now-playing"><div><h2 id="film-title" ref={playerHeading} tabIndex={-1}>{selected.title}</h2><p id="film-description">{selected.description}</p></div><button className="film-play" type="button" onClick={togglePlayback}>{playing ? 'Pause film' : 'Play film'}<span aria-hidden="true">{playing ? <Pause className="ui-icon" /> : <Play className="ui-icon" />}</span></button></div>
+        <div className="film-now-playing"><div><h2 id="film-title" ref={playerHeading} tabIndex={-1}>{selected.title}</h2><p id="film-description">{selected.description}{!selected.hasAudio && ' Silent film.'}</p></div><button className="film-play" type="button" onClick={togglePlayback}>{playing ? 'Pause film' : 'Play film'}<span aria-hidden="true">{playing ? <Pause className="ui-icon" /> : <Play className="ui-icon" />}</span></button></div>
         {error && <p className="film-error" role="status">Playback is unavailable here. <a href={selected.src}>Open the video file</a>.</p>}
       </div>
     </section>

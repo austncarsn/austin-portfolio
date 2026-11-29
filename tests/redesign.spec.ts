@@ -120,6 +120,7 @@ test('homepage features three projects and links to the complete project index',
   await expect(page.locator('.slide-title')).toHaveText(['VectorStudio', 'PromptVault', 'Montana Civic Data']);
   await expect(page.getByRole('link', { name: 'View all 23 projects', exact: true })).toHaveAttribute('href', '/work');
   await expect(page.locator('.piece-card')).toHaveCount(8);
+  await expect(page.locator('.piece-card a[href="/shop/obsidian-profile"] img')).toHaveAttribute('src', '/storefront/tulip-relief.webp');
   expect(await page.locator('main > section').evaluateAll(elements => elements.map(el => el.id))).toEqual(['', 'work', 'films', 'shop', 'about', 'contact']);
   expect(await page.locator('link[rel="stylesheet"], style').evaluateAll(elements => elements.map(el => el.getAttribute('href') || el.getAttribute('data-vite-dev-id') || '').join(' '))).not.toContain('globals.css');
   await expect(page.locator('body')).not.toContainText('72%');
@@ -440,7 +441,12 @@ test('film library supports entry, filters, selection links, and theme restorati
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(247, 247, 242)');
 });
 
-test('every film plays on request without distortion or autoplay', async ({ page }) => {
+test('every film plays on request with the correct caption track or silent label', async ({ page }) => {
+  const soundtracks = new Map([
+    ['Cosmic stardust', 'cosmic-stardust'],
+    ['Celestial ram', 'celestial-ram'],
+    ['Amethyst orbit', 'amethyst-orbit'],
+  ]);
   await page.goto('/films');
   for (const title of ['Cosmic stardust', 'Celestial ram', 'Amethyst orbit', 'Ethereal flames', 'Retro racing thrills', 'Peaceful panda moments']) {
     await page.getByRole('button', { name: `Select ${title}`, exact: true }).click();
@@ -450,9 +456,24 @@ test('every film plays on request without distortion or autoplay', async ({ page
     expect(await video.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true);
     const dimensions = await video.evaluate(el => { const v = el as HTMLVideoElement; return { actual: v.videoWidth / v.videoHeight, declared: v.width / v.height }; });
     expect(dimensions.actual).toBeCloseTo(dimensions.declared, 3);
+    const soundtrack = soundtracks.get(title);
+    const track = video.locator('track[kind="captions"]');
+    if (soundtrack) {
+      await expect(track).toHaveAttribute('src', `/assets/films/${soundtrack}.en.vtt`);
+      await expect(track).toHaveAttribute('srclang', 'en');
+      await expect(track).toHaveAttribute('label', 'English');
+      await track.evaluate(el => { (el as HTMLTrackElement).track.mode = 'showing'; });
+      await expect.poll(() => track.evaluate(el => (el as HTMLTrackElement).track.cues?.length ?? 0)).toBeGreaterThan(0);
+    } else {
+      await expect(track).toHaveCount(0);
+      await expect(page.locator('#film-description')).toContainText('Silent film.');
+    }
     await page.getByRole('button', { name: 'Play film', exact: true }).click();
     await expect.poll(() => video.evaluate(el => (el as HTMLVideoElement).currentTime)).toBeGreaterThan(0);
     await page.getByRole('button', { name: 'Pause film', exact: true }).click();
+    if (soundtrack) {
+      await expect.poll(() => track.evaluate(el => (el as HTMLTrackElement).track.activeCues?.length ?? 0)).toBe(1);
+    }
     expect(await video.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true);
     await expect(page.locator('.film-error')).toHaveCount(0);
   }
