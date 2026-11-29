@@ -83,16 +83,18 @@ test('sentence case and lowercase identity preserve project names and fonts', as
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('austin carson');
 });
 
-test('homepage retains every project, all eight pieces, and the approved order', async ({ page }) => {
+test('homepage features three projects and links to the complete project index', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('austin carson');
-  for (const project of projects) {
-    await expect(page.getByRole('button', { name: project.title, exact: true })).toHaveCount(1);
-  }
+  await expect(page.locator('.slide-title')).toHaveText(['VectorStudio', 'PromptVault', 'Montana Civic Data']);
+  await expect(page.getByRole('link', { name: 'View all 23 projects', exact: true })).toHaveAttribute('href', '/work');
   await expect(page.locator('.piece-card')).toHaveCount(8);
   expect(await page.locator('main > section').evaluateAll(elements => elements.map(el => el.id))).toEqual(['', 'work', 'films', 'shop', 'about', 'contact']);
   expect(await page.locator('link[rel="stylesheet"], style').evaluateAll(elements => elements.map(el => el.getAttribute('href') || el.getAttribute('data-vite-dev-id') || '').join(' '))).not.toContain('globals.css');
   await expect(page.locator('body')).not.toContainText('72%');
+  await page.getByRole('link', { name: 'View all 23 projects', exact: true }).click();
+  await expect(page.locator('.project-slide')).toHaveCount(23);
+  for (const project of projects) await expect(page.getByRole('button', { name: project.title, exact: true })).toHaveCount(1);
 });
 
 for (const project of projects) {
@@ -182,7 +184,7 @@ test('project search supports shared URLs, multiple words, empty results, and ke
   await expect(page.locator('.project-slide')).toHaveCount(2);
   await query.fill('zz-no-project-zz');
   await expect(page.getByRole('status')).toHaveText('0 projects found');
-  await expect(page.getByText(/No projects match this search/)).toBeVisible();
+  await expect(page.getByText(/No projects match these filters/)).toBeVisible();
   await page.getByRole('button', { name: 'Clear search', exact: true }).focus();
   await page.keyboard.press('Enter');
   await expect(query).toBeFocused();
@@ -211,6 +213,54 @@ test('featured case navigation follows the project index and updates canonical U
   await next.click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Montana Civic Data');
   await expect(next).toHaveText('Chronoflora Studio');
+});
+
+test('category filters cover the full index and combine with shareable search', async ({ page }) => {
+  await page.goto('/work');
+  const groups = page.getByRole('group', { name: 'Filter projects' });
+  const catalog = new Set<string>();
+  let total = 0;
+  for (const name of ['Tools', 'Design systems', 'Learning', 'Archives', 'Experiments']) {
+    await groups.getByRole('button', { name, exact: true }).click();
+    await expect(groups.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'true');
+    const titles = await page.locator('.slide-title').allTextContents();
+    expect(titles.length).toBeGreaterThan(0);
+    titles.forEach(title => catalog.add(title));
+    total += titles.length;
+  }
+  expect(catalog.size).toBe(23);
+  expect(total).toBe(23);
+  await page.goto('/work?category=tools&q=SVG+converter');
+  await expect(page.locator('.slide-title')).toHaveText('VectorStudio');
+  await expect(groups.getByRole('button', { name: 'Tools', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await groups.getByRole('button', { name: 'Learning', exact: true }).click();
+  await expect(page.getByRole('status')).toHaveText('0 projects found');
+  await page.reload();
+  await expect(page.getByRole('searchbox')).toHaveValue('SVG converter');
+  await page.getByRole('button', { name: 'Reset filters', exact: true }).click();
+  await expect(page).toHaveURL(/\/work$/);
+  await expect(page.locator('.project-slide')).toHaveCount(23);
+  await expect(page.getByRole('searchbox')).toBeFocused();
+  const colors = await page.locator('.project-slide').evaluateAll(slides => slides.map(slide => ({ featured: slide.getAttribute('data-featured') === 'true', edge: getComputedStyle(slide.querySelector('.slide-paper')!).borderLeftColor })));
+  expect(colors.every(item => item.edge === (item.featured ? 'rgb(200, 58, 43)' : 'rgba(0, 0, 0, 0)'))).toBe(true);
+});
+
+test('sticky navigation remains visible and hash destinations clear the header', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [375, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Explore the work', exact: true }).click();
+    const header = (await page.locator('.site-header').boundingBox())!;
+    const work = (await page.locator('#work-heading').boundingBox())!;
+    expect(header.y).toBe(0);
+    expect(work.y).toBeGreaterThan(header.height);
+    await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
+    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Contact', exact: true }).click();
+    await expect(page.locator('.contact-email')).toHaveAttribute('href', 'mailto:austncarsn@gmail.com');
+    await expect(page.locator('.contact-email .ui-icon')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
 });
 
 test('project notes are keyboard accessible and reset between project routes', async ({ page }) => {

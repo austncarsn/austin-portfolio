@@ -57,9 +57,21 @@ export const projects = originalProjects.map(source => {
   return project;
 });
 
+// Groups use existing descriptive categories, not inferred client or employment claims.
+export const projectFilters = [
+  { id: 'all', label: 'All projects', categories: [] as string[] },
+  { id: 'tools', label: 'Tools', categories: ['SVG converter', 'Video workflow', 'Color tool', 'Prompt tool', 'Tool', 'Web app', 'Prompt system'] },
+  { id: 'design-systems', label: 'Design systems', categories: ['Design system', 'Brand system', 'SVG collection', 'Icon system'] },
+  { id: 'learning', label: 'Learning', categories: ['Learning interface', 'Native learning tool', 'Learning app'] },
+  { id: 'archives', label: 'Archives', categories: ['Data site', 'Archive', 'Guide'] },
+  { id: 'experiments', label: 'Experiments', categories: ['AI interface', 'Prototype', 'Brand experience', 'Motion study'] },
+];
+
+export const selectedProjects = featuredSlugs.flatMap(slug => projects.find(project => project.slug === slug) || []);
+
 // One reading order for the library, catalog numbers, and case navigation.
 export const orderedProjects = [
-  ...featuredSlugs.flatMap(slug => projects.find(project => project.slug === slug) || []),
+  ...selectedProjects,
   ...projects.filter(project => !featuredSlugs.includes(project.slug)),
 ];
 

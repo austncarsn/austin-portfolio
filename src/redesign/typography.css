@@ -1,3 +1,6 @@
+/* Establish the cascade before any lazy component stylesheet loads. */
+@layer reset, theme, layout, portfolio-components, responsive;
+
 @font-face {
   font-family: 'Talivo Display';
   font-style: normal;

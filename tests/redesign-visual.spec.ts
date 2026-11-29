@@ -43,8 +43,7 @@ for (const width of [375, 768, 1440]) {
         expect(bounds).toHaveLength(3);
         expect(new Set(bounds.map(box => box!.y)).size).toBe(1);
         expect(new Set(bounds.map(box => Math.round(box!.height))).size).toBe(1);
-        const regular = await page.locator('.project-slide[data-featured="false"]').first().boundingBox();
-        expect(regular!.y).toBeGreaterThan(bounds[0]!.y + bounds[0]!.height);
+        await expect(page.locator('.project-slide')).toHaveCount(3);
       }
       expect(metrics.shopColumns).toBe(width < 641 ? 1 : width < 1024 ? 2 : 3);
       expect(metrics.background).toBe(colorScheme === 'dark' ? 'rgb(11, 12, 14)' : 'rgb(247, 247, 242)');
@@ -99,10 +98,28 @@ for (const width of [375, 768, 1440]) {
       await page.getByRole('button', { name: 'Close VectorStudio', exact: true }).click();
       await page.locator('.gazpacho-journey').evaluate(element => element.scrollIntoView({ block: 'center' }));
       await page.screenshot({ path: testInfo.outputPath(`gazpacho-${width}-${colorScheme}.png`) });
-      for (const route of ['/work?q=SVG+converter', '/work?q=zz-no-project-zz', '/work/promptvault', '/shop/lady-portrait', '/films', '/about', '/contact', ...projects.filter(project => project.evidence).map(project => `/work/${project.slug}`)]) {
+      for (const route of ['/work', '/work?category=design-systems', '/work?q=SVG+converter', '/work?q=zz-no-project-zz', '/work/promptvault', '/shop/lady-portrait', '/films', '/about', '/contact', ...projects.filter(project => project.evidence).map(project => `/work/${project.slug}`)]) {
         await page.goto(route);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        if (route === '/work?category=design-systems') {
+          const selectedFilter = page.getByRole('button', { name: 'Design systems', exact: true });
+          const colors = await selectedFilter.evaluate(el => ({ text: getComputedStyle(el).color, background: getComputedStyle(el).backgroundColor }));
+          expect(contrast(colors.text, colors.background)).toBeGreaterThanOrEqual(4.5);
+        }
+        if (route === '/work') {
+          await expect(page.locator('.project-slide')).toHaveCount(23);
+          await expect(page.getByRole('group', { name: 'Filter projects' })).toBeVisible();
+          for (const title of await page.locator('.slide-title').all()) {
+            expect(await title.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+          }
+          if (width === 1440) {
+            const featured = (await page.locator('.project-slide[data-featured="true"]').first().boundingBox())!;
+            const regular = (await page.locator('.project-slide[data-featured="false"]').first().boundingBox())!;
+            expect(regular.y).toBeGreaterThan(featured.y + featured.height);
+          }
+          await page.screenshot({ path: testInfo.outputPath(`project-index-${width}-${colorScheme}.png`) });
+        }
         if (route === '/films') {
           await page.evaluate(() => document.fonts.ready);
           await expect(page.locator('.film-card')).toHaveCount(6);

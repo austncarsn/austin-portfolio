@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { getProjectScreenshots, type Project } from '../data/projects';
-import { ABOUT_PARAGRAPHS, BIO, CONTACT_EMAIL, editorialText as text, hasUnknown, inquiryHref, matchesProjectSearch, orderedProjects, pieces, projects, type Piece } from './content';
+import { ABOUT_PARAGRAPHS, BIO, CONTACT_EMAIL, editorialText as text, hasUnknown, inquiryHref, matchesProjectSearch, orderedProjects, pieces, projectFilters, projects, selectedProjects, type Piece } from './content';
 import { ArrowDown, ArrowLeft, ArrowUpRight, Mail, Moon, Search, Sun, X } from 'lucide-react';
 import FallingHotDog from './FallingHotDog';
 import './styles.css';
@@ -39,6 +39,16 @@ function PageBehavior() {
 }
 
 function Header() {
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const element = header.current;
+    if (!element) return;
+    const updateHeight = () => document.documentElement.style.setProperty('--header-height', `${element.getBoundingClientRect().height}px`);
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(element);
+    return () => { observer.disconnect(); document.documentElement.style.removeProperty('--header-height'); };
+  }, []);
   const { pathname } = useLocation();
   const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark');
   const [explicitTheme, setExplicitTheme] = useState(() => {
@@ -62,7 +72,7 @@ function Header() {
     setExplicitTheme(true);
     try { localStorage.setItem('portfolio-theme', next ? 'dark' : 'light'); } catch { /* Theme remains usable without storage. */ }
   }
-  return <header className="site-header shell">
+  return <div className="site-header-wrap"><header ref={header} className="site-header shell">
     <Link className="brand-icon" to="/" aria-label="austin carson home"><img src="/assets/icons/ac-logo-color-block.svg" alt="" width="40" height="40" /></Link>
     <nav aria-label="Main navigation">
       <NavLink to="/work">Work</NavLink>
@@ -72,7 +82,7 @@ function Header() {
       <NavLink to="/contact">Contact</NavLink>
     </nav>
     {pathname !== '/films' && <button className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${dark ? 'light' : 'dark'} theme`}>{dark ? <Sun className="ui-icon" aria-hidden="true" /> : <Moon className="ui-icon" aria-hidden="true" />}{dark ? 'Light' : 'Dark'}</button>}
-  </header>;
+  </header></div>;
 }
 
 function Footer() {
@@ -99,9 +109,18 @@ function WorkSection({ standalone = false }: { standalone?: boolean }) {
   const searchInput = useRef<HTMLInputElement>(null);
   const [searchParams, setSearchParams] = useSearchParams();
   const query = standalone ? searchParams.get('q') || '' : '';
-  const searching = Boolean(query.trim());
-  const ordered = orderedProjects;
-  const matches = ordered.filter(project => matchesProjectSearch(project, query));
+  const selectedFilter = projectFilters.find(filter => standalone && filter.id === searchParams.get('category')) || projectFilters[0];
+  const filtering = Boolean(query.trim()) || selectedFilter.id !== 'all';
+  const ordered = standalone ? orderedProjects : selectedProjects;
+  const matches = ordered.filter(project => matchesProjectSearch(project, query) && (selectedFilter.id === 'all' || selectedFilter.categories.includes(project.category)));
+  function updateCategory(category: string) {
+    setSearchParams(previous => {
+      const next = new URLSearchParams(previous);
+      if (category === 'all') next.delete('category');
+      else next.set('category', category);
+      return next;
+    }, { replace: true });
+  }
   function updateQuery(value: string) {
     setSearchParams(previous => {
       const next = new URLSearchParams(previous);
@@ -116,16 +135,17 @@ function WorkSection({ standalone = false }: { standalone?: boolean }) {
     {standalone && <form className="work-search" role="search" onSubmit={event => event.preventDefault()}>
       <label htmlFor="project-query">Find a project</label>
       <div className="search-field"><Search className="ui-icon search-icon" aria-hidden="true" /><input ref={searchInput} id="project-query" type="search" value={query} onChange={event => updateQuery(event.target.value)} placeholder="Search projects, disciplines, or tools" aria-describedby="project-results" />{query && <button type="button" onClick={() => { updateQuery(''); searchInput.current?.focus(); }}><X className="ui-icon" aria-hidden="true" />Clear search</button>}</div>
-      <p id="project-results" role="status">{searching ? `${matches.length} ${matches.length === 1 ? 'project' : 'projects'} found` : `${projects.length} projects. Select a slide to open a project.`}</p>
+      <p id="project-results" role="status">{filtering ? `${matches.length} ${matches.length === 1 ? 'project' : 'projects'} found` : `${projects.length} projects. Select a slide to open a project.`}</p>
     </form>}
+    {standalone && <div className="project-filters" role="group" aria-label="Filter projects">{projectFilters.map(filter => <button key={filter.id} type="button" aria-pressed={selectedFilter.id === filter.id} onClick={() => updateCategory(filter.id)}>{filter.label}</button>)}</div>}
     <section className="project-index" id="project-index" aria-labelledby="project-index-title" tabIndex={-1}>
       <div className="index-heading">
-        <div>{standalone ? <h2 className="list-heading" id="project-index-title">{searching ? 'Search results' : 'Project index'}</h2> : <h3 className="list-heading" id="project-index-title">Project index</h3>}<p className="index-instruction">Select a slide to explore the work.</p></div>
-        <p className="index-count">{searching ? matches.length : ordered.length} {(searching ? matches.length : ordered.length) === 1 ? 'project' : 'projects'}</p>
+        <div>{standalone ? <h2 className="list-heading" id="project-index-title">{filtering ? 'Filtered projects' : 'Project index'}</h2> : <h3 className="list-heading" id="project-index-title">Selected work</h3>}<p className="index-instruction">Select a slide to open a preview or live app.</p></div>
+        <p className="index-count">{filtering ? matches.length : ordered.length} {(filtering ? matches.length : ordered.length) === 1 ? 'project' : 'projects'}</p>
       </div>
-      {searching && !matches.length ? <p className="search-empty">No projects match this search. Try a project name, a discipline, or a tool such as React.</p> : <ProjectSlides key={query} items={searching ? matches : ordered} standalone={standalone} />}
+      {filtering && !matches.length ? <div className="search-empty"><p>No projects match these filters. Try a different category or search term.</p><button type="button" onClick={() => { setSearchParams({}, { replace: true }); searchInput.current?.focus(); }}>Reset filters</button></div> : <ProjectSlides key={`${query}:${selectedFilter.id}`} items={matches} standalone={standalone} />}
     </section>
-    {!standalone && <Link className="text-link index-link" to="/work">Explore the project index <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>}
+    {!standalone && <Link className="text-link index-link" to="/work">View all {projects.length} projects <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>}
   </section>;
 }
 
@@ -165,7 +185,7 @@ function ContactSection({ standalone = false }: { standalone?: boolean }) {
   return <section id="contact" className="page-section contact-section" aria-labelledby="contact-heading" tabIndex={-1}>
     {standalone ? <div className="page-intro"><p className="eyebrow">Get in touch</p><h1 id="contact-heading">Contact</h1></div>
       : <SectionHeading number="05" title="Contact" id="contact-heading" />}
-    <a className="contact-email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+    <p className="contact-label">Start a conversation</p><a className="contact-email" href={`mailto:${CONTACT_EMAIL}`}><Mail className="ui-icon" aria-hidden="true" /><span>{CONTACT_EMAIL}</span></a>
   </section>;
 }
 

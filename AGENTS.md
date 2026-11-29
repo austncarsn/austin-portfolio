@@ -72,7 +72,7 @@ The preview branch runs `tests/redesign.spec.ts` with `npm test` and responsive 
 - Keep the packaged font version explicit. The preview uses Talivo 0.10.3, a development candidate. Do not change the font source project or substitute an unreviewed working build.
 - Use sentence case for UI text. Keep the name austin carson lowercase. Preserve proper project names, acronyms, source records, paths, and URLs.
 - The hero uses warm white powder-coated shelves with a thin #C83A2B red front edge. Preserve the original chrome components.
-- Work uses histology-inspired project slides. The selected three projects lead the same 23-project library. One slide opens at a time.
+- Work uses histology-inspired project slides. The homepage shows only the three selected projects. The searchable, filterable 23-project library lives at /work. A red edge identifies selected work. One slide opens at a time.
 - Gazpacho uses a separately cleaned copy of the original pet sprite sheet between the hero and Work. Preserve randomized roaming, quiet idle actions, pause, offscreen suspension, and reduced-motion behavior. Preserve the original sheet and exact frame geometry.
 - The film library is a separate pure-black #000000 starfield theater at `/films`. Its restrained amber, ice, and violet accents are intentional. Size each video fluidly without cropping or stretching. Preserve the portfolio theme when leaving the exhibit.
 - The crystal banana shelf decoration is deferred. Do not substitute the banana sticker.
@@ -85,6 +85,7 @@ The preview branch runs `tests/redesign.spec.ts` with `npm test` and responsive 
 ## Interaction Rules
 
 - Keep interaction design restrained: border changes, text color shifts, subtle background shifts, opacity, and very small transforms only.
+- Keep primary navigation sticky and account for its measured height in scroll and focus offsets.
 - Use visible focus states on all interactive elements.
 - Respect `prefers-reduced-motion`.
 - Do not add cursor following effects, pointer tracked radial highlights, flashlight hovers, scan animations, or glow trails. The requested falling hot dog is an exception for ornamental motion: one image at a time, randomized intervals and positions, a pause control, hidden-tab suspension, and no animation with reduced motion.
