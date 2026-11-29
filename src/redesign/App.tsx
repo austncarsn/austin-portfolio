@@ -4,6 +4,8 @@ import { getProjectScreenshots, type Project } from '../data/projects';
 import { ABOUT_PARAGRAPHS, BIO, CONTACT_EMAIL, editorialText as text, featuredSlugs, hasUnknown, inquiryHref, matchesProjectSearch, pieces, projects, type Piece } from './content';
 import './styles.css';
 import PowderShelfSystem from './shelf/PowderShelfSystem';
+import ProjectSlides from './ProjectSlides';
+import GazpachoJourney from './GazpachoJourney';
 
 function PageBehavior() {
   const { pathname, hash } = useLocation();
@@ -82,33 +84,6 @@ function SectionHeading({ number, title, detail, id }: { number: string; title: 
   </div>;
 }
 
-function FeaturedProject({ project, index }: { project: Project; index: number }) {
-  const image = getProjectScreenshots(project)[0];
-  return <article className="featured-project">
-    <Link to={`/work/${project.slug}`} className="image-link" tabIndex={-1} aria-hidden="true">
-      <div className="project-image">{image && <img src={image} alt="" width="1440" height="1000" loading="lazy" />}</div>
-    </Link>
-    <div className="project-meta"><span>{String(index + 1).padStart(2, '0')}</span><span>{project.category}</span></div>
-    <h3><Link to={`/work/${project.slug}`}>{project.title}<span aria-hidden="true"> ↗</span></Link></h3>
-    <p>{text(project.summary)}</p>
-  </article>;
-}
-
-function ProjectList({ items }: { items: Project[] }) {
-  const orderedSlugs = [...featuredSlugs, ...projects.filter(project => !featuredSlugs.includes(project.slug)).map(project => project.slug)];
-  return <>
-    <div className="index-columns" aria-hidden="true"><span>No.</span><span>Project / discipline</span><span>Overview</span><span /></div>
-    <ul className="project-list" aria-labelledby="project-index-title">{items.map(project => <li key={project.slug}>
-      <Link to={`/work/${project.slug}`} aria-labelledby={`index-title-${project.slug}`} aria-describedby={`index-summary-${project.slug}`}>
-        <span className="list-number" aria-hidden="true">{String(orderedSlugs.indexOf(project.slug) + 1).padStart(2, '0')}</span>
-        <span className="list-project"><span className="list-title" id={`index-title-${project.slug}`}>{project.title}</span><span className="list-category">{project.category}</span></span>
-        <span className="list-summary" id={`index-summary-${project.slug}`}>{text(project.summary)}</span>
-        <span className="list-arrow" aria-hidden="true">→</span>
-      </Link>
-    </li>)}</ul>
-  </>;
-}
-
 function WorkSection({ standalone = false }: { standalone?: boolean }) {
   const searchInput = useRef<HTMLInputElement>(null);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -116,7 +91,8 @@ function WorkSection({ standalone = false }: { standalone?: boolean }) {
   const searching = Boolean(query.trim());
   const featured = featuredSlugs.flatMap(slug => projects.find(project => project.slug === slug) || []);
   const remaining = projects.filter(project => !featuredSlugs.includes(project.slug));
-  const matches = projects.filter(project => matchesProjectSearch(project, query));
+  const ordered = [...featured, ...remaining];
+  const matches = ordered.filter(project => matchesProjectSearch(project, query));
   function updateQuery(value: string) {
     setSearchParams(previous => {
       const next = new URLSearchParams(previous);
@@ -131,18 +107,14 @@ function WorkSection({ standalone = false }: { standalone?: boolean }) {
     {standalone && <form className="work-search" role="search" onSubmit={event => event.preventDefault()}>
       <label htmlFor="project-query">Find a project</label>
       <div className="search-field"><input ref={searchInput} id="project-query" type="search" value={query} onChange={event => updateQuery(event.target.value)} placeholder="Search projects, disciplines, or tools" aria-describedby="project-results" />{query && <button type="button" onClick={() => { updateQuery(''); searchInput.current?.focus(); }}>Clear search</button>}</div>
-      <p id="project-results" role="status">{searching ? `${matches.length} ${matches.length === 1 ? 'project' : 'projects'} found` : `${projects.length} projects. Selected work first, followed by the full index.`}</p>
+      <p id="project-results" role="status">{searching ? `${matches.length} ${matches.length === 1 ? 'project' : 'projects'} found` : `${projects.length} projects. Select a slide to open a project.`}</p>
     </form>}
-    {!searching && <>
-      {standalone && <h2 className="visually-hidden">Featured work</h2>}
-      <div className="featured-grid">{featured.map((project, index) => <FeaturedProject key={project.slug} project={project} index={index} />)}</div>
-    </>}
     <section className="project-index" id="project-index" aria-labelledby="project-index-title" tabIndex={-1}>
       <div className="index-heading">
-        {standalone ? <h2 className="list-heading" id="project-index-title">{searching ? 'Search results' : 'Project index'}</h2> : <h3 className="list-heading" id="project-index-title">Project index</h3>}
-        <p className="index-count">{searching ? matches.length : remaining.length} {(searching ? matches.length : remaining.length) === 1 ? 'project' : 'projects'}</p>
+        <div>{standalone ? <h2 className="list-heading" id="project-index-title">{searching ? 'Search results' : 'Project index'}</h2> : <h3 className="list-heading" id="project-index-title">Project index</h3>}<p className="index-instruction">Select a slide to explore the work.</p></div>
+        <p className="index-count">{searching ? matches.length : ordered.length} {(searching ? matches.length : ordered.length) === 1 ? 'project' : 'projects'}</p>
       </div>
-      {searching && !matches.length ? <p className="search-empty">No projects match this search. Try a project name, a discipline, or a tool such as React.</p> : <ProjectList items={searching ? matches : remaining} />}
+      {searching && !matches.length ? <p className="search-empty">No projects match this search. Try a project name, a discipline, or a tool such as React.</p> : <ProjectSlides key={query} items={searching ? matches : ordered} standalone={standalone} />}
     </section>
     {!standalone && <Link className="text-link index-link" to="/work">Explore the project index <span aria-hidden="true">↗</span></Link>}
   </section>;
@@ -200,6 +172,7 @@ function Home() {
         <PowderShelfSystem />
       </div>
     </section>
+    <GazpachoJourney />
     <WorkSection /><ShopSection /><AboutSection /><ContactSection />
   </>;
 }

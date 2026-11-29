@@ -21,7 +21,7 @@ test('homepage retains every project, all eight pieces, and the approved order',
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Austin Carson');
   for (const project of projects) {
-    await expect(page.locator(`#work h3 a[href="/work/${project.slug}"], #work .project-list a[href="/work/${project.slug}"]`)).toHaveCount(1);
+    await expect(page.getByRole('button', { name: project.title, exact: true })).toHaveCount(1);
   }
   await expect(page.locator('.piece-card')).toHaveCount(8);
   expect(await page.locator('main > section').evaluateAll(elements => elements.map(el => el.id))).toEqual(['', 'work', 'shop', 'about', 'contact']);
@@ -100,17 +100,20 @@ test('project search supports shared URLs, multiple words, empty results, and ke
   await page.goto('/work?q=SVG+converter');
   const query = page.getByRole('searchbox', { name: 'Find a project' });
   await expect(query).toHaveValue('SVG converter');
-  await expect(page.locator('.project-list li')).toHaveCount(1);
-  await expect(page.locator('.project-list')).toContainText('VectorStudio');
-  await expect(page.locator('.project-list .list-number')).toHaveText('01');
-  const converter = page.getByRole('link', { name: 'VectorStudio', exact: true });
-  await expect(converter).toHaveAccessibleDescription(/A browser tool for converting images into SVGs/);
+  await expect(page.locator('.project-slide')).toHaveCount(1);
+  await expect(page.locator('.slide-library')).toContainText('VectorStudio');
+  await expect(page.locator('.slide-library .slide-number')).toHaveText('01');
+  const converter = page.getByRole('button', { name: 'VectorStudio', exact: true });
+  await converter.click();
+  await expect(converter).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.slide-summary')).toContainText('A browser tool for converting images into SVGs');
+  await expect(page.locator('iframe')).toHaveCount(0);
   await expect(page.getByRole('status')).toHaveText('1 project found');
   await expect(page.locator('.featured-grid')).toHaveCount(0);
   await query.fill('  swiftUI  ');
-  await expect(page.locator('.project-list')).toContainText('Accession Trainer');
-  await expect(page.locator('.project-list')).toContainText('English Grammar');
-  await expect(page.locator('.project-list li')).toHaveCount(2);
+  await expect(page.locator('.slide-library')).toContainText('Accession Trainer');
+  await expect(page.locator('.slide-library')).toContainText('English Grammar');
+  await expect(page.locator('.project-slide')).toHaveCount(2);
   await query.fill('zz-no-project-zz');
   await expect(page.getByRole('status')).toHaveText('0 projects found');
   await expect(page.getByText(/No projects match this search/)).toBeVisible();
@@ -119,19 +122,16 @@ test('project search supports shared URLs, multiple words, empty results, and ke
   await expect(query).toBeFocused();
   await expect(query).toHaveValue('');
   await expect(page).toHaveURL(/\/work$/);
-  await expect(page.locator('.featured-project')).toHaveCount(3);
-  await expect(page.locator('.project-list li')).toHaveCount(projects.length - 3);
-  const firstIndexRow = page.locator('.project-list li').first();
-  await expect(firstIndexRow.locator('.list-number')).toHaveText('04');
-  const firstTitle = await firstIndexRow.locator('.list-title').textContent();
-  const firstHref = await firstIndexRow.getByRole('link').getAttribute('href');
-  await query.fill(firstTitle!);
-  await expect(page.locator('.project-list li')).toHaveCount(1);
-  await expect(page.locator('.project-list .list-number')).toHaveText('04');
-  await page.locator('.project-list a').focus();
+  await expect(page.locator('.project-slide')).toHaveCount(projects.length);
+  await expect(page.locator('.slide-number').first()).toHaveText('01');
+  await query.fill('Chronoflora Studio');
+  await expect(page.locator('.project-slide')).toHaveCount(1);
+  await expect(page.locator('.slide-number')).toHaveText('04');
+  await page.getByRole('button', { name: 'Chronoflora Studio', exact: true }).focus();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(new RegExp(`${firstHref}$`));
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(firstTitle!);
+  await page.getByRole('link', { name: 'Project notes', exact: true }).click();
+  await expect(page).toHaveURL(/\/work\/chronoflora-studio$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chronoflora Studio');
 });
 
 test('project notes are keyboard accessible and reset between project routes', async ({ page }) => {
@@ -144,6 +144,60 @@ test('project notes are keyboard accessible and reset between project routes', a
   await page.getByRole('navigation', { name: 'Next project' }).getByRole('link').click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Color Rodeo');
   await expect(page.locator('.project-notes')).not.toHaveAttribute('open', '');
+});
+
+test('slides load one app on demand, offer a preview, and restore keyboard focus', async ({ page }) => {
+  const requests: string[] = [];
+  await page.route('https://figma-prompt-generator.vercel.app/**', route => {
+    requests.push(route.request().url());
+    return route.fulfill({ contentType: 'text/html', body: '<html><body><button onclick="this.textContent=\'App interacted\'">Try app</button></body></html>' });
+  });
+  await page.goto('/work');
+  await expect(page.locator('iframe')).toHaveCount(0);
+  expect(requests).toEqual([]);
+  const prompt = page.getByRole('button', { name: 'PromptVault', exact: true });
+  await prompt.click();
+  await expect(page.locator('iframe')).toHaveCount(1);
+  await page.frameLocator('iframe').getByRole('button', { name: 'Try app' }).click();
+  await expect(page.frameLocator('iframe').getByRole('button')).toHaveText('App interacted');
+  await page.getByRole('button', { name: 'View preview', exact: true }).click();
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await expect(page.locator('.slide-preview img')).toBeVisible();
+  await page.getByRole('button', { name: 'Show live app', exact: true }).click();
+  await expect(page.locator('iframe')).toHaveCount(1);
+  const vector = page.getByRole('button', { name: 'VectorStudio', exact: true });
+  await vector.click();
+  await expect(prompt).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Open app in a new tab' })).toHaveAttribute('href', 'https://image-svg-converter-phi.vercel.app/');
+  await page.getByRole('button', { name: 'Close VectorStudio', exact: true }).click();
+  await expect(vector).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(prompt).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Escape');
+  await expect(prompt).toHaveAttribute('aria-expanded', 'false');
+  await expect(prompt).toBeFocused();
+});
+
+test('Gazpacho can pause, arrive, replay, and respect reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const scene = page.locator('.gazpacho-journey');
+  await scene.scrollIntoViewIfNeeded();
+  await expect(scene).toHaveAttribute('data-running', 'true');
+  await page.getByRole('button', { name: 'Pause Gazpacho', exact: true }).click();
+  await expect(scene).toHaveAttribute('data-running', 'false');
+  expect(await page.locator('.gazpacho-sprite').evaluate(el => getComputedStyle(el).animationPlayState)).toBe('paused');
+  await page.getByRole('button', { name: 'Resume Gazpacho', exact: true }).click();
+  await page.locator('.gazpacho-traveler').evaluate(el => el.getAnimations().forEach(animation => animation.finish()));
+  await expect(page.getByRole('button', { name: 'Walk again', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Walk again', exact: true }).click();
+  await expect(scene).toHaveAttribute('data-arrived', 'false');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(scene).toHaveAttribute('data-reduced', 'true');
+  await expect(page.getByRole('button', { name: 'Pause Gazpacho', exact: true })).toHaveCount(0);
+  expect(await page.locator('.gazpacho-sprite').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
 });
 
 test('About contains two supported paragraphs and the intended font loads locally', async ({ page }) => {

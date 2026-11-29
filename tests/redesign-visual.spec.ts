@@ -24,19 +24,19 @@ for (const width of [375, 768, 1440]) {
       const metrics = await page.evaluate(() => ({
         width: innerWidth,
         contentWidth: document.documentElement.scrollWidth,
-        featuredColumns: getComputedStyle(document.querySelector('.featured-grid')!).gridTemplateColumns.split(' ').length,
+        libraryColumns: getComputedStyle(document.querySelector('.slide-library')!).gridTemplateColumns.split(' ').length,
         shopColumns: getComputedStyle(document.querySelector('.shop-grid')!).gridTemplateColumns.split(' ').length,
         background: getComputedStyle(document.documentElement).backgroundColor,
         primary: getComputedStyle(document.querySelector('h1')!).color,
-        muted: getComputedStyle(document.querySelector('.project-meta')!).color,
+        muted: getComputedStyle(document.querySelector('.slide-catalog')!).color,
         heroSize: parseFloat(getComputedStyle(document.querySelector('h1')!).fontSize),
         sectionSize: parseFloat(getComputedStyle(document.querySelector('.section-heading h2')!).fontSize),
-        projectSize: parseFloat(getComputedStyle(document.querySelector('.featured-project h3')!).fontSize),
-        bodySize: parseFloat(getComputedStyle(document.querySelector('.featured-project > p')!).fontSize),
+        projectSize: parseFloat(getComputedStyle(document.querySelector('.slide-title')!).fontSize),
+        bodySize: parseFloat(getComputedStyle(document.querySelector('body')!).fontSize),
         minimumTextSize: Math.min(...Array.from(document.querySelectorAll('#root *')).filter(element => element.getClientRects().length && Array.from(element.childNodes).some(node => node.nodeType === Node.TEXT_NODE && node.textContent?.trim())).map(element => parseFloat(getComputedStyle(element).fontSize))),
       }));
       expect(metrics.contentWidth).toBe(metrics.width);
-      expect(metrics.featuredColumns).toBe(width < 641 ? 1 : 3);
+      expect(metrics.libraryColumns).toBe(width < 1024 ? 1 : 2);
       expect(metrics.shopColumns).toBe(width < 641 ? 1 : width < 1024 ? 2 : 3);
       expect(metrics.background).toBe(colorScheme === 'dark' ? 'rgb(11, 12, 14)' : 'rgb(247, 247, 242)');
       expect(metrics.heroSize).toBeGreaterThan(metrics.sectionSize);
@@ -48,26 +48,17 @@ for (const width of [375, 768, 1440]) {
       expect(ratios.primary).toBeGreaterThanOrEqual(4.5);
       expect(ratios.muted).toBeGreaterThanOrEqual(4.5);
       await testInfo.attach('typography-audit', { body: JSON.stringify({ ...metrics, contrast: ratios }, null, 2), contentType: 'application/json' });
-      const indexRows = await page.locator('.project-list li').evaluateAll(rows => rows.map(row => {
-        const title = row.querySelector('.list-project')!.getBoundingClientRect();
-        const summaryElement = row.querySelector('.list-summary')!;
-        const summary = summaryElement.getBoundingClientRect();
-        const link = row.querySelector('a')!.getBoundingClientRect();
-        return {
-          titleRight: title.right,
-          titleBottom: title.bottom,
-          summaryLeft: summary.left,
-          summaryTop: summary.top,
-          summaryBottom: summary.bottom,
-          linkBottom: link.bottom,
-          clipped: summaryElement.scrollHeight > summaryElement.clientHeight + 1,
-        };
-      }));
-      for (const row of indexRows) {
-        expect(row.clipped).toBe(false);
-        expect(row.summaryBottom).toBeLessThanOrEqual(row.linkBottom);
-        if (width < 641) expect(row.summaryTop).toBeGreaterThanOrEqual(row.titleBottom);
-        else expect(row.summaryLeft).toBeGreaterThanOrEqual(row.titleRight);
+      for (const trigger of await page.locator('.slide-trigger').all()) {
+        const bounds = await trigger.boundingBox();
+        expect(bounds!.height).toBeGreaterThanOrEqual(44);
+        const clipped = await trigger.locator('.slide-title').evaluate(element => {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          const text = range.getBoundingClientRect();
+          const label = element.closest('.slide-paper')!.getBoundingClientRect();
+          return text.left < label.left - 1 || text.right > label.right + 1 || text.top < label.top - 1 || text.bottom > label.bottom + 1;
+        });
+        expect(clipped).toBe(false);
       }
       const heroCopy = await page.locator('.hero-copy').boundingBox();
       const shelf = await page.getByRole('img', { name: "Three-tier white powder-coated shelves with thin red front edges" }).boundingBox();
@@ -90,7 +81,15 @@ for (const width of [375, 768, 1440]) {
       await page.screenshot({ path: screenshotPath, fullPage: true });
       await testInfo.attach(`homepage-${width}-${colorScheme}`, { path: screenshotPath, contentType: 'image/png' });
       await page.locator('#project-index').evaluate(element => element.scrollIntoView({ block: 'start' }));
-      await page.screenshot({ path: testInfo.outputPath(`project-index-${width}-${colorScheme}.png`) });
+      await page.screenshot({ path: testInfo.outputPath(`slide-library-${width}-${colorScheme}.png`) });
+      await page.getByRole('button', { name: 'VectorStudio', exact: true }).click();
+      await expect(page.locator('.slide-preview img')).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      await page.locator('[data-open="true"]').evaluate(element => element.scrollIntoView({ block: 'start' }));
+      await page.screenshot({ path: testInfo.outputPath(`slide-open-${width}-${colorScheme}.png`) });
+      await page.getByRole('button', { name: 'Close VectorStudio', exact: true }).click();
+      await page.locator('.gazpacho-journey').evaluate(element => element.scrollIntoView({ block: 'center' }));
+      await page.screenshot({ path: testInfo.outputPath(`gazpacho-${width}-${colorScheme}.png`) });
       for (const route of ['/work?q=SVG+converter', '/work?q=zz-no-project-zz', '/work/promptvault', '/shop/lady-portrait', '/about', '/contact', ...projects.filter(project => project.evidence).map(project => `/work/${project.slug}`)]) {
         await page.goto(route);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
