@@ -2,10 +2,12 @@ import { expect, test } from '@playwright/test';
 import { projects } from '../src/data/projects';
 import pieces from '../src/redesign/pieces.json' with { type: 'json' };
 
-test('hot dog falls smoothly, pauses, persists, and respects reduced motion', async ({ page }) => {
+test('hot dog falls once on the homepage and does not replay on navigation or reload', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/contact');
+  await expect(page.locator('.hotdog-sky')).toHaveCount(0);
+  await page.getByRole('link', { name: 'austin carson home', exact: true }).click();
   const dog = page.locator('.falling-hotdog');
   await expect(dog).toHaveCount(1, { timeout: 5000 });
   await expect.poll(() => dog.evaluate(el => el.getBoundingClientRect().y)).toBeGreaterThan(0);
@@ -14,44 +16,32 @@ test('hot dog falls smoothly, pauses, persists, and respects reduced motion', as
   const bounds = (await dog.boundingBox())!;
   expect(bounds.x).toBeGreaterThanOrEqual(-4);
   expect(bounds.x + bounds.width).toBeLessThanOrEqual(379);
-  expect(await page.locator('.hotdog-sky').evaluate(el => getComputedStyle(el).pointerEvents)).toBe('none');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
-  await page.getByRole('button', { name: 'Pause hot dog', exact: true }).click();
-  await expect(dog).toHaveCSS('animation-play-state', 'paused');
-  await expect(page.getByRole('button', { name: 'Resume hot dog' })).toHaveAttribute('aria-pressed', 'true');
-  await page.reload();
-  await expect(page.getByRole('button', { name: 'Resume hot dog' })).toBeVisible();
+  await expect(page.locator('.hotdog-sky')).toHaveCSS('z-index', '-1');
+  await expect(page.locator('.hotdog-sky')).toHaveCSS('pointer-events', 'none');
+  await dog.dispatchEvent('animationend');
   await expect(dog).toHaveCount(0);
-  await page.getByRole('button', { name: 'Resume hot dog' }).click();
-  await expect(dog).toHaveCount(1, { timeout: 5000 });
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.install();
+  await page.clock.fastForward(120000);
   await expect(page.locator('.hotdog-sky')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: /hot dog/ })).toHaveCount(0);
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Work', exact: true }).click();
+  await expect(page.locator('.hotdog-sky')).toHaveCount(0);
+  await page.getByRole('link', { name: 'austin carson home', exact: true }).click();
+  await page.clock.runFor(5000);
+  await expect(page.locator('.hotdog-sky')).toHaveCount(0);
+  await page.reload();
+  await page.clock.runFor(5000);
+  await expect(page.locator('.hotdog-sky')).toHaveCount(0);
 });
 
-test('hot dog varies position and timing without accumulating images', async ({ page }) => {
-  await page.clock.install();
+test('hot dog pause, hidden tabs, and reduced motion remain respected', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/contact');
-  await page.clock.runFor(4000);
+  await page.goto('/');
   const dog = page.locator('.falling-hotdog');
-  const positions = new Set<string>();
-  const durations = new Set<string>();
-  for (let cycle = 0; cycle < 4; cycle++) {
-    await expect(dog).toHaveCount(1);
-    const style = await dog.evaluate(el => ({ position: (el as HTMLElement).style.getPropertyValue('--drop-left'), duration: getComputedStyle(el).animationDuration }));
-    positions.add(style.position);
-    durations.add(style.duration);
-    expect(parseFloat(style.duration)).toBeGreaterThanOrEqual(8);
-    expect(parseFloat(style.duration)).toBeLessThanOrEqual(12);
-    await dog.dispatchEvent('animationend');
-    await expect(dog).toHaveCount(0);
-    await page.clock.runFor(5000);
-    await expect(dog).toHaveCount(0);
-    await page.clock.runFor(14000);
-  }
-  expect(positions.size).toBeGreaterThan(1);
-  expect(durations.size).toBeGreaterThan(1);
+  await expect(dog).toHaveCount(1, { timeout: 5000 });
+  await page.getByRole('button', { name: 'Pause hot dog', exact: true }).click();
+  await expect(dog).toHaveCSS('animation-play-state', 'paused');
+  expect(await page.evaluate(() => localStorage.getItem('portfolio-hotdog-paused'))).toBe('true');
+  await page.getByRole('button', { name: 'Resume hot dog', exact: true }).click();
   await page.evaluate(() => {
     Object.defineProperty(document, 'hidden', { configurable: true, value: true });
     document.dispatchEvent(new Event('visibilitychange'));
@@ -62,6 +52,38 @@ test('hot dog varies position and timing without accumulating images', async ({ 
     document.dispatchEvent(new Event('visibilitychange'));
   });
   await expect(dog).toHaveCSS('animation-play-state', 'running');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.hotdog-sky')).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(page.locator('.hotdog-sky')).toHaveCount(0);
+});
+
+test('hero atmosphere and bounded parallax pause and respect reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const hero = page.locator('.home-intro');
+  const copy = page.locator('.hero-copy');
+  await expect(hero).toHaveAttribute('data-running', 'true');
+  await expect(page.locator('.hero-mist span').first()).toHaveCSS('animation-play-state', 'running');
+  const start = await copy.evaluate(el => getComputedStyle(el).transform);
+  await page.evaluate(() => window.scrollTo(0, 220));
+  await expect.poll(() => copy.evaluate(el => getComputedStyle(el).transform)).not.toBe(start);
+  const offset = await copy.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).m42);
+  expect(Math.abs(offset)).toBeLessThanOrEqual(16);
+  await page.getByRole('button', { name: 'Pause atmosphere', exact: true }).click();
+  await expect(hero).toHaveAttribute('data-running', 'false');
+  await expect(page.locator('.hero-mist span').first()).toHaveCSS('animation-play-state', 'paused');
+  const frozen = await copy.evaluate(el => getComputedStyle(el).transform);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(copy).toHaveCSS('transform', frozen);
+  await page.getByRole('button', { name: 'Resume atmosphere', exact: true }).click();
+  await page.locator('#contact').scrollIntoViewIfNeeded();
+  await expect(hero).toHaveAttribute('data-running', 'false');
+  await hero.scrollIntoViewIfNeeded();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(copy).toHaveCSS('transform', 'none');
+  await expect(page.locator('.hero-mist span').first()).toHaveCSS('animation-name', 'none');
+  await expect(page.getByRole('button', { name: /atmosphere/ })).toHaveCount(0);
 });
 
 test('sentence case and lowercase identity preserve project names and fonts', async ({ page }) => {
@@ -197,7 +219,7 @@ test('project search supports shared URLs, multiple words, empty results, and ke
   await expect(page.locator('.slide-number')).toHaveText('04');
   await page.getByRole('button', { name: 'Chronoflora Studio', exact: true }).focus();
   await page.keyboard.press('Enter');
-  await page.getByRole('link', { name: 'Project notes', exact: true }).click();
+  await page.getByRole('link', { name: 'Read case study', exact: true }).click();
   await expect(page).toHaveURL(/\/work\/chronoflora-studio$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chronoflora Studio');
 });
@@ -307,9 +329,16 @@ test('slides load one app on demand, offer a preview, and restore keyboard focus
   await page.keyboard.press('Escape');
   await expect(prompt).toHaveAttribute('aria-expanded', 'false');
   await expect(prompt).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Next case', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Montana Civic Data', exact: true })).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.project-slide[data-open="true"]')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Previous case', exact: true }).click();
+  await expect(prompt).toHaveAttribute('aria-expanded', 'true');
+  await expect(prompt).toBeFocused();
 });
 
-test('Gazpacho varies activities, stays inside the scene, and pauses accessibly', async ({ page }) => {
+test('Gazpacho stays stationary with quiet gestures and no desert backdrop', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.addInitScript(() => {
     let seed = 19;
@@ -318,33 +347,27 @@ test('Gazpacho varies activities, stays inside the scene, and pauses accessibly'
   await page.clock.install();
   await page.goto('/');
   const scene = page.locator('.gazpacho-journey');
+  await page.evaluate(() => document.fonts.ready);
   await scene.scrollIntoViewIfNeeded();
   await expect(scene).toHaveAttribute('data-running', 'true');
+  await expect(scene.locator('svg:not(.ui-icon), .desert-stage, .gazpacho-route')).toHaveCount(0);
+  await expect(scene).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   const activities = new Set<string>();
-  const positions = new Set<number>();
-  let previousSample: { x: number; time: number } | undefined;
+  const positions = new Set<string>();
   for (let second = 0; second < 80; second += 2) {
     await page.clock.runFor(2000);
     activities.add((await scene.getAttribute('data-activity'))!);
-    const actor = await page.locator('.gazpacho-traveler').boundingBox();
-    const path = await page.locator('.gazpacho-route').boundingBox();
-    expect(actor!.x).toBeGreaterThanOrEqual(path!.x - 1);
-    expect(actor!.x + actor!.width).toBeLessThanOrEqual(path!.x + path!.width + 1);
-    const sample = await page.locator('.gazpacho-traveler').evaluate(element => ({ x: element.getBoundingClientRect().x, time: performance.now() }));
-    // Include clock time spent between commands, which varies with runner load.
-    if (previousSample) expect(Math.abs(sample.x - previousSample.x)).toBeLessThanOrEqual(18 * (sample.time - previousSample.time) / 1000 + .6);
-    previousSample = sample;
-    positions.add(Math.round(actor!.x));
+    const sprite = (await page.locator('.gazpacho-sprite').boundingBox())!;
+    const anchor = (await scene.boundingBox())!;
+    positions.add(Math.round(sprite.x - anchor.x) + ':' + Math.round(sprite.y - anchor.y));
   }
-  expect(activities.has('walk-right') || activities.has('walk-left')).toBe(true);
-  expect(['wave', 'hop', 'look', 'inspect'].some(activity => activities.has(activity))).toBe(true);
-  expect(positions.size).toBeGreaterThan(3);
+  expect(activities.has('nod')).toBe(true);
+  expect([...activities].every(activity => ['idle', 'nod', 'wave', 'look', 'inspect'].includes(activity))).toBe(true);
+  expect(positions.size).toBe(1);
   await page.getByRole('button', { name: 'Pause Gazpacho', exact: true }).click();
   await expect(scene).toHaveAttribute('data-running', 'false');
-  const stopped = await page.locator('.gazpacho-traveler').getAttribute('style');
   const frame = await scene.getAttribute('data-frame');
   await page.clock.runFor(10000);
-  expect(await page.locator('.gazpacho-traveler').getAttribute('style')).toBe(stopped);
   expect(await scene.getAttribute('data-frame')).toBe(frame);
   await page.getByRole('button', { name: 'Resume Gazpacho', exact: true }).click();
   await expect(scene).toHaveAttribute('data-running', 'true');

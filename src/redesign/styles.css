@@ -38,9 +38,6 @@
   .brand-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; }
   .brand-icon img { width: 40px; height: 40px; object-fit: contain; }
   .theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 0; border-left: 1px solid var(--rule); padding: 0 0 0 24px; min-width: 58px; min-height: 44px; font-size: var(--type-label); cursor: pointer; }
-  .home-intro { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 72px); padding: 56px 0 64px; }
-  .hero-copy { min-width: 0; }
-  .hero-shelves { width: min(100%, 380px); justify-self: end; }
   .powder-shelf { display: block; width: 100%; height: auto; overflow: visible; --shelf-shadow-opacity: 0.12; }
   :root[data-theme="dark"] .powder-shelf { --shelf-shadow-opacity: 0.28; }
   .chrome-shelf-frame { position: relative; margin-inline: auto; overflow: visible; }
@@ -50,9 +47,6 @@
   .chrome-shelf-level { position: absolute; }
   .chrome-shelf-level > svg { display: block; width: 100%; height: auto; overflow: visible; }
   .chrome-shelf-content { z-index: 3; pointer-events: none; }
-  .home-intro h1 { font-size: var(--type-hero); letter-spacing: -0.02em; line-height: 1.05; margin: 28px 0 36px; }
-  .intro-bottom { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
-  .intro-bottom p { font-size: var(--type-lead); font-weight: 400; line-height: 1.4; letter-spacing: -0.015em; max-width: 660px; }
   .page-section { padding: 42px 0 72px; border-top: 1px solid var(--rule); }
   .section-heading { display: grid; grid-template-columns: 60px 1fr auto; gap: 20px; align-items: baseline; margin-bottom: 36px; }
   .section-heading h2 { font-size: var(--type-section); }
@@ -194,7 +188,6 @@
     .shell { width: calc(100% - 64px); }
     .site-header { gap: 24px; }
     .site-header nav { gap: 22px; }
-    .home-intro { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; }
     .section-heading { grid-template-columns: 36px 1fr; gap: 14px; }
     .section-heading p { grid-column: 2; max-width: none; }
     .featured-grid { gap: 20px; }
@@ -210,12 +203,6 @@
     .site-header { min-height: 124px; padding-block: 14px; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; }
     .site-header nav { grid-row: 2; grid-column: 1 / -1; margin: 0; justify-content: space-between; gap: 20px; }
     .theme-toggle { grid-row: 1; grid-column: 2; border-left: 0; padding-left: 10px; }
-    .home-intro { grid-template-columns: 1fr; gap: 32px; padding: 44px 0 48px; }
-    .hero-shelves { width: min(100%, 280px); justify-self: center; }
-    .home-intro h1 { font-size: clamp(53px, 15.2vw, 97px); margin: 28px 0; }
-    .intro-bottom { display: block; }
-    .intro-bottom p { font-size: 22px; line-height: 1.5; }
-    .intro-bottom .text-link { margin-top: 26px; }
     .desktop-break { display: none; }
     .page-section { padding: 34px 0 56px; }
     .section-heading { margin-bottom: 32px; }

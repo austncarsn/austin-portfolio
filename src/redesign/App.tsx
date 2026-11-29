@@ -2,12 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { getProjectScreenshots, type Project } from '../data/projects';
 import { ABOUT_PARAGRAPHS, BIO, CONTACT_EMAIL, editorialText as text, hasUnknown, inquiryHref, matchesProjectSearch, orderedProjects, pieces, projectFilters, projects, selectedProjects, type Piece } from './content';
-import { ArrowDown, ArrowLeft, ArrowUpRight, Mail, Moon, Search, Sun, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Mail, Moon, Search, Sun, X } from 'lucide-react';
 import FallingHotDog from './FallingHotDog';
 import './styles.css';
-import PowderShelfSystem from './shelf/PowderShelfSystem';
+import Hero from './Hero';
 import ProjectSlides from './ProjectSlides';
-import GazpachoJourney from './GazpachoJourney';
 import VideoLibrary, { VideoPortal } from './VideoLibrary';
 
 function PageBehavior() {
@@ -86,6 +85,7 @@ function Header() {
 }
 
 function Footer() {
+  const { pathname } = useLocation();
   return <footer className="site-footer shell">
     <Link to="/" className="wordmark">austin carson</Link>
     <nav aria-label="Reference pages">
@@ -93,7 +93,7 @@ function Footer() {
       <a href="/workbench">Workbench</a>
       <a href="/history">Site history</a>
     </nav>
-    <div className="footer-settings"><FallingHotDog /><span>2026</span></div>
+    <div className="footer-settings">{pathname === '/' && <FallingHotDog />}<span>2026</span></div>
   </footer>;
 }
 
@@ -129,9 +129,9 @@ function WorkSection({ standalone = false }: { standalone?: boolean }) {
       return next;
     }, { replace: true });
   }
-  return <section id="work" className={`page-section ${standalone ? 'standalone-work' : ''}`} aria-labelledby="work-heading" tabIndex={-1}>
+  return <section id="work" className={`page-section ${standalone ? 'standalone-work' : 'home-work'}`} aria-labelledby="work-heading" tabIndex={-1}>
     {standalone ? <div className="page-intro"><p className="eyebrow">Portfolio / {projects.length} projects</p><h1 id="work-heading">Work</h1><p className="lead">Interfaces, prompts, and visual systems.</p></div>
-      : <SectionHeading number="01" title="Work" detail="Interfaces, prompts, and visual systems." id="work-heading" />}
+      : <SectionHeading number="01" title="Selected work" detail="Open a case. Explore the interface." id="work-heading" />}
     {standalone && <form className="work-search" role="search" onSubmit={event => event.preventDefault()}>
       <label htmlFor="project-query">Find a project</label>
       <div className="search-field"><Search className="ui-icon search-icon" aria-hidden="true" /><input ref={searchInput} id="project-query" type="search" value={query} onChange={event => updateQuery(event.target.value)} placeholder="Search projects, disciplines, or tools" aria-describedby="project-results" />{query && <button type="button" onClick={() => { updateQuery(''); searchInput.current?.focus(); }}><X className="ui-icon" aria-hidden="true" />Clear search</button>}</div>
@@ -139,10 +139,10 @@ function WorkSection({ standalone = false }: { standalone?: boolean }) {
     </form>}
     {standalone && <div className="project-filters" role="group" aria-label="Filter projects">{projectFilters.map(filter => <button key={filter.id} type="button" aria-pressed={selectedFilter.id === filter.id} onClick={() => updateCategory(filter.id)}>{filter.label}</button>)}</div>}
     <section className="project-index" id="project-index" aria-labelledby="project-index-title" tabIndex={-1}>
-      <div className="index-heading">
-        <div>{standalone ? <h2 className="list-heading" id="project-index-title">{filtering ? 'Filtered projects' : 'Project index'}</h2> : <h3 className="list-heading" id="project-index-title">Selected work</h3>}<p className="index-instruction">Select a slide to open a preview or live app.</p></div>
-        <p className="index-count">{filtering ? matches.length : ordered.length} {(filtering ? matches.length : ordered.length) === 1 ? 'project' : 'projects'}</p>
-      </div>
+      {standalone ? <div className="index-heading">
+        <div><h2 className="list-heading" id="project-index-title">{filtering ? 'Filtered projects' : 'Project index'}</h2><p className="index-instruction">Open a case to explore the interface and project notes.</p></div>
+        <p className="index-count">{matches.length} {matches.length === 1 ? 'project' : 'projects'}</p>
+      </div> : <h3 id="project-index-title" className="visually-hidden">Three selected projects</h3>}
       {filtering && !matches.length ? <div className="search-empty"><p>No projects match these filters. Try a different category or search term.</p><button type="button" onClick={() => { setSearchParams({}, { replace: true }); searchInput.current?.focus(); }}>Reset filters</button></div> : <ProjectSlides key={`${query}:${selectedFilter.id}`} items={matches} standalone={standalone} />}
     </section>
     {!standalone && <Link className="text-link index-link" to="/work">View all {projects.length} projects <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>}
@@ -191,17 +191,7 @@ function ContactSection({ standalone = false }: { standalone?: boolean }) {
 
 function Home() {
   return <>
-    <section className="home-intro" aria-labelledby="home-title">
-      <div className="hero-copy">
-        <p className="eyebrow">Independent portfolio & studio</p>
-        <h1 id="home-title">austin carson</h1>
-        <div className="intro-bottom"><p>Design engineer working with<br className="desktop-break" /> interfaces, prompts, and visual systems.</p><Link className="text-link" to="/#work">Explore the work <ArrowDown className="ui-icon" aria-hidden="true" /></Link></div>
-      </div>
-      <div className="hero-shelves" role="img" aria-label="Three-tier white powder-coated shelves with thin red front edges">
-        <PowderShelfSystem />
-      </div>
-    </section>
-    <GazpachoJourney />
+    <Hero />
     <WorkSection /><VideoPortal /><ShopSection /><AboutSection /><ContactSection />
   </>;
 }

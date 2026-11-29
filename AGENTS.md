@@ -71,9 +71,9 @@ The preview branch runs `tests/redesign.spec.ts` with `npm test` and responsive 
 - Talivo Display Regular is used for page titles, the large homepage name, and major homepage section headings.
 - Keep the packaged font version explicit. The preview uses Talivo 0.10.3, a development candidate. Do not change the font source project or substitute an unreviewed working build.
 - Use sentence case for UI text. Keep the name austin carson lowercase. Preserve proper project names, acronyms, source records, paths, and URLs.
-- The hero uses warm white powder-coated shelves with a thin #C83A2B red front edge. Preserve the original chrome components.
+- The hero has centered text, subtle pale blue mist, and scroll parallax capped at 16px. Include a pause control and respect reduced motion. The compact display beneath the text uses warm white powder-coated shelves with a thin #C83A2B red front edge. Preserve the original chrome components.
 - Work uses histology-inspired project slides. The homepage shows only the three selected projects. The searchable, filterable 23-project library lives at /work. A red edge identifies selected work. One slide opens at a time.
-- Gazpacho uses a separately cleaned copy of the original pet sprite sheet between the hero and Work. Preserve randomized roaming, quiet idle actions, pause, offscreen suspension, and reduced-motion behavior. Preserve the original sheet and exact frame geometry.
+- Gazpacho uses a separately cleaned copy of the original pet sprite sheet between the hero and Work. Keep Gazpacho stationary beside the shelves with head nods and quiet idle actions. Do not render the desert backdrop or walking and hopping frames. Preserve pause, offscreen suspension, and reduced-motion behavior. Preserve the original sheet and exact frame geometry.
 - The film library is a separate pure-black #000000 starfield theater at `/films`. Its restrained amber, ice, and violet accents are intentional. Size each video fluidly without cropping or stretching. Preserve the portfolio theme when leaving the exhibit.
 - The crystal banana shelf decoration is deferred. Do not substitute the banana sticker.
 - The Raptor trial font is retired. Preserve the archived application styling separately.
@@ -88,7 +88,7 @@ The preview branch runs `tests/redesign.spec.ts` with `npm test` and responsive 
 - Keep primary navigation sticky and account for its measured height in scroll and focus offsets.
 - Use visible focus states on all interactive elements.
 - Respect `prefers-reduced-motion`.
-- Do not add cursor following effects, pointer tracked radial highlights, flashlight hovers, scan animations, or glow trails. The requested falling hot dog is an exception for ornamental motion: one image at a time, randomized intervals and positions, a pause control, hidden-tab suspension, and no animation with reduced motion.
+- Do not add cursor following effects, pointer tracked radial highlights, flashlight hovers, scan animations, or glow trails. The requested falling hot dog is an exception for ornamental motion: one fall per browser tab session, only on the homepage, a random horizontal position, a pause control, hidden-tab suspension, and no animation with reduced motion. The requested hero mist and subtle scroll parallax are also allowed exceptions.
 - Project specific interactive exhibits may keep their identity when required for the case study, but site chrome and portfolio navigation should remain calm.
 
 ## Case Study Rules
