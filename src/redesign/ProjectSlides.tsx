@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { ArrowRight, ArrowUpRight, Minus, Plus, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Minus, Plus, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getProjectScreenshots, type Project } from '../data/projects';
 import { editorialText, featuredSlugs, orderedProjects } from './content';
@@ -23,7 +23,7 @@ function OpenProject({ project, onClose }: { project: Project; onClose: () => vo
     <div className="slide-notes">
       <p className="eyebrow">{project.category}</p>
       <p className="slide-summary">{editorialText(project.summary)}</p>
-      <Link className="text-link" to={`/work/${project.slug}`}>Project notes <ArrowRight className="ui-icon" aria-hidden="true" /></Link>
+      <Link className="text-link" to={`/work/${project.slug}`}>Read case study <ArrowRight className="ui-icon" aria-hidden="true" /></Link>
     </div>
     <div className="slide-viewer">
       <div className="slide-toolbar">
@@ -55,7 +55,7 @@ export default function ProjectSlides({ items, standalone }: { items: Project[];
     buttons.current.get(slug)?.focus({ preventScroll: true });
   }
   function moveFocus(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    const next = event.key === 'ArrowDown' ? (index + 1) % items.length : event.key === 'ArrowUp' ? (index + items.length - 1) % items.length : event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : null;
+    const next = (event.key === 'ArrowDown' || event.key === 'ArrowRight') ? (index + 1) % items.length : (event.key === 'ArrowUp' || event.key === 'ArrowLeft') ? (index + items.length - 1) % items.length : event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : null;
     if (next === null) return;
     event.preventDefault();
     buttons.current.get(items[next].slug)?.focus();
@@ -69,18 +69,24 @@ export default function ProjectSlides({ items, standalone }: { items: Project[];
     return <li className="project-slide" key={project.slug} data-open={open} data-featured={featuredSlugs.includes(project.slug)}>
       <Heading className="slide-heading"><button className="slide-trigger" type="button" id={`slide-${project.slug}`} aria-expanded={open} aria-controls={`slide-panel-${project.slug}`} aria-labelledby={`slide-title-${project.slug}`} ref={element => { if (element) buttons.current.set(project.slug, element); else buttons.current.delete(project.slug); }} onKeyDown={event => moveFocus(event, index)} onClick={() => setActiveSlug(open ? null : project.slug)}>
         <span className="slide-paper">
-          <span className="slide-catalog"><span className="slide-number">{number}</span><span>{featuredSlugs.includes(project.slug) ? 'Selected work' : project.category}</span></span>
+          <span className="slide-catalog"><span className="slide-number">{number}</span><span>{project.category}</span></span>
           <span className="slide-title" id={`slide-title-${project.slug}`}>{project.title}</span>
           <span className="slide-description">{editorialText(project.summary)}</span>
-          <span className="slide-action" aria-hidden="true">{open ? 'Close project' : 'Explore project'} <span>{open ? <Minus className="ui-icon" /> : <ArrowUpRight className="ui-icon" />}</span></span>
+          <span className="slide-action" aria-hidden="true">{open ? 'Close preview' : 'Open preview'} <span>{open ? <Minus className="ui-icon" /> : <Plus className="ui-icon" />}</span></span>
         </span>
         <span className="slide-glass" aria-hidden="true">
           {image ? <span className="slide-specimen"><img src={image} alt="" width="240" height="160" loading="lazy" /></span> : <span className="slide-specimen slide-specimen-type">{project.category}</span>}
-          <span className="slide-corner">{open ? <Minus className="ui-icon" /> : <Plus className="ui-icon" />}</span>
         </span>
       </button></Heading>
       <div id={`slide-panel-${project.slug}`} className="slide-panel" role="region" aria-labelledby={`slide-title-${project.slug}`} hidden={!open}>
-        {open && <OpenProject project={project} onClose={() => close(project.slug)} />}
+        {open && <>
+          <OpenProject project={project} onClose={() => close(project.slug)} />
+          {items.length > 1 && <nav className="slide-pagination" aria-label="Browse project cases">
+            <button type="button" onClick={() => { const previous = items[(index + items.length - 1) % items.length]; setActiveSlug(previous.slug); buttons.current.get(previous.slug)?.focus(); }}><ArrowLeft className="ui-icon" aria-hidden="true" />Previous case</button>
+            <span>{index + 1} / {items.length}</span>
+            <button type="button" onClick={() => { const next = items[(index + 1) % items.length]; setActiveSlug(next.slug); buttons.current.get(next.slug)?.focus(); }}>Next case<ArrowRight className="ui-icon" aria-hidden="true" /></button>
+          </nav>}
+        </>}
       </div>
     </li>;
   })}</ul>;

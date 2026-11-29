@@ -1,30 +1,8 @@
 @layer portfolio-components {
-  .gazpacho-journey { --sand: #E9E1D1; --mesa: #EFEAE0; --trail: #C4B69E; --cactus: #85836D; --farm: #EEE7DB; --farm-line: #9E8B74; margin: -12px 0 36px; }
-  :root[data-theme="dark"] .gazpacho-journey { --sand: #25211D; --mesa: #191918; --trail: #675C4A; --cactus: #777C67; --farm: #322B24; --farm-line: #A8977D; }
-  .desert-stage { position: relative; height: 182px; overflow: hidden; }
-  .desert-horizon { position: absolute; inset: auto 0 0; width: 100%; height: 150px; }
-  .desert-mesa { fill: var(--mesa); }
-  .desert-sand { fill: var(--sand); }
-  .desert-track { stroke: var(--trail); stroke-width: 1; }
-  .desert-cactus { position: absolute; left: 19%; bottom: 25px; width: 34px; height: 52px; color: var(--cactus); }
-  .desert-farm { position: absolute; right: 8px; bottom: 18px; width: 164px; height: 137px; }
-  .farm-outline { stroke: var(--farm-line); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .farm-wall { fill: var(--farm); stroke: var(--farm-line); stroke-width: 1.5; }
-  .farm-roof { stroke: #A45B45; stroke-width: 5; stroke-linecap: square; stroke-linejoin: round; }
-  .farm-window { fill: var(--farm-line); }
-  .gazpacho-route { position: absolute; left: 0; right: 120px; bottom: 13px; height: 104px; }
-  .gazpacho-traveler { position: absolute; left: 0; width: 96px; height: 104px; }
-  .gazpacho-journey[data-running="true"] .gazpacho-traveler { will-change: transform; }
+  .gazpacho-journey { flex: 0 0 116px; width: 116px; margin: 0; background: none; }
+  .gazpacho-stage { width: 96px; height: 104px; margin-inline: auto; }
   .gazpacho-sprite { width: 96px; height: 104px; background-image: url('/assets/gazpacho/gazpacho-spritesheet-clean.png'); background-repeat: no-repeat; background-size: 768px 1144px; }
-  .journey-caption { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: none; margin: 0; font-size: var(--type-label); color: var(--muted); }
-  .journey-caption button { min-height: 44px; padding: 4px 0; border: 0; background: none; font-size: var(--type-label); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-}
-@layer responsive {
-  @media (max-width: 640px) {
-    .gazpacho-journey { margin-top: -18px; margin-bottom: 24px; }
-    .desert-stage { height: 160px; }
-    .desert-farm { width: 126px; height: 105px; right: 0; }
-    .gazpacho-route { right: 82px; }
-    .desert-cactus { left: 10%; width: 28px; }
-  }
+  .journey-caption { display: flex; justify-content: center; align-items: center; gap: 4px; max-width: none; min-height: 44px; margin: 4px 0 0; font-size: var(--type-label); color: var(--muted); }
+  .journey-caption button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--muted); }
+  .journey-caption button:hover { color: var(--ink); }
 }
