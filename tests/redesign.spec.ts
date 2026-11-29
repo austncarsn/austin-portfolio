@@ -347,6 +347,21 @@ test('slides load one app on demand, offer a preview, and restore keyboard focus
   await expect(prompt).toBeFocused();
 });
 
+test('closed cases load lightweight thumbnails and open cases retain original previews', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', request => requests.push(new URL(request.url()).pathname));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const thumbnail = page.locator('#slide-svg-converter img');
+  await thumbnail.scrollIntoViewIfNeeded();
+  await expect.poll(() => thumbnail.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  expect(await thumbnail.evaluate(image => (image as HTMLImageElement).currentSrc)).toContain('/assets/optimized/');
+  expect(requests).not.toContain('/project-screenshots/svg-converter.png');
+  await page.getByRole('button', { name: 'VectorStudio', exact: true }).click();
+  await expect(page.locator('.slide-preview img')).toHaveAttribute('src', '/project-screenshots/svg-converter.png');
+  await expect.poll(() => requests.includes('/project-screenshots/svg-converter.png')).toBe(true);
+});
+
 test('Gazpacho stays stationary with quiet gestures and no desert backdrop', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.addInitScript(() => {

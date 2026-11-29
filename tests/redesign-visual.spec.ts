@@ -72,6 +72,10 @@ for (const width of [375, 768, 1440]) {
       const shelf = await page.getByRole('img', { name: "Three-tier white powder-coated shelves with thin red front edges" }).boundingBox();
       expect(heroCopy).not.toBeNull();
       expect(shelf).not.toBeNull();
+      const workLink = (await page.locator('.hero-shelf-column').getByRole('link', { name: 'Explore the work' }).boundingBox())!;
+      expect(workLink.y).toBeGreaterThanOrEqual(shelf!.y + shelf!.height + 16);
+      expect(Math.abs(workLink.x + workLink.width / 2 - (shelf!.x + shelf!.width / 2))).toBeLessThan(1);
+      expect(workLink.height).toBeGreaterThanOrEqual(44);
       if (width >= 768) {
         expect(shelf!.x).toBeGreaterThanOrEqual(heroCopy!.x + heroCopy!.width);
         expect(shelf!.y).toBeLessThan(heroCopy!.y + heroCopy!.height);

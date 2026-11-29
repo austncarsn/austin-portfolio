@@ -1,7 +1,7 @@
 @layer portfolio-components {
   .gazpacho-journey { flex: 0 0 116px; width: 116px; margin: 0; background: none; }
   .gazpacho-stage { width: 96px; height: 104px; margin-inline: auto; }
-  .gazpacho-sprite { width: 96px; height: 104px; background-image: url('/assets/gazpacho/gazpacho-spritesheet-clean.png'); background-repeat: no-repeat; background-size: 768px 1144px; }
+  .gazpacho-sprite { width: 96px; height: 104px; background-repeat: no-repeat; background-size: 768px 1144px; }
   .journey-caption { display: flex; justify-content: center; align-items: center; gap: 4px; max-width: none; min-height: 44px; margin: 4px 0 0; font-size: var(--type-label); color: var(--muted); }
   .journey-caption button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--muted); }
   .journey-caption button:hover { color: var(--ink); }

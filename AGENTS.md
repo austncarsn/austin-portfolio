@@ -71,9 +71,9 @@ The preview branch runs `tests/redesign.spec.ts` with `npm test` and responsive 
 - Talivo Display Regular is used for page titles, the large homepage name, and major homepage section headings.
 - Keep the packaged font version explicit. The preview uses Talivo 0.10.3, a development candidate. Do not change the font source project or substitute an unreviewed working build.
 - Use sentence case for UI text, except the hero label INDEPENDENT PORTFOLIO & STUDIO. Keep the name austin carson lowercase. Preserve proper project names, acronyms, source records, paths, and URLs.
-- The hero uses two columns from 768px: centered introduction on the left and a separate shelf column on the right. Stack the columns on phones. Keep the text still. Three faint blue forms rise slowly from the bottom like a lava lamp. Include a pause control and respect reduced motion. The shelves use warm white powder-coated surfaces with a thin #C83A2B red front edge. Preserve the original chrome components.
+- The hero uses two columns from 768px: centered introduction on the left and a separate shelf column on the right. Stack the columns on phones. Place Explore the work beneath the shelves in the shelf column. Keep the text still. Three faint blue forms rise slowly from the bottom like a lava lamp. Include a pause control and respect reduced motion. The shelves use warm white powder-coated surfaces with a thin #C83A2B red front edge. Preserve the original chrome components.
 - Work uses histology-inspired project slides. The homepage shows only the three selected projects. The searchable, filterable 23-project library lives at /work. A red edge identifies selected work. One slide opens at a time.
-- Gazpacho uses a separately cleaned copy of the original pet sprite sheet at the top of the introduction, above INDEPENDENT PORTFOLIO & STUDIO. Keep Gazpacho stationary with head nods and quiet idle actions. Do not render the desert backdrop or walking and hopping frames. Preserve pause, offscreen suspension, and reduced-motion behavior. Preserve the original sheet and exact frame geometry.
+- Gazpacho uses a separately cleaned copy of the original pet sprite sheet at the top of the introduction, above INDEPENDENT PORTFOLIO & STUDIO. Keep Gazpacho stationary with head nods and quiet idle actions. Do not render the desert backdrop or walking and hopping frames. Preserve pause, offscreen suspension, and reduced-motion behavior. Preserve the original sheet and exact frame geometry. Use the pixel-identical lossless WebP display copy. Schedule sprite updates only at frame boundaries and sleep through idle poses.
 - The film library is a separate pure-black #000000 starfield theater at `/films`. Its restrained amber, ice, and violet accents are intentional. Size each video fluidly without cropping or stretching. Preserve the portfolio theme when leaving the exhibit.
 - The crystal banana shelf decoration is deferred. Do not substitute the banana sticker.
 - The Raptor trial font is retired. Preserve the archived application styling separately.
@@ -131,6 +131,7 @@ While editing:
 7. Add visible focus states.
 8. Respect reduced motion.
 9. Prefer token and component level fixes over one off CSS hacks.
+   Use generated responsive thumbnails in closed project cases. Keep original screenshots for open previews and case studies. Run scripts/optimize-portfolio-images.py to regenerate hashed display copies; original assets remain intact.
 10. Do not compensate for layout bugs with extra wrappers, masks, or overlays unless necessary.
 
 After editing:
