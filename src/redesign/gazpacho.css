@@ -13,15 +13,10 @@
   .farm-roof { stroke: #A45B45; stroke-width: 5; stroke-linecap: square; stroke-linejoin: round; }
   .farm-window { fill: var(--farm-line); }
   .gazpacho-route { position: absolute; left: 0; right: 120px; bottom: 13px; height: 104px; }
-  .gazpacho-traveler { position: absolute; left: 0; width: 96px; height: 104px; animation: gazpacho-travel 28s linear forwards; animation-play-state: paused; }
-  .gazpacho-sprite { width: 96px; height: 104px; background-image: url('/assets/gazpacho/gazpacho-spritesheet.png'); background-repeat: no-repeat; background-size: 768px 1144px; background-position: 0 -104px; animation: gazpacho-steps 1.28s steps(8, end) infinite; animation-play-state: paused; }
-  .gazpacho-journey[data-running="true"] .gazpacho-traveler, .gazpacho-journey[data-running="true"] .gazpacho-sprite { animation-play-state: running; }
-  .gazpacho-journey[data-arrived="true"] .gazpacho-sprite, .gazpacho-journey[data-reduced="true"] .gazpacho-sprite { animation: none; background-position: 0 0; }
-  .gazpacho-journey[data-reduced="true"] .gazpacho-traveler { animation: none; left: calc(100% - 96px); }
+  .gazpacho-traveler { position: absolute; left: 0; width: 96px; height: 104px; }
+  .gazpacho-sprite { width: 96px; height: 104px; background-image: url('/assets/gazpacho/gazpacho-spritesheet-clean.png'); background-repeat: no-repeat; background-size: 768px 1144px; }
   .journey-caption { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: none; margin: 0; font-size: var(--type-label); color: var(--muted); }
   .journey-caption button { min-height: 44px; padding: 4px 0; border: 0; background: none; font-size: var(--type-label); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-  @keyframes gazpacho-travel { to { left: calc(100% - 96px); } }
-  @keyframes gazpacho-steps { to { background-position-x: -768px; } }
 }
 @layer responsive {
   @media (max-width: 640px) {

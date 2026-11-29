@@ -1,0 +1,21 @@
+{
+  "algorithm": "frame-local-magenta-edge-color-replacement",
+  "source": "public/assets/gazpacho/gazpacho-spritesheet.png",
+  "output": "public/assets/gazpacho/gazpacho-spritesheet-clean.png",
+  "canvas": [
+    1536,
+    2288
+  ],
+  "cell": [
+    192,
+    208
+  ],
+  "alphaIdentical": true,
+  "selectedPixels": 15235,
+  "changedPixels": 15235,
+  "magentaCandidatesBefore": 9109,
+  "magentaCandidatesAfter": 0,
+  "sourceSHA256": "a59b26a728510b483f89b97dab8afc0c0a3e0f3f0d338e2bdaa17e85904baa66",
+  "cleanSHA256": "8af7ef589d3370346d63179ee021240ea35a01b0fa2a8d9b1d854e3de691da5e",
+  "authorization": "Austin requested precise pixel cleanup after rejecting the image-editor result."
+}

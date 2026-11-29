@@ -1,8 +1,8 @@
 # Interactive Portfolio Libraries
 
 Work uses glass slides with project labels and previews.
-Gazpacho walks from the desert to a farm between the hero and Work.
-The separate film library uses a near-black console design with six review clips.
+Gazpacho roams around the desert farm between the hero and Work.
+The separate film library uses a black starfield and theater presentation with six review clips.
 
 ## Prerequisites
 
@@ -43,21 +43,31 @@ Header checks do not establish that every feature in every remote app works insi
 The connected Pets account identified Gazpacho as the active custom pet.
 The downloaded sprite sheet exactly matched the existing local copy.
 The image is 1536 by 2288 pixels with 192 by 208 pixel cells.
-Row 1 supplies eight right-facing movement frames.
-Row 0 supplies the still pose.
+Rows 1 and 2 supply right-facing and left-facing movement.
+Rows 0, 3, 4, 6, and 8 supply idle, greeting, hopping, looking, and inspecting poses.
 
 The unchanged sprite sheet has SHA-256 `a59b26a728510b483f89b97dab8afc0c0a3e0f3f0d338e2bdaa17e85904baa66`.
-The walk lasts 28 seconds while the scene is visible.
-The control pauses or resumes movement.
-After arrival, Walk again restarts the journey.
-Reduced motion shows a still pose at the farm.
+The website uses a separate cleaned copy of that sheet.
+The [edge-cleanup record](gazpacho-edge-cleanup.json) records the exact source and output hashes.
+The cleanup preserves every alpha value, frame position, and the 1536 by 2288 canvas.
+Only magenta edge colors are replaced with neighboring character colors.
+The original file remains unchanged.
+
+Gazpacho chooses varied walking destinations and occasional greetings, hops, looking, and inspecting gestures.
+Quiet pauses separate activities.
+The control pauses or resumes the current activity.
+Motion pauses when the scene is offscreen or the browser tab is hidden.
+Reduced motion shows a still pose near the farm.
 The original ChatGPT pet remains unchanged.
 
 ## Film Library
 
 The homepage entry and navigation open `/films`.
-The page uses `#070B11`, amber `#F1B66D`, ice `#9DDCDE`, and violet `#B9AEF4`.
-The design is an original starship-console interpretation.
+The page uses pure black `#000000`, amber `#F1B66D`, ice `#9DDCDE`, and violet `#B9AEF4`.
+The design retains restrained starship-console accents around a full-width theater screen.
+The starfield is static.
+The screen responds to the film dimensions and viewport height.
+Landscape, square, and portrait films remain uncropped.
 No franchise logos or copied interface assets were added.
 
 1. Open the film library.
@@ -72,7 +82,7 @@ Film selection is represented by the `film` query parameter.
 For example, `/films?film=celestial-ram` opens Celestial ram.
 
 The [film manifest](film-manifest.json) records source filenames, source fingerprints, playback fingerprints, sizes, and unresolved metadata.
-Six identifiable AI exports were selected as an initial review collection.
+Austin confirmed six named AI exports as the initial review collection.
 Titles and descriptions describe the source filenames and observed visuals.
 Model versions and original prompts remain [unknown].
 Playback copies use H.264 video, AAC audio where present, and metadata positioned for streaming.
@@ -89,16 +99,18 @@ Local and deployed results are recorded in the external review report.
 ## Deliverables
 
 - Project slide interaction: complete.
-- Original Gazpacho sprite and desert scene: complete.
+- Gazpacho edge cleanup, randomized activities, and desert scene: complete.
 - Film library and six playback copies: complete.
-- Visual and film selection approval: pending review.
+- Named AI exports as a review collection: complete.
+- Final visual and film curation approval: pending review.
 
 ## Open Items
 
 The crystal banana decoration is deferred at the user's request.
 VectorStudio does not currently support embedding.
 Remote embedding policies and behavior may change.
-Film selection, publication rights, source prompts, and exact model versions remain pending review or [unknown].
+Final film curation and publication rights remain pending review.
+Source prompts and exact model versions remain [unknown].
 Spoken-audio transcription and caption review remain [incomplete].
 Native Safari, physical-device, and assistive-technology checks remain [incomplete].
 Production publication remains pending review.

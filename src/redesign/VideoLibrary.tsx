@@ -6,11 +6,17 @@ import './video-library.css';
 const categories = ['All films', 'Cosmic', 'Motion', 'Nature'] as const;
 const duration = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 
+function Starfield({ compact = false }: { compact?: boolean }) {
+  return <svg className={compact ? 'portal-stars' : 'film-stars'} viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    {Array.from({ length: compact ? 42 : 118 }, (_, index) => <circle key={index} cx={(index * 293 + 71) % 1440} cy={(index * 179 + 43) % 1000} r={index % 9 === 0 ? 1.2 : .65} fill="currentColor" opacity={index % 4 === 0 ? .58 : .24} />)}
+  </svg>;
+}
+
 export function VideoPortal() {
   return <section className="video-portal-section" id="films" aria-labelledby="films-heading">
     <div className="section-heading"><span className="eyebrow" aria-hidden="true">02</span><h2 id="films-heading">Films</h2><p>AI-generated motion studies.</p></div>
     <Link to="/films" className="film-portal" aria-labelledby="portal-title">
-      <span className="portal-rail" aria-hidden="true"><i /><i /><i /></span>
+      <Starfield compact /><span className="portal-rail" aria-hidden="true"><i /><i /><i /></span>
       <span className="portal-copy"><span className="portal-eyebrow">The video library / {String(films.length).padStart(2, '0')} films</span><span className="portal-title" id="portal-title">Enter the screening room</span><span className="portal-caption">Cosmic scenes, material studies, and imagined worlds.</span></span>
       <span className="portal-orbit" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="49" /><ellipse cx="60" cy="60" rx="55" ry="20" transform="rotate(-35 60 60)" /><path d="M43 60h34m-13-13 13 13-13 13" /></svg></span>
     </Link>
@@ -45,16 +51,17 @@ export default function VideoLibrary() {
     } else video.current.pause();
   }
   return <div className="film-exhibit">
+    <Starfield />
     <header className="film-intro">
       <div><p className="film-eyebrow">Austin Carson / AI video library</p><h1>Moving images.</h1></div>
       <p className="film-intro-copy">A collection of generated scenes, visual experiments, and imagined worlds.</p>
     </header>
     <section className="film-console" aria-labelledby="film-title">
-      <aside className="console-rail"><span className="rail-heading">Screening room</span><span className="rail-number" aria-hidden="true">{String(films.findIndex(film => film.slug === selected.slug) + 1).padStart(2, '0')}</span><span className="rail-caption">of {String(films.length).padStart(2, '0')} films</span><div className="rail-bars" aria-hidden="true"><i /><i /><i /></div></aside>
-      <div className="console-main">
+      <header className="theater-heading"><span>Screening room</span><span>{String(films.findIndex(film => film.slug === selected.slug) + 1).padStart(2, '0')} / {String(films.length).padStart(2, '0')}</span></header>
+      <div className="console-main" data-playing={playing}>
         <div className="screen-label"><span>{selected.category} / {selected.format}</span><span>{duration(selected.duration)}</span></div>
-        <div className="film-screen" data-format={selected.format.toLowerCase()}>
-          <video key={selected.slug} ref={video} src={selected.src} poster={selected.poster} controls playsInline preload="metadata" aria-label={selected.title} aria-describedby="film-description" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setError(true)} />
+        <div className="film-screen" data-format={selected.format.toLowerCase()} style={{ aspectRatio: `${selected.width} / ${selected.height}` }}>
+          <video key={selected.slug} ref={video} src={selected.src} poster={selected.poster} width={selected.width} height={selected.height} controls playsInline preload="metadata" aria-label={selected.title} aria-describedby="film-description" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setError(true)} />
         </div>
         <div className="film-now-playing"><div><h2 id="film-title" ref={playerHeading} tabIndex={-1}>{selected.title}</h2><p id="film-description">{selected.description}</p></div><button className="film-play" type="button" onClick={togglePlayback}>{playing ? 'Pause film' : 'Play film'}<span aria-hidden="true">{playing ? 'Ⅱ' : '▷'}</span></button></div>
         {error && <p className="film-error" role="status">Playback is unavailable here. <a href={selected.src}>Open the video file</a>.</p>}

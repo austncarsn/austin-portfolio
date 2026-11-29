@@ -97,10 +97,23 @@ for (const width of [375, 768, 1440]) {
         if (route === '/films') {
           await page.evaluate(() => document.fonts.ready);
           await expect(page.locator('.film-card')).toHaveCount(6);
-          expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(7, 11, 17)');
+          expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(0, 0, 0)');
           const colors = await page.locator('.film-intro-copy').evaluate(el => ({ text: getComputedStyle(el).color, background: getComputedStyle(document.documentElement).backgroundColor }));
           expect(contrast(colors.text, colors.background)).toBeGreaterThanOrEqual(4.5);
           await page.screenshot({ path: testInfo.outputPath(`films-${width}-${colorScheme}.png`), fullPage: true });
+          for (const film of ['Amethyst orbit', 'Ethereal flames', 'Retro racing thrills', 'Peaceful panda moments']) {
+            await page.getByRole('button', { name: `Select ${film}`, exact: true }).click();
+            const screen = await page.locator('.film-screen').boundingBox();
+            const player = await page.locator('video').boundingBox();
+            expect(screen!.width).toBeLessThanOrEqual(width);
+            expect(screen!.height).toBeLessThanOrEqual(900 * .76 + 1);
+            expect(Math.abs(player!.width - screen!.width)).toBeLessThanOrEqual(1);
+            expect(Math.abs(player!.height - screen!.height)).toBeLessThanOrEqual(1);
+            expect(await page.locator('video').evaluate(el => getComputedStyle(el).objectFit)).toBe('contain');
+            expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+          }
+          await page.screenshot({ path: testInfo.outputPath(`films-portrait-${width}-${colorScheme}.png`) });
+
         }
         if (route === '/work/korwin-design-system') {
           if (width === 375) {

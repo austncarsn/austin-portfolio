@@ -8,6 +8,8 @@ export const films = [
     "poster": "/assets/films/cosmic-stardust.jpg",
     "duration": 8.0,
     "format": "Landscape",
+    "width": 1280,
+    "height": 720,
     "hasAudio": true
   },
   {
@@ -19,6 +21,8 @@ export const films = [
     "poster": "/assets/films/celestial-ram.jpg",
     "duration": 8.0,
     "format": "Landscape",
+    "width": 1280,
+    "height": 720,
     "hasAudio": true
   },
   {
@@ -30,6 +34,8 @@ export const films = [
     "poster": "/assets/films/amethyst-orbit.jpg",
     "duration": 15.07,
     "format": "Portrait",
+    "width": 720,
+    "height": 1280,
     "hasAudio": true
   },
   {
@@ -41,6 +47,8 @@ export const films = [
     "poster": "/assets/films/ethereal-flames.jpg",
     "duration": 5.03,
     "format": "Portrait",
+    "width": 470,
+    "height": 784,
     "hasAudio": false
   },
   {
@@ -52,6 +60,8 @@ export const films = [
     "poster": "/assets/films/retro-racing-thrills.jpg",
     "duration": 5.0,
     "format": "Square",
+    "width": 720,
+    "height": 720,
     "hasAudio": false
   },
   {
@@ -63,6 +73,8 @@ export const films = [
     "poster": "/assets/films/peaceful-panda-moments.jpg",
     "duration": 5.0,
     "format": "Portrait",
+    "width": 720,
+    "height": 1080,
     "hasAudio": false
   }
 ] as const;

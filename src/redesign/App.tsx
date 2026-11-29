@@ -41,7 +41,7 @@ function Header() {
   });
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', pathname === '/films' ? '#070B11' : dark ? '#0B0C0E' : '#F7F7F2');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', pathname === '/films' ? '#000000' : dark ? '#0B0C0E' : '#F7F7F2');
   }, [dark, pathname]);
   useEffect(() => {
     if (explicitTheme) return;

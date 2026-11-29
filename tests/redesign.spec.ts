@@ -180,24 +180,48 @@ test('slides load one app on demand, offer a preview, and restore keyboard focus
   await expect(prompt).toBeFocused();
 });
 
-test('Gazpacho can pause, arrive, replay, and respect reduced motion', async ({ page }) => {
+test('Gazpacho varies activities, stays inside the scene, and pauses accessibly', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.addInitScript(() => {
+    let seed = 19;
+    Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  });
+  await page.clock.install();
   await page.goto('/');
   const scene = page.locator('.gazpacho-journey');
   await scene.scrollIntoViewIfNeeded();
   await expect(scene).toHaveAttribute('data-running', 'true');
+  const activities = new Set<string>();
+  const positions = new Set<number>();
+  for (let second = 0; second < 80; second += 2) {
+    await page.clock.runFor(2000);
+    activities.add((await scene.getAttribute('data-activity'))!);
+    const actor = await page.locator('.gazpacho-traveler').boundingBox();
+    const path = await page.locator('.gazpacho-route').boundingBox();
+    expect(actor!.x).toBeGreaterThanOrEqual(path!.x - 1);
+    expect(actor!.x + actor!.width).toBeLessThanOrEqual(path!.x + path!.width + 1);
+    positions.add(Math.round(actor!.x));
+  }
+  expect(activities.has('walk-right') || activities.has('walk-left')).toBe(true);
+  expect(['wave', 'hop', 'look', 'inspect'].some(activity => activities.has(activity))).toBe(true);
+  expect(positions.size).toBeGreaterThan(3);
   await page.getByRole('button', { name: 'Pause Gazpacho', exact: true }).click();
   await expect(scene).toHaveAttribute('data-running', 'false');
-  expect(await page.locator('.gazpacho-sprite').evaluate(el => getComputedStyle(el).animationPlayState)).toBe('paused');
+  const stopped = await page.locator('.gazpacho-traveler').getAttribute('style');
+  const frame = await scene.getAttribute('data-frame');
+  await page.clock.runFor(10000);
+  expect(await page.locator('.gazpacho-traveler').getAttribute('style')).toBe(stopped);
+  expect(await scene.getAttribute('data-frame')).toBe(frame);
   await page.getByRole('button', { name: 'Resume Gazpacho', exact: true }).click();
-  await page.locator('.gazpacho-traveler').evaluate(el => el.getAnimations().forEach(animation => animation.finish()));
-  await expect(page.getByRole('button', { name: 'Walk again', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Walk again', exact: true }).click();
-  await expect(scene).toHaveAttribute('data-arrived', 'false');
+  await expect(scene).toHaveAttribute('data-running', 'true');
+  await page.locator('#contact').scrollIntoViewIfNeeded();
+  await expect(scene).toHaveAttribute('data-running', 'false');
+  await scene.scrollIntoViewIfNeeded();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(scene).toHaveAttribute('data-reduced', 'true');
+  await expect(scene).toHaveAttribute('data-activity', 'idle');
+  await expect(scene).toHaveAttribute('data-frame', '0');
   await expect(page.getByRole('button', { name: 'Pause Gazpacho', exact: true })).toHaveCount(0);
-  expect(await page.locator('.gazpacho-sprite').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
 });
 
 test('About contains two supported paragraphs and the intended font loads locally', async ({ page }) => {
@@ -235,16 +259,22 @@ test('film library supports entry, filters, selection links, and theme restorati
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(247, 247, 242)');
 });
 
-test('film playback starts only on request and can pause', async ({ page }) => {
-  await page.goto('/films?film=cosmic-stardust');
-  const video = page.locator('video');
-  await expect.poll(() => video.evaluate(el => (el as HTMLVideoElement).readyState)).toBeGreaterThanOrEqual(1);
-  expect(await video.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true);
-  await page.getByRole('button', { name: 'Play film', exact: true }).click();
-  await expect.poll(() => video.evaluate(el => (el as HTMLVideoElement).currentTime)).toBeGreaterThan(0);
-  await page.getByRole('button', { name: 'Pause film', exact: true }).click();
-  expect(await video.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true);
-  await expect(page.locator('.film-error')).toHaveCount(0);
+test('every film plays on request without distortion or autoplay', async ({ page }) => {
+  await page.goto('/films');
+  for (const title of ['Cosmic stardust', 'Celestial ram', 'Amethyst orbit', 'Ethereal flames', 'Retro racing thrills', 'Peaceful panda moments']) {
+    await page.getByRole('button', { name: `Select ${title}`, exact: true }).click();
+    const video = page.locator('video');
+    await expect(video).toHaveCount(1);
+    await expect.poll(() => video.evaluate(el => (el as HTMLVideoElement).readyState)).toBeGreaterThanOrEqual(1);
+    expect(await video.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true);
+    const dimensions = await video.evaluate(el => { const v = el as HTMLVideoElement; return { actual: v.videoWidth / v.videoHeight, declared: v.width / v.height }; });
+    expect(dimensions.actual).toBeCloseTo(dimensions.declared, 3);
+    await page.getByRole('button', { name: 'Play film', exact: true }).click();
+    await expect.poll(() => video.evaluate(el => (el as HTMLVideoElement).currentTime)).toBeGreaterThan(0);
+    await page.getByRole('button', { name: 'Pause film', exact: true }).click();
+    expect(await video.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true);
+    await expect(page.locator('.film-error')).toHaveCount(0);
+  }
 });
 
 test('unknown pages have a useful recovery link', async ({ page }) => {
