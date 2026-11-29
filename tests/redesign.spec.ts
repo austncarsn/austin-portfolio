@@ -2,24 +2,90 @@ import { expect, test } from '@playwright/test';
 import { projects } from '../src/data/projects';
 import pieces from '../src/redesign/pieces.json' with { type: 'json' };
 
-test('portfolio and reference pages render lowercase while preserving source labels', async ({ page }) => {
+test('hot dog falls smoothly, pauses, persists, and respects reduced motion', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/contact');
+  const dog = page.locator('.falling-hotdog');
+  await expect(dog).toHaveCount(1, { timeout: 5000 });
+  await expect.poll(() => dog.evaluate(el => el.getBoundingClientRect().y)).toBeGreaterThan(0);
+  const before = (await dog.boundingBox())!.y;
+  await expect.poll(async () => (await dog.boundingBox())!.y).toBeGreaterThan(before + 10);
+  const bounds = (await dog.boundingBox())!;
+  expect(bounds.x).toBeGreaterThanOrEqual(-4);
+  expect(bounds.x + bounds.width).toBeLessThanOrEqual(379);
+  expect(await page.locator('.hotdog-sky').evaluate(el => getComputedStyle(el).pointerEvents)).toBe('none');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+  await page.getByRole('button', { name: 'Pause hot dog', exact: true }).click();
+  await expect(dog).toHaveCSS('animation-play-state', 'paused');
+  await expect(page.getByRole('button', { name: 'Resume hot dog' })).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Resume hot dog' })).toBeVisible();
+  await expect(dog).toHaveCount(0);
+  await page.getByRole('button', { name: 'Resume hot dog' }).click();
+  await expect(dog).toHaveCount(1, { timeout: 5000 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.hotdog-sky')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /hot dog/ })).toHaveCount(0);
+});
+
+test('hot dog varies position and timing without accumulating images', async ({ page }) => {
+  await page.clock.install();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/contact');
+  await page.clock.runFor(4000);
+  const dog = page.locator('.falling-hotdog');
+  const positions = new Set<string>();
+  const durations = new Set<string>();
+  for (let cycle = 0; cycle < 4; cycle++) {
+    await expect(dog).toHaveCount(1);
+    const style = await dog.evaluate(el => ({ position: (el as HTMLElement).style.getPropertyValue('--drop-left'), duration: getComputedStyle(el).animationDuration }));
+    positions.add(style.position);
+    durations.add(style.duration);
+    expect(parseFloat(style.duration)).toBeGreaterThanOrEqual(8);
+    expect(parseFloat(style.duration)).toBeLessThanOrEqual(12);
+    await dog.dispatchEvent('animationend');
+    await expect(dog).toHaveCount(0);
+    await page.clock.runFor(5000);
+    await expect(dog).toHaveCount(0);
+    await page.clock.runFor(14000);
+  }
+  expect(positions.size).toBeGreaterThan(1);
+  expect(durations.size).toBeGreaterThan(1);
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(dog).toHaveCSS('animation-play-state', 'paused');
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(dog).toHaveCSS('animation-play-state', 'running');
+});
+
+test('sentence case and lowercase identity preserve project names and fonts', async ({ page }) => {
   for (const path of ['/', '/work', '/work/svg-converter', '/shop/lady-portrait', '/films', '/about', '/contact', '/history', '/playbook', '/workbench']) {
     await page.goto(path);
     await expect(page.locator('#root')).not.toBeEmpty();
     const rendered = await page.locator('#root').innerText();
-    expect(rendered).toBe(rendered.toLowerCase());
+    expect(rendered).not.toContain('Austin Carson');
+    expect(await page.locator('h1').first().evaluate(el => getComputedStyle(el).textTransform)).toBe('none');
   }
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('.intro-bottom')).toContainText('Design engineer working with');
+  await expect(page.getByRole('button', { name: 'VectorStudio', exact: true })).toBeVisible();
+  await expect(page.locator('.eyebrow').first()).toHaveText('Independent portfolio & studio');
   const fonts = await page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.name).filter(name => name.endsWith('.woff2')));
   expect(fonts.length).toBeGreaterThanOrEqual(2);
   expect(fonts.every(name => name.includes('/talivo-0.10.3/'))).toBe(true);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Austin Carson');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('austin carson');
 });
 
 test('homepage retains every project, all eight pieces, and the approved order', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Austin Carson');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('austin carson');
   for (const project of projects) {
     await expect(page.getByRole('button', { name: project.title, exact: true })).toHaveCount(1);
   }
@@ -43,7 +109,7 @@ for (const project of projects) {
       expect(await page.locator('main').innerText()).not.toContain('[unknown]');
       await page.locator('summary').filter({ hasText: 'Sources and project notes' }).click();
       await expect(page.getByRole('heading', { name: 'Evidence', exact: true })).toBeVisible();
-      await expect(page.getByRole('heading', { name: 'Open Items', exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Open items', exact: true })).toBeVisible();
       await expect(page.getByText('Documentation under review. Unresolved details remain marked [unknown].', { exact: true })).toBeVisible();
       for (const source of project.sources || []) {
         if (source.url) await expect(page.getByRole('link', { name: source.label + ' in a new tab', exact: true })).toHaveAttribute('href', source.url);
@@ -77,7 +143,7 @@ for (const piece of pieces) {
 test('keyboard navigation, route focus, hash links, and theme persistence', async ({ page, browserName }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Austin Carson');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('austin carson');
   // macOS WebKit uses Option+Tab for links when full keyboard access is off.
   // https://github.com/microsoft/playwright/issues/5609
   await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab');
@@ -87,7 +153,7 @@ test('keyboard navigation, route focus, hash links, and theme persistence', asyn
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Work', exact: true }).click();
   await expect(page).toHaveURL(/\/work$/);
   await expect(page.locator('main')).toBeFocused();
-  await page.getByRole('link', { name: 'Austin Carson home', exact: true }).click();
+  await page.getByRole('link', { name: 'austin carson home', exact: true }).click();
   await page.locator('.home-intro').getByRole('link', { name: 'Explore the work' }).click();
   await expect(page.locator('#work')).toBeFocused();
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
@@ -137,14 +203,14 @@ test('project search supports shared URLs, multiple words, empty results, and ke
 test('featured case navigation follows the project index and updates canonical URLs', async ({ page }) => {
   await page.goto('/work/svg-converter');
   const next = page.getByRole('navigation', { name: 'Next project' }).getByRole('link');
-  await expect(next).toHaveText('PromptVault ↗');
+  await expect(next).toHaveText('PromptVault');
   await next.click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('PromptVault');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://austincarson.dev/work/promptvault');
-  await expect(next).toHaveText('Montana Civic Data ↗');
+  await expect(next).toHaveText('Montana Civic Data');
   await next.click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Montana Civic Data');
-  await expect(next).toHaveText('Chronoflora Studio ↗');
+  await expect(next).toHaveText('Chronoflora Studio');
 });
 
 test('project notes are keyboard accessible and reset between project routes', async ({ page }) => {
@@ -309,7 +375,7 @@ for (const route of ['/history', '/playbook', '/workbench', '/work/signal-arcade
     await expect(page.locator('main.app-shell')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Return to portfolio', exact: true })).toBeVisible();
     await page.getByRole('link', { name: 'Return to portfolio', exact: true }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Austin Carson');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('austin carson');
     await expect(page.locator('main.app-shell')).toHaveCount(0);
   });
 }

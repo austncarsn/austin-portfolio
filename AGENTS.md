@@ -70,7 +70,7 @@ The preview branch runs `tests/redesign.spec.ts` with `npm test` and responsive 
 - Talivo Text is the primary font for UI, body text, metadata, navigation, labels, buttons, forms, captions, and project descriptions.
 - Talivo Display Regular is used for page titles, the large homepage name, and major homepage section headings.
 - Keep the packaged font version explicit. The preview uses Talivo 0.10.3, a development candidate. Do not change the font source project or substitute an unreviewed working build.
-- Render portfolio text in lowercase through the shared presentation layer. Preserve original casing in data records, paths, and URLs.
+- Use sentence case for UI text. Keep the name austin carson lowercase. Preserve proper project names, acronyms, source records, paths, and URLs.
 - The hero uses warm white powder-coated shelves with a thin #C83A2B red front edge. Preserve the original chrome components.
 - Work uses histology-inspired project slides. The selected three projects lead the same 23-project library. One slide opens at a time.
 - Gazpacho uses a separately cleaned copy of the original pet sprite sheet between the hero and Work. Preserve randomized roaming, quiet idle actions, pause, offscreen suspension, and reduced-motion behavior. Preserve the original sheet and exact frame geometry.
@@ -87,7 +87,7 @@ The preview branch runs `tests/redesign.spec.ts` with `npm test` and responsive 
 - Keep interaction design restrained: border changes, text color shifts, subtle background shifts, opacity, and very small transforms only.
 - Use visible focus states on all interactive elements.
 - Respect `prefers-reduced-motion`.
-- Do not add cursor following effects, pointer tracked radial highlights, flashlight hovers, scan animations, glow trails, or ornamental motion.
+- Do not add cursor following effects, pointer tracked radial highlights, flashlight hovers, scan animations, or glow trails. The requested falling hot dog is an exception for ornamental motion: one image at a time, randomized intervals and positions, a pause control, hidden-tab suspension, and no animation with reduced motion.
 - Project specific interactive exhibits may keep their identity when required for the case study, but site chrome and portfolio navigation should remain calm.
 
 ## Case Study Rules

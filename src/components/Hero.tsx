@@ -48,7 +48,7 @@ function HeroContent({
       <motion.figure className="hero-portrait" variants={reveal(0.3)} {...motionProps}>
         <img
           src="/assets/images/austin-carson-selfie-900.webp"
-          alt="Austin Carson kneeling in a field of white daffodils beneath a blue sky"
+          alt="austin carson kneeling in a field of white daffodils beneath a blue sky"
           width="900"
           height="1599"
           loading="eager"

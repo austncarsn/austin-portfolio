@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { getProjectScreenshots, type Project } from '../data/projects';
 import { ABOUT_PARAGRAPHS, BIO, CONTACT_EMAIL, editorialText as text, hasUnknown, inquiryHref, matchesProjectSearch, orderedProjects, pieces, projects, type Piece } from './content';
+import { ArrowDown, ArrowLeft, ArrowUpRight, Mail, Moon, Search, Sun, X } from 'lucide-react';
+import FallingHotDog from './FallingHotDog';
 import './styles.css';
 import PowderShelfSystem from './shelf/PowderShelfSystem';
 import ProjectSlides from './ProjectSlides';
@@ -17,9 +19,9 @@ function PageBehavior() {
     const project = projects.find(item => pathname === `/work/${item.slug}`);
     const piece = pieces.find(item => pathname === `/shop/${item.slug}`);
     const names: Record<string, string> = { '/films': 'Films', '/work': 'Work', '/shop': 'The Accents', '/about': 'About', '/contact': 'Contact' };
-    document.title = `${project?.title || piece?.name || names[pathname] || 'Design engineer'} | Austin Carson`.toLowerCase();
+    document.title = `${project?.title || piece?.name || names[pathname] || 'Design engineer'} | austin carson`;
     const description = document.querySelector('meta[name="description"]');
-    description?.setAttribute('content', text(pathname === '/films' ? 'AI-generated films, visual experiments, and imagined worlds by Austin Carson.' : project?.summary || piece?.description || BIO));
+    description?.setAttribute('content', text(pathname === '/films' ? 'AI-generated films, visual experiments, and imagined worlds by austin carson.' : project?.summary || piece?.description || BIO));
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://austincarson.dev${pathname === '/' ? '/' : pathname.replace(/\/$/, '')}`);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', description?.getAttribute('content') || BIO);
@@ -61,7 +63,7 @@ function Header() {
     try { localStorage.setItem('portfolio-theme', next ? 'dark' : 'light'); } catch { /* Theme remains usable without storage. */ }
   }
   return <header className="site-header shell">
-    <Link className="brand-icon" to="/" aria-label="Austin Carson home"><img src="/assets/icons/hotdog-logo.png" alt="" width="40" height="40" /></Link>
+    <Link className="brand-icon" to="/" aria-label="austin carson home"><img src="/assets/icons/ac-logo-color-block.svg" alt="" width="40" height="40" /></Link>
     <nav aria-label="Main navigation">
       <NavLink to="/work">Work</NavLink>
       <NavLink to="/shop">Shop</NavLink>
@@ -69,19 +71,19 @@ function Header() {
       <NavLink to="/about">About</NavLink>
       <NavLink to="/contact">Contact</NavLink>
     </nav>
-    {pathname !== '/films' && <button className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${dark ? 'light' : 'dark'} theme`}>{dark ? 'Light' : 'Dark'}</button>}
+    {pathname !== '/films' && <button className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${dark ? 'light' : 'dark'} theme`}>{dark ? <Sun className="ui-icon" aria-hidden="true" /> : <Moon className="ui-icon" aria-hidden="true" />}{dark ? 'Light' : 'Dark'}</button>}
   </header>;
 }
 
 function Footer() {
   return <footer className="site-footer shell">
-    <Link to="/" className="wordmark">Austin Carson</Link>
+    <Link to="/" className="wordmark">austin carson</Link>
     <nav aria-label="Reference pages">
       <a href="/playbook">Playbook</a>
       <a href="/workbench">Workbench</a>
       <a href="/history">Site history</a>
     </nav>
-    <span>2026</span>
+    <div className="footer-settings"><FallingHotDog /><span>2026</span></div>
   </footer>;
 }
 
@@ -113,7 +115,7 @@ function WorkSection({ standalone = false }: { standalone?: boolean }) {
       : <SectionHeading number="01" title="Work" detail="Interfaces, prompts, and visual systems." id="work-heading" />}
     {standalone && <form className="work-search" role="search" onSubmit={event => event.preventDefault()}>
       <label htmlFor="project-query">Find a project</label>
-      <div className="search-field"><input ref={searchInput} id="project-query" type="search" value={query} onChange={event => updateQuery(event.target.value)} placeholder="Search projects, disciplines, or tools" aria-describedby="project-results" />{query && <button type="button" onClick={() => { updateQuery(''); searchInput.current?.focus(); }}>Clear search</button>}</div>
+      <div className="search-field"><Search className="ui-icon search-icon" aria-hidden="true" /><input ref={searchInput} id="project-query" type="search" value={query} onChange={event => updateQuery(event.target.value)} placeholder="Search projects, disciplines, or tools" aria-describedby="project-results" />{query && <button type="button" onClick={() => { updateQuery(''); searchInput.current?.focus(); }}><X className="ui-icon" aria-hidden="true" />Clear search</button>}</div>
       <p id="project-results" role="status">{searching ? `${matches.length} ${matches.length === 1 ? 'project' : 'projects'} found` : `${projects.length} projects. Select a slide to open a project.`}</p>
     </form>}
     <section className="project-index" id="project-index" aria-labelledby="project-index-title" tabIndex={-1}>
@@ -123,7 +125,7 @@ function WorkSection({ standalone = false }: { standalone?: boolean }) {
       </div>
       {searching && !matches.length ? <p className="search-empty">No projects match this search. Try a project name, a discipline, or a tool such as React.</p> : <ProjectSlides key={query} items={searching ? matches : ordered} standalone={standalone} />}
     </section>
-    {!standalone && <Link className="text-link index-link" to="/work">Explore the project index <span aria-hidden="true">↗</span></Link>}
+    {!standalone && <Link className="text-link index-link" to="/work">Explore the project index <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>}
   </section>;
 }
 
@@ -143,18 +145,18 @@ function ShopSection({ standalone = false }: { standalone?: boolean }) {
       <Link to={`/shop/${piece.slug}`} className="image-link" tabIndex={-1} aria-hidden="true"><PieceImage piece={piece} /></Link>
       <div className="piece-meta"><h3><Link to={`/shop/${piece.slug}`}>{piece.name}</Link></h3><span>{piece.category}</span></div>
       <p className="finish">{piece.finish}</p>
-      <a className="text-link" href={inquiryHref(piece.name)}>Inquire about {piece.name}</a>
+      <a className="text-link" href={inquiryHref(piece.name)}><Mail className="ui-icon" aria-hidden="true" />Inquire about {piece.name}</a>
     </article>)}</div>
   </section>;
 }
 
 function AboutSection({ standalone = false }: { standalone?: boolean }) {
   return <section id="about" className="page-section about-section" aria-labelledby="about-heading" tabIndex={-1}>
-    {standalone ? <div className="page-intro"><p className="eyebrow">Austin Carson</p><h1 id="about-heading">About</h1></div>
+    {standalone ? <div className="page-intro"><p className="eyebrow">austin carson</p><h1 id="about-heading">About</h1></div>
       : <SectionHeading number="04" title="About" id="about-heading" />}
     <div className={`about-copy ${standalone ? 'about-biography' : ''}`}>
       {standalone ? ABOUT_PARAGRAPHS.map(paragraph => <p key={paragraph}>{paragraph}</p>) : <p>{BIO}</p>}
-      <Link className="text-link" to={standalone ? '/work' : '/about'}>{standalone ? 'Explore the work' : 'More about Austin'} <span aria-hidden="true">↗</span></Link>
+      <Link className="text-link" to={standalone ? '/work' : '/about'}>{standalone ? 'Explore the work' : 'More about austin'} <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>
     </div>
   </section>;
 }
@@ -172,8 +174,8 @@ function Home() {
     <section className="home-intro" aria-labelledby="home-title">
       <div className="hero-copy">
         <p className="eyebrow">Independent portfolio & studio</p>
-        <h1 id="home-title">Austin Carson</h1>
-        <div className="intro-bottom"><p>Design engineer working with<br className="desktop-break" /> interfaces, prompts, and visual systems.</p><Link className="text-link" to="/#work">Explore the work <span aria-hidden="true">↓</span></Link></div>
+        <h1 id="home-title">austin carson</h1>
+        <div className="intro-bottom"><p>Design engineer working with<br className="desktop-break" /> interfaces, prompts, and visual systems.</p><Link className="text-link" to="/#work">Explore the work <ArrowDown className="ui-icon" aria-hidden="true" /></Link></div>
       </div>
       <div className="hero-shelves" role="img" aria-label="Three-tier white powder-coated shelves with thin red front edges">
         <PowderShelfSystem />
@@ -204,7 +206,7 @@ function ProjectNotes({ project }: { project: Project }) {
       {unresolved.map(item => <TextSection key={item.heading} heading={item.heading} copy={item.copy} />)}
       <TextSection heading="Evidence" copy={project.evidence} />
       {project.sources?.length && <section className="case-section"><h2>Sources</h2><ul>{project.sources.map(source => <li key={source.label}>{source.url ? <a className="text-link" href={source.url} target="_blank" rel="noopener noreferrer">{source.label}<span className="visually-hidden"> in a new tab</span></a> : source.label}</li>)}</ul></section>}
-      {project.openItems?.length && <section className="case-section"><h2>Open Items</h2><ul>{project.openItems.map(item => <li key={item}>{text(item)}</li>)}</ul></section>}
+      {project.openItems?.length && <section className="case-section"><h2>Open items</h2><ul>{project.openItems.map(item => <li key={item}>{text(item)}</li>)}</ul></section>}
     </div>
   </details>;
 }
@@ -218,13 +220,13 @@ function ProjectPage() {
   const outbound = project.liveUrl || (/^https:\/\//.test(project.url) || project.url.startsWith('/html-projects/') ? project.url : undefined);
   const knownRole = project.role?.filter(role => !hasUnknown(role));
   return <article className="detail-page">
-    <Link className="text-link back-link" to="/work">Back to work</Link>
+    <Link className="text-link back-link" to="/work"><ArrowLeft className="ui-icon" aria-hidden="true" />Back to work</Link>
     <header className="detail-header">
       <p className="eyebrow">{project.category}{!project.date.startsWith('Documented') && ` / ${project.date}`}</p>
       <h1>{project.title}</h1><p className="lead">{text(project.summary)}</p>
-      <p className="case-type">{project.type || project.category}{project.status && ` / ${project.status}`}</p>
-      {outbound && <a className="text-link" href={outbound} target="_blank" rel="noopener noreferrer">Open project <span className="visually-hidden">in a new tab</span><span aria-hidden="true">↗</span></a>}
-      {project.slug === 'signal-arcade' && <a className="text-link" href="/work/signal-arcade?view=archive">Open the interactive study <span aria-hidden="true">↗</span></a>}
+      <p className="case-type">{project.type || project.category}{project.status && ` / ${project.status === 'In Progress' ? 'In progress' : project.status}`}</p>
+      {outbound && <a className="text-link" href={outbound} target="_blank" rel="noopener noreferrer">Open project <span className="visually-hidden">in a new tab</span><ArrowUpRight className="ui-icon" aria-hidden="true" /></a>}
+      {project.slug === 'signal-arcade' && <a className="text-link" href="/work/signal-arcade?view=archive">Open the interactive study <ArrowUpRight className="ui-icon" aria-hidden="true" /></a>}
     </header>
     {images[0] && <figure className={`case-hero ${project.screenshotLayouts?.[0] === 'portrait' ? 'portrait' : ''}`}><img src={images[0]} alt={project.screenshotAlt || `${project.title} interface`} /><figcaption>{text(project.screenshotCaptions?.[0] || `${project.title}. Project image from the portfolio archive.`)}</figcaption></figure>}
     <div className="case-body">
@@ -248,7 +250,7 @@ function ProjectPage() {
       </div>
     </div>
     {images.length > 1 && <section className="case-gallery" aria-label="Additional project images">{images.slice(1).map((image, index) => <figure key={image} className={project.screenshotLayouts?.[index + 1] === 'portrait' ? 'portrait' : ''}><img src={image} alt={text(project.screenshotCaptions?.[index + 1] || `${project.title}, additional view ${index + 2}`)} loading="lazy" /><figcaption>{text(project.screenshotCaptions?.[index + 1] || `${project.title}, view ${index + 2}`)}</figcaption></figure>)}</section>}
-    <nav className="next-project" aria-label="Next project"><span className="eyebrow">Next project</span><Link to={`/work/${next.slug}`}>{next.title}<span aria-hidden="true"> ↗</span></Link></nav>
+    <nav className="next-project" aria-label="Next project"><span className="eyebrow">Next project</span><Link to={`/work/${next.slug}`}>{next.title}<ArrowUpRight className="ui-icon" aria-hidden="true" /></Link></nav>
   </article>;
 }
 
@@ -258,15 +260,15 @@ function PiecePage() {
   if (!piece) return <NotFound />;
   const next = pieces[(pieces.indexOf(piece) + 1) % pieces.length];
   return <article className="detail-page">
-    <Link className="text-link back-link" to="/shop">Back to The Accents</Link>
+    <Link className="text-link back-link" to="/shop"><ArrowLeft className="ui-icon" aria-hidden="true" />Back to The Accents</Link>
     <div className="piece-detail"><PieceImage piece={piece} eager /><div className="piece-description">
       <p className="eyebrow">The Accents / {piece.category}</p>
       <h1>{piece.name}</h1><p className="piece-finish">{piece.finish}</p>
       <p className="piece-story">{text(piece.description)}</p>
       <p className="piece-status">Studio mockup study.</p>
-      <a className="text-link" href={inquiryHref(piece.name)}>Inquire about {piece.name}</a>
+      <a className="text-link" href={inquiryHref(piece.name)}><Mail className="ui-icon" aria-hidden="true" />Inquire about {piece.name}</a>
     </div></div>
-    <nav className="next-project" aria-label="Next piece"><span className="eyebrow">Next piece</span><Link to={`/shop/${next.slug}`}>{next.name}<span aria-hidden="true"> ↗</span></Link></nav>
+    <nav className="next-project" aria-label="Next piece"><span className="eyebrow">Next piece</span><Link to={`/shop/${next.slug}`}>{next.name}<ArrowUpRight className="ui-icon" aria-hidden="true" /></Link></nav>
   </article>;
 }
 
