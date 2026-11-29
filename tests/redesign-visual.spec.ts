@@ -72,12 +72,21 @@ for (const width of [375, 768, 1440]) {
       const shelf = await page.getByRole('img', { name: "Three-tier white powder-coated shelves with thin red front edges" }).boundingBox();
       expect(heroCopy).not.toBeNull();
       expect(shelf).not.toBeNull();
-      expect(shelf!.y).toBeGreaterThanOrEqual(heroCopy!.y + heroCopy!.height);
-      expect(Math.abs(heroCopy!.x + heroCopy!.width / 2 - width / 2)).toBeLessThan(1);
+      if (width >= 768) {
+        expect(shelf!.x).toBeGreaterThanOrEqual(heroCopy!.x + heroCopy!.width);
+        expect(shelf!.y).toBeLessThan(heroCopy!.y + heroCopy!.height);
+        expect(shelf!.y + shelf!.height).toBeGreaterThan(heroCopy!.y);
+      } else {
+        expect(shelf!.y).toBeGreaterThanOrEqual(heroCopy!.y + heroCopy!.height);
+        expect(Math.abs(heroCopy!.x + heroCopy!.width / 2 - width / 2)).toBeLessThan(1);
+      }
       await expect(page.locator('.hero-copy')).toHaveCSS('text-align', 'center');
       const pet = (await page.locator('.gazpacho-journey').boundingBox())!;
-      expect(pet.x).toBeGreaterThanOrEqual(shelf!.x + shelf!.width);
-      if (width === 375) expect((await page.locator('#work').boundingBox())!.y).toBeLessThan(850);
+      const label = (await page.locator('.hero-eyebrow').boundingBox())!;
+      expect(pet.y + pet.height).toBeLessThanOrEqual(label.y);
+      expect(Math.abs(pet.x + pet.width / 2 - (heroCopy!.x + heroCopy!.width / 2))).toBeLessThan(1);
+      await expect(page.locator('.hero-eyebrow')).toHaveText('INDEPENDENT PORTFOLIO & STUDIO');
+      if (width === 375) expect((await page.locator('#work').boundingBox())!.y).toBeLessThan(1050);
       const brand = page.getByRole('link', { name: 'austin carson home', exact: true });
       await expect.poll(() => brand.locator('img').evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
       const brandSize = await brand.boundingBox();

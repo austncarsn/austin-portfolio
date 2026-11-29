@@ -58,24 +58,33 @@ test('hot dog pause, hidden tabs, and reduced motion remain respected', async ({
   await expect(page.locator('.hotdog-sky')).toHaveCount(0);
 });
 
-test('hero atmosphere and bounded parallax pause and respect reduced motion', async ({ page }) => {
+test('hero haze rises slowly while text stays still and motion pauses accessibly', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
   const hero = page.locator('.home-intro');
   const copy = page.locator('.hero-copy');
   await expect(hero).toHaveAttribute('data-running', 'true');
   await expect(page.locator('.hero-mist span').first()).toHaveCSS('animation-play-state', 'running');
-  const start = await copy.evaluate(el => getComputedStyle(el).transform);
+  await expect(page.locator('.hero-mist span')).toHaveCount(3);
+  await expect(copy).toHaveCSS('transform', 'none');
   await page.evaluate(() => window.scrollTo(0, 220));
-  await expect.poll(() => copy.evaluate(el => getComputedStyle(el).transform)).not.toBe(start);
-  const offset = await copy.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).m42);
-  expect(Math.abs(offset)).toBeLessThanOrEqual(16);
+  await expect(copy).toHaveCSS('transform', 'none');
   await page.getByRole('button', { name: 'Pause atmosphere', exact: true }).click();
   await expect(hero).toHaveAttribute('data-running', 'false');
   await expect(page.locator('.hero-mist span').first()).toHaveCSS('animation-play-state', 'paused');
-  const frozen = await copy.evaluate(el => getComputedStyle(el).transform);
+  const rise = await page.locator('.hero-mist span').first().evaluate(element => {
+    const animation = element.getAnimations()[0];
+    const duration = Number(animation.effect!.getTiming().duration);
+    animation.currentTime = duration * .2;
+    const lower = new DOMMatrix(getComputedStyle(element).transform).m42;
+    animation.currentTime = duration * .7;
+    const upper = new DOMMatrix(getComputedStyle(element).transform).m42;
+    return { lower, upper, duration };
+  });
+  expect(rise.duration).toBeGreaterThanOrEqual(50000);
+  expect(rise.upper).toBeLessThan(rise.lower - 100);
   await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(copy).toHaveCSS('transform', frozen);
+  await expect(copy).toHaveCSS('transform', 'none');
   await page.getByRole('button', { name: 'Resume atmosphere', exact: true }).click();
   await page.locator('#contact').scrollIntoViewIfNeeded();
   await expect(hero).toHaveAttribute('data-running', 'false');
@@ -98,7 +107,7 @@ test('sentence case and lowercase identity preserve project names and fonts', as
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator('.intro-bottom')).toContainText('Design engineer working with');
   await expect(page.getByRole('button', { name: 'VectorStudio', exact: true })).toBeVisible();
-  await expect(page.locator('.eyebrow').first()).toHaveText('Independent portfolio & studio');
+  await expect(page.locator('.eyebrow').first()).toHaveText('INDEPENDENT PORTFOLIO & STUDIO');
   const fonts = await page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.name).filter(name => name.endsWith('.woff2')));
   expect(fonts.length).toBeGreaterThanOrEqual(2);
   expect(fonts.every(name => name.includes('/talivo-0.10.3/'))).toBe(true);
