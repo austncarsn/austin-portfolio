@@ -24,7 +24,12 @@ Preserve the archive, catalog, gallery, and art object feeling. Preserve light a
 - Playwright for visual tests
 - Vercel config in `vercel.json`
 
-Main app entry:
+Redesign entry:
+- `src/redesign/main.tsx`
+- `src/redesign/App.tsx`
+- `src/redesign/styles.css`
+
+Preserved application:
 - `src/main.tsx`
 - `src/App.tsx`
 
@@ -32,6 +37,7 @@ Main routes:
 - `/`
 - `/work`
 - `/work/:projectId`
+- `/films`
 - `/history`
 - `/playbook`
 
@@ -51,17 +57,26 @@ Project data and case study content live in `src/data/projects.ts`.
 - Screenshot capture: `npm run screenshots`
 - Uncodixfy check: `npm run check:uncodixfy`
 
-Note: `npm test` is currently a placeholder. Use lint, typecheck, build, and visual tests for meaningful verification when possible.
+The preview branch runs `tests/redesign.spec.ts` with `npm test` and responsive review checks with `npm run test:visual`. Previous visual specifications and baselines remain preserved but are excluded from the active test configuration.
 
 ## Design System Rules
 
 - Light theme background: `#F7F7F2`.
 - Dark theme background: `#0B0C0E`.
+- Keep the initial HTML background and browser theme color aligned with the selected theme.
+- Use the shared typography scale. Main reading text is 18px, controls are 16px, and labels are at least 14px at the default root size.
 - Use near black text on light theme.
 - Use warm off white text on dark theme.
-- Inter or Inter Tight is the primary font for UI, body text, metadata, navigation, labels, buttons, forms, captions, and project descriptions.
-- Raptor is display only. Use it for the Austin Carson wordmark, the large homepage name, and major section headings.
-- Do not use Raptor for body text, nav, metadata, buttons, captions, project descriptions, or long case study prose.
+- Talivo Text is the primary font for UI, body text, metadata, navigation, labels, buttons, forms, captions, and project descriptions.
+- Talivo Display Regular is used for page titles, the large homepage name, and major homepage section headings.
+- Keep the packaged font version explicit. The preview uses Talivo 0.10.3, a development candidate. Do not change the font source project or substitute an unreviewed working build.
+- Render portfolio text in lowercase through the shared presentation layer. Preserve original casing in data records, paths, and URLs.
+- The hero uses warm white powder-coated shelves with a thin #C83A2B red front edge. Preserve the original chrome components.
+- Work uses histology-inspired project slides. The selected three projects lead the same 23-project library. One slide opens at a time.
+- Gazpacho uses a separately cleaned copy of the original pet sprite sheet between the hero and Work. Preserve randomized roaming, quiet idle actions, pause, offscreen suspension, and reduced-motion behavior. Preserve the original sheet and exact frame geometry.
+- The film library is a separate pure-black #000000 starfield theater at `/films`. Its restrained amber, ice, and violet accents are intentional. Size each video fluidly without cropping or stretching. Preserve the portfolio theme when leaving the exhibit.
+- The crystal banana shelf decoration is deferred. Do not substitute the banana sticker.
+- The Raptor trial font is retired. Preserve the archived application styling separately.
 - Avoid gradients, flashlight hover, cursor glow, noisy animation, excessive glow, and decorative motion.
 - Prefer clean spacing, thin borders, subtle background shifts, typography, hierarchy, and small transforms.
 - Keep cards and panels quiet. Avoid generic SaaS cards, neon tech styling, fake metrics, fake testimonials, and overbuilt dashboard aesthetics.

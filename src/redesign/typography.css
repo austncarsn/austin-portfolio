@@ -1,0 +1,16 @@
+@font-face {
+  font-family: 'Talivo Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/talivo-0.10.3/TalivoDisplay-Regular.woff2') format('woff2');
+}
+
+@font-face { font-family: 'Talivo Text'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/talivo-0.10.3/TalivoText-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Talivo Text'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/talivo-0.10.3/TalivoText-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Talivo Text'; font-style: normal; font-weight: 600; font-display: swap; src: url('/assets/fonts/talivo-0.10.3/TalivoText-Semibold.woff2') format('woff2'); }
+@font-face { font-family: 'Talivo Text'; font-style: italic; font-weight: 400; font-display: swap; src: url('/assets/fonts/talivo-0.10.3/TalivoText-Italic.woff2') format('woff2'); }
+
+/* Presentation only: retain source casing in project records and links. */
+/* Override inline uppercase styles on preserved reference pages as well. */
+#root, #root :where(*) { text-transform: lowercase !important; }

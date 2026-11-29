@@ -2,6 +2,7 @@ import type { PlaywrightTestConfig } from "@playwright/test";
 
 const config: PlaywrightTestConfig = {
   testDir: "tests",
+  testMatch: /redesign.*\.spec\.ts/,
   timeout: 60000,
   workers: 1, // Prevent launching too many concurrent browsers on M2 Mac (fixes system freezes)
   expect: {
@@ -20,18 +21,26 @@ const config: PlaywrightTestConfig = {
         },
       },
     },
+    {
+      name: "firefox",
+      use: { browserName: "firefox", viewport: { width: 1280, height: 900 } },
+    },
+    {
+      name: "webkit",
+      use: { browserName: "webkit", viewport: { width: 1280, height: 900 } },
+    },
   ],
   use: {
-    baseURL: "http://127.0.0.1:5173",
+    baseURL: "http://127.0.0.1:5187",
     actionTimeout: 30000,
     navigationTimeout: 45000,
     trace: "on-first-retry",
   },
   webServer: {
-    command: "npx vite --host 127.0.0.1 --port 5173",
-    url: "http://127.0.0.1:5173",
+    command: "npm run dev -- --host 127.0.0.1 --port 5187 --strictPort",
+    url: "http://127.0.0.1:5187",
     timeout: 120000,
-    reuseExistingServer: true,
+    reuseExistingServer: false,
   },
 };
 

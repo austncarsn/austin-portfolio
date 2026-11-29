@@ -18,5 +18,10 @@
   "currentSource": "Recovered production files with isolated maintenance entry in this checkout",
   "initialMaintenanceDeploymentId": "dpl_HsXtS41D3jrPEz91aHE9xzxTwYy3",
   "initialMaintenanceSourceCommit": "59b769f4808dde946a157da9be530250d7c3f105",
-  "recordDate": "2026-11-28"
+  "recordDate": "2026-11-28",
+  "previewBranch": "redesign/portfolio-storefront",
+  "previewEntry": "src/redesign/main.tsx",
+  "storefrontName": "The Accents",
+  "storefrontMode": "inquiry-only; no cart or checkout",
+  "previewNodeMajor": 24
 }

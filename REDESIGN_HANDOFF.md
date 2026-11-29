@@ -26,7 +26,7 @@ The local branch `backup/production-before-maintenance-2026-11-28` preserves the
 
 ## Maintenance Entry
 
-`index.html` displays the maintenance message. It does not load `src/main.tsx`, `src/App.tsx`, global styles, custom fonts, theme initialization, navigation, or animations. `preserved/index.html` contains the exact former HTML entry.
+On `production`, `index.html` displays the maintenance message. On `redesign/portfolio-storefront`, it loads `src/redesign/main.tsx`. The production maintenance entry does not load `src/main.tsx`, `src/App.tsx`, global styles, custom fonts, theme initialization, navigation, or animations. `preserved/index.html` contains the exact former HTML entry.
 
 `vercel.json` remains unchanged. Its existing fallback serves the maintenance entry for application paths. Route definitions remain in `src/App.tsx`. Static files under `public/` retain their paths and contents.
 
@@ -61,4 +61,4 @@ Every push to `production` creates a production deployment. Keep draft interface
 
 ## Open Items
 
-The redesign page structure, featured projects, biography, and visual direction remain pending review. Prices, fulfillment details, payment readiness, and support for existing numerical claims remain [unknown]. `docs/redesign/BRIEF.md` records the confirmed direction and remaining content decisions. The local output folder contains the deployment reports and complete backup archives.
+The editorial direction and inquiry-only shop are approved. Final featured projects, biography, Obsidian image, project copy, and production release remain pending review. Supporting evidence for historical content claims remains [unknown]. `docs/redesign/BRIEF.md` records the current decisions. The local output folder contains deployment reports and complete backup archives.
