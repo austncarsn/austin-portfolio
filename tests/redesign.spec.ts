@@ -102,6 +102,9 @@ test('project search supports shared URLs, multiple words, empty results, and ke
   await expect(query).toHaveValue('SVG converter');
   await expect(page.locator('.project-list li')).toHaveCount(1);
   await expect(page.locator('.project-list')).toContainText('VectorStudio');
+  await expect(page.locator('.project-list .list-number')).toHaveText('01');
+  const converter = page.getByRole('link', { name: 'VectorStudio', exact: true });
+  await expect(converter).toHaveAccessibleDescription(/A browser tool for converting images into SVGs/);
   await expect(page.getByRole('status')).toHaveText('1 project found');
   await expect(page.locator('.featured-grid')).toHaveCount(0);
   await query.fill('  swiftUI  ');
@@ -118,6 +121,17 @@ test('project search supports shared URLs, multiple words, empty results, and ke
   await expect(page).toHaveURL(/\/work$/);
   await expect(page.locator('.featured-project')).toHaveCount(3);
   await expect(page.locator('.project-list li')).toHaveCount(projects.length - 3);
+  const firstIndexRow = page.locator('.project-list li').first();
+  await expect(firstIndexRow.locator('.list-number')).toHaveText('04');
+  const firstTitle = await firstIndexRow.locator('.list-title').textContent();
+  const firstHref = await firstIndexRow.getByRole('link').getAttribute('href');
+  await query.fill(firstTitle!);
+  await expect(page.locator('.project-list li')).toHaveCount(1);
+  await expect(page.locator('.project-list .list-number')).toHaveText('04');
+  await page.locator('.project-list a').focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(new RegExp(`${firstHref}$`));
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(firstTitle!);
 });
 
 test('project notes are keyboard accessible and reset between project routes', async ({ page }) => {

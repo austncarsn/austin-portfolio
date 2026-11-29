@@ -95,14 +95,18 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
 }
 
 function ProjectList({ items }: { items: Project[] }) {
-  return <ul className="project-list">{items.map((project, index) => <li key={project.slug}>
-    <Link to={`/work/${project.slug}`}>
-      <span className="list-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-      <span className="list-title">{project.title}</span>
-      <span className="list-category">{project.category}</span>
-      <span className="list-arrow" aria-hidden="true">↗</span>
-    </Link>
-  </li>)}</ul>;
+  const orderedSlugs = [...featuredSlugs, ...projects.filter(project => !featuredSlugs.includes(project.slug)).map(project => project.slug)];
+  return <>
+    <div className="index-columns" aria-hidden="true"><span>No.</span><span>Project / discipline</span><span>Overview</span><span /></div>
+    <ul className="project-list" aria-labelledby="project-index-title">{items.map(project => <li key={project.slug}>
+      <Link to={`/work/${project.slug}`} aria-labelledby={`index-title-${project.slug}`} aria-describedby={`index-summary-${project.slug}`}>
+        <span className="list-number" aria-hidden="true">{String(orderedSlugs.indexOf(project.slug) + 1).padStart(2, '0')}</span>
+        <span className="list-project"><span className="list-title" id={`index-title-${project.slug}`}>{project.title}</span><span className="list-category">{project.category}</span></span>
+        <span className="list-summary" id={`index-summary-${project.slug}`}>{text(project.summary)}</span>
+        <span className="list-arrow" aria-hidden="true">→</span>
+      </Link>
+    </li>)}</ul>
+  </>;
 }
 
 function WorkSection({ standalone = false }: { standalone?: boolean }) {
@@ -133,8 +137,13 @@ function WorkSection({ standalone = false }: { standalone?: boolean }) {
       {standalone && <h2 className="visually-hidden">Featured work</h2>}
       <div className="featured-grid">{featured.map((project, index) => <FeaturedProject key={project.slug} project={project} index={index} />)}</div>
     </>}
-    {standalone ? <h2 className="list-heading">{searching ? 'Search results' : 'Project index'} <span>{(searching ? matches.length : remaining.length).toString().padStart(2, '0')}</span></h2> : <h3 className="list-heading">Project index <span>{remaining.length.toString().padStart(2, '0')}</span></h3>}
-    {searching && !matches.length ? <p className="search-empty">No projects match this search. Try a project name, a discipline, or a tool such as React.</p> : <ProjectList items={searching ? matches : remaining} />}
+    <section className="project-index" id="project-index" aria-labelledby="project-index-title" tabIndex={-1}>
+      <div className="index-heading">
+        {standalone ? <h2 className="list-heading" id="project-index-title">{searching ? 'Search results' : 'Project index'}</h2> : <h3 className="list-heading" id="project-index-title">Project index</h3>}
+        <p className="index-count">{searching ? matches.length : remaining.length} {(searching ? matches.length : remaining.length) === 1 ? 'project' : 'projects'}</p>
+      </div>
+      {searching && !matches.length ? <p className="search-empty">No projects match this search. Try a project name, a discipline, or a tool such as React.</p> : <ProjectList items={searching ? matches : remaining} />}
+    </section>
     {!standalone && <Link className="text-link index-link" to="/work">Explore the project index <span aria-hidden="true">↗</span></Link>}
   </section>;
 }

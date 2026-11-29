@@ -48,6 +48,27 @@ for (const width of [375, 768, 1440]) {
       expect(ratios.primary).toBeGreaterThanOrEqual(4.5);
       expect(ratios.muted).toBeGreaterThanOrEqual(4.5);
       await testInfo.attach('typography-audit', { body: JSON.stringify({ ...metrics, contrast: ratios }, null, 2), contentType: 'application/json' });
+      const indexRows = await page.locator('.project-list li').evaluateAll(rows => rows.map(row => {
+        const title = row.querySelector('.list-project')!.getBoundingClientRect();
+        const summaryElement = row.querySelector('.list-summary')!;
+        const summary = summaryElement.getBoundingClientRect();
+        const link = row.querySelector('a')!.getBoundingClientRect();
+        return {
+          titleRight: title.right,
+          titleBottom: title.bottom,
+          summaryLeft: summary.left,
+          summaryTop: summary.top,
+          summaryBottom: summary.bottom,
+          linkBottom: link.bottom,
+          clipped: summaryElement.scrollHeight > summaryElement.clientHeight + 1,
+        };
+      }));
+      for (const row of indexRows) {
+        expect(row.clipped).toBe(false);
+        expect(row.summaryBottom).toBeLessThanOrEqual(row.linkBottom);
+        if (width < 641) expect(row.summaryTop).toBeGreaterThanOrEqual(row.titleBottom);
+        else expect(row.summaryLeft).toBeGreaterThanOrEqual(row.titleRight);
+      }
       const heroCopy = await page.locator('.hero-copy').boundingBox();
       const shelf = await page.getByRole('img', { name: "Three-tier white powder-coated shelves with thin red front edges" }).boundingBox();
       expect(heroCopy).not.toBeNull();
@@ -68,6 +89,8 @@ for (const width of [375, 768, 1440]) {
       const screenshotPath = testInfo.outputPath(`homepage-${width}-${colorScheme}.png`);
       await page.screenshot({ path: screenshotPath, fullPage: true });
       await testInfo.attach(`homepage-${width}-${colorScheme}`, { path: screenshotPath, contentType: 'image/png' });
+      await page.locator('#project-index').evaluate(element => element.scrollIntoView({ block: 'start' }));
+      await page.screenshot({ path: testInfo.outputPath(`project-index-${width}-${colorScheme}.png`) });
       for (const route of ['/work?q=SVG+converter', '/work?q=zz-no-project-zz', '/work/promptvault', '/shop/lady-portrait', '/about', '/contact', ...projects.filter(project => project.evidence).map(project => `/work/${project.slug}`)]) {
         await page.goto(route);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
