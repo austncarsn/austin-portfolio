@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, FileText, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getProjectScreenshots, type Project } from '../data/projects';
 import { editorialText } from './content';
 import { EMBED_URLS } from './projectEmbeds';
-import ProjectThumbnail from './ProjectThumbnail';
+import ProjectIcon from './ProjectIcon';
 import './project-slides.css';
 
 
@@ -29,6 +29,7 @@ function OpenProject({ project, onClose }: { project: Project; onClose: () => vo
         <span className="viewer-label">{!image && !embedUrl ? 'Project notes' : preview ? 'Project preview' : 'Live app'}</span>
         <div className="viewer-actions">
           {embedUrl && <button type="button" onClick={() => { setPreview(value => !value); setWaiting(true); setSlow(false); }}>{preview ? 'Show live app' : 'View preview'}</button>}
+          {project.purchaseUrl && <a href={project.purchaseUrl} target="_blank" rel="noopener noreferrer">Buy Talivo on Gumroad <ArrowUpRight className="ui-icon" aria-hidden="true" /></a>}
           {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Open app <span className="visually-hidden">in a new tab</span><ArrowUpRight className="ui-icon" aria-hidden="true" /></a>}
           <button type="button" onClick={onClose} aria-label={`Close ${project.title}`}>Close <X className="ui-icon" aria-hidden="true" /></button>
         </div>
@@ -69,7 +70,7 @@ export default function ProjectSlides({ items }: { items: Project[] }) {
     return <li className="project-slide" key={project.slug} data-open={open}>
       <h3 className="slide-heading"><button className="slide-trigger" type="button" id={`slide-${project.slug}`} aria-expanded={open} aria-controls={`slide-panel-${project.slug}`} aria-labelledby={`slide-title-${project.slug}`} ref={element => { if (element) buttons.current.set(project.slug, element); else buttons.current.delete(project.slug); }} onKeyDown={event => moveFocus(event, index)} onClick={() => setActiveSlug(open ? null : project.slug)}>
         <span className="work-thumb" aria-hidden="true">
-          {image ? <ProjectThumbnail src={image} /> : <FileText strokeWidth={1.25} />}
+          <ProjectIcon slug={project.slug} />
         </span>
         <span className="slide-paper">
           <span className="slide-title" id={`slide-title-${project.slug}`}>{project.title}</span>

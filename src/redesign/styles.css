@@ -255,3 +255,9 @@
     *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   }
 }
+
+@layer portfolio-components {
+  .type-study { padding: clamp(20px, 5vw, 72px); border-block: 1px solid var(--rule); }
+  .type-study-display { font: 400 clamp(54px, 12vw, 160px)/1.1 'Talivo Display', sans-serif; }
+  .type-study-text { margin: 16px 0 24px; font-size: clamp(20px, 3vw, 38px); }
+}

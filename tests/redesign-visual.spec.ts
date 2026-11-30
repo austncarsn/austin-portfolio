@@ -98,7 +98,7 @@ for (const width of [375, 768, 1440]) {
           expect(contrast(colors.text, colors.background)).toBeGreaterThanOrEqual(4.5);
         }
         if (route === '/work') {
-          await expect(page.locator('.project-slide')).toHaveCount(23);
+          await expect(page.locator('.project-slide')).toHaveCount(projects.length);
           await expect(page.getByRole('group', { name: 'Filter projects' })).toBeVisible();
           const rows = page.locator('.slide-trigger');
           const rowBounds = await rows.evaluateAll(elements => elements.map(el => {

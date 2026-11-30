@@ -85,7 +85,7 @@
   .slide-trigger {
     display: grid;
     align-items: center;
-    grid-template-columns: 156px minmax(0, 1fr) minmax(0, 1.25fr) auto;
+    grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1.25fr) auto;
     gap: clamp(18px, 2.6vw, 40px);
     width: 100%;
     padding: 16px 4px 16px 0;
@@ -96,18 +96,8 @@
     cursor: pointer;
   }
   .slide-trigger:focus-visible { outline-offset: 2px; }
-  .work-thumb {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    aspect-ratio: 8 / 5;
-    overflow: hidden;
-    border-radius: 6px;
-    background: var(--image);
-    color: var(--muted);
-  }
-  .work-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .work-thumb > svg { width: 26px; height: 26px; }
+  .work-thumb { display: grid; place-items: center; width: 100%; aspect-ratio: 1; color: var(--ink); background: var(--image); border-radius: 10px; }
+  .work-thumb > svg { width: 60%; height: 60%; }
   .slide-paper { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
   .slide-title { font-size: clamp(23px, 2.5vw, 34px); line-height: 1.15; font-weight: 500; letter-spacing: -.02em; overflow-wrap: anywhere; }
   .work-category { color: var(--muted); font-size: var(--type-label); line-height: 1.4; }
@@ -155,7 +145,7 @@
 }
 @layer responsive {
   @media (max-width: 900px) {
-    .slide-trigger { grid-template-columns: 112px minmax(0, 1fr) auto; }
+    .slide-trigger { grid-template-columns: 48px minmax(0, 1fr) auto; }
     .work-excerpt { display: none; }
     .slide-open-content { grid-template-columns: 1fr; gap: 8px; }
     .slide-notes { max-width: 62ch; }
@@ -167,7 +157,7 @@
     .work-filter-bar { align-items: flex-start; gap: 10px; flex-direction: column; padding-bottom: 10px; }
     .work-result-count { margin: 0; }
     .work-filters { gap: 0 18px; }
-    .slide-trigger { grid-template-columns: 80px minmax(0, 1fr) 18px; gap: 12px; padding-block: 14px; }
+    .slide-trigger { grid-template-columns: 44px minmax(0, 1fr) 18px; gap: 12px; padding-block: 14px; }
     .work-disclosure > span { display: none; }
     .slide-title { font-size: 23px; }
     .slide-paper { gap: 2px; }

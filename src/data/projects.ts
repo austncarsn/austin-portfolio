@@ -29,6 +29,7 @@ export interface Project {
   type?: string;
   status?: ProjectStatus;
   liveUrl?: string;
+  purchaseUrl?: string;
   url: string;
   label: string;
   screenshot?: string;
@@ -87,6 +88,27 @@ export function getProjectScreenshots(project: Project): string[] {
 }
 
 export const projects: Project[] = [
+  {
+    slug: "talivo",
+    title: "Talivo",
+    category: "Typeface",
+    filterTags: ["Design Systems"],
+    type: "Type family",
+    status: "Live",
+    date: "November 2026",
+    label: "Typeface",
+    url: "/work/talivo",
+    purchaseUrl: "https://austincarson.gumroad.com/l/talivo",
+    summary: "A condensed display face and a text companion, drawn for the same page.",
+    description: "Talivo began with a narrow display alphabet for the studio. Its companion handles the smaller type around it, from navigation labels to paragraphs.",
+    problem: "Tall, close-set letters give a title its character. At smaller sizes that same spacing makes consecutive letters harder to distinguish.",
+    approach: "I drew a separate text face and tested both in the portfolio. Lowercase spacing, the dot on the i, and the comma became reference points when moving between a title and a sentence.",
+    role: ["Type design"],
+    stack: ["OpenType", "WOFF2"],
+    focus: ["Letterforms", "Spacing", "Web typography"],
+    outcome: "Talivo is published as an Early Access family on Gumroad.",
+    learned: "A comma that reads cleanly in a headline still needs to hold its shape at caption size.",
+  },
   {
     "slug": "chronoflora-studio",
     "title": "Chronoflora Studio",

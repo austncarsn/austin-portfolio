@@ -27,7 +27,7 @@ export function hasUnknown(value?: string): boolean {
 }
 
 // The user selected the current SVG converter. Companion projects remain review candidates.
-export const featuredSlugs = ['svg-converter', 'promptvault', 'montana-civic-data'];
+export const featuredSlugs = ['talivo', 'svg-converter', 'promptvault', 'montana-civic-data'];
 
 export function editorialText(value: string): string {
   return value.replace(/\bAustin Carson\b/g, 'austin carson').replace(/\s*[\u2013\u2014]\s*/g, '. ').replace(/\.\s*\./g, '.');
@@ -69,7 +69,7 @@ export const projects = originalProjects.map(source => {
 export const projectFilters = [
   { id: 'all', label: 'All projects', categories: [] as string[] },
   { id: 'tools', label: 'Tools', categories: ['SVG converter', 'Video workflow', 'Color tool', 'Prompt tool', 'Tool', 'Web app', 'Prompt system'] },
-  { id: 'design-systems', label: 'Design systems', categories: ['Design system', 'Brand system', 'SVG collection', 'Icon system'] },
+  { id: 'design-systems', label: 'Design systems', categories: ['Typeface', 'Design system', 'Brand system', 'SVG collection', 'Icon system'] },
   { id: 'learning', label: 'Learning', categories: ['Learning interface', 'Native learning tool', 'Learning app'] },
   { id: 'archives', label: 'Archives', categories: ['Data site', 'Archive', 'Guide'] },
   { id: 'experiments', label: 'Experiments', categories: ['AI interface', 'Prototype', 'Brand experience', 'Motion study'] },

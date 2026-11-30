@@ -323,8 +323,8 @@ test('category filters cover the full index and combine with shareable search', 
     titles.forEach(title => catalog.add(title));
     total += titles.length;
   }
-  expect(catalog.size).toBe(23);
-  expect(total).toBe(23);
+  expect(catalog.size).toBe(projects.length);
+  expect(total).toBe(projects.length);
   await page.goto('/work?category=tools&q=SVG+converter');
   await expect(page.locator('.slide-title')).toHaveText('VectorStudio');
   await expect(groups.getByRole('button', { name: 'Tools', exact: true })).toHaveAttribute('aria-pressed', 'true');
@@ -334,7 +334,7 @@ test('category filters cover the full index and combine with shareable search', 
   await expect(page.getByRole('searchbox')).toHaveValue('SVG converter');
   await page.getByRole('button', { name: 'Reset filters', exact: true }).click();
   await expect(page).toHaveURL(/\/work$/);
-  await expect(page.locator('.project-slide')).toHaveCount(23);
+  await expect(page.locator('.project-slide')).toHaveCount(projects.length);
   await expect(page.getByRole('searchbox')).toBeFocused();
 });
 
@@ -409,15 +409,15 @@ test('slides load one app on demand, offer a preview, and restore keyboard focus
   await expect(prompt).toBeFocused();
 });
 
-test('closed cases load lightweight thumbnails and open cases retain original previews', async ({ page }) => {
+test('each project has its own symbol and screenshots load on expansion', async ({ page }) => {
   const requests: string[] = [];
   page.on('request', request => requests.push(new URL(request.url()).pathname));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/work');
-  const thumbnail = page.locator('#slide-svg-converter img');
-  await thumbnail.scrollIntoViewIfNeeded();
-  await expect.poll(() => thumbnail.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-  expect(await thumbnail.evaluate(image => (image as HTMLImageElement).currentSrc)).toContain('/assets/optimized/');
+  const symbols = await page.locator('.slide-trigger [data-project-icon] path').evaluateAll(paths => paths.map(path => path.getAttribute('d')));
+  expect(symbols).toHaveLength(projects.length);
+  expect(new Set(symbols).size).toBe(projects.length);
+  await expect(page.locator('.slide-trigger img')).toHaveCount(0);
   expect(requests).not.toContain('/project-screenshots/svg-converter.png');
   await page.getByRole('button', { name: 'VectorStudio', exact: true }).click();
   await expect(page.locator('.slide-preview img')).toHaveAttribute('src', '/project-screenshots/svg-converter.png');
@@ -531,7 +531,7 @@ test('studio marks sign their respective portfolio sections and standalone pages
     const mark = page.locator(scope).locator(`.studio-mark--${name}`);
     await expect(mark).toBeVisible();
     await expect(mark).toHaveAttribute('aria-hidden', 'true');
-    const mask = await mark.evaluate(el => getComputedStyle(el, '::before').maskImage);
+    const mask = await mark.evaluate((el, name) => name === 'gazpacho' ? getComputedStyle(el, '::before').backgroundImage : getComputedStyle(el, '::before').maskImage, name);
     expect(mask).toContain(`/assets/studio-marks/${name}.svg`);
     const asset = await request.get(`/assets/studio-marks/${name}.svg`);
     expect(asset.ok()).toBe(true);
@@ -540,4 +540,16 @@ test('studio marks sign their respective portfolio sections and standalone pages
   await expect(page.locator('#studio-marks, a[href*="#studio-marks"]')).toHaveCount(0);
   await page.locator('footer .wordmark').click();
   await expect(page).toHaveURL(/\/$/);
+});
+
+test('Talivo leads Work and links its specimen to the published shop listing', async ({ page }) => {
+  await page.goto('/work');
+  await expect(page.locator('.slide-title').first()).toHaveText('Talivo');
+  await page.getByRole('button', { name: 'Talivo', exact: true }).click();
+  const shop = 'https://austincarson.gumroad.com/l/talivo';
+  await expect(page.getByRole('link', { name: 'Buy Talivo on Gumroad' })).toHaveAttribute('href', shop);
+  await page.getByRole('link', { name: 'Read case study' }).click();
+  await expect(page).toHaveURL(/\/work\/talivo$/);
+  await expect(page.locator('.type-study-display')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Buy Talivo on Gumroad' })).toHaveAttribute('href', shop);
 });

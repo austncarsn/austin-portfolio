@@ -75,7 +75,7 @@ function Header() {
   }
   return <div className="site-header-wrap"><header ref={header} className="site-header">
     <svg className="menu-cloud" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path vectorEffect="non-scaling-stroke" d="M44 83C20 85 5 75 5 59C5 43 17 33 34 33C40 15 61 10 77 21C93 1 122 4 138 23C154 13 174 13 187 22C205 0 240 1 259 20C274 12 294 12 309 21C331 4 362 6 380 22C407 3 440 7 455 25C470 14 495 16 507 28C525 13 553 18 561 34C580 33 595 44 595 59C595 76 579 85 559 83C541 91 519 90 504 85C465 96 433 93 411 87C377 94 341 94 314 88C274 96 235 94 210 87C174 94 142 94 114 86C88 94 61 91 44 83Z" />
+      <path vectorEffect="non-scaling-stroke" strokeLinejoin="round" d="M6 65V43H16V31H36V23H58V13H94V7H132V14H151V21H180V13H211V7H246V15H269V21H307V12H338V6H380V13H400V21H435V15H461V10H495V18H516V25H548V32H573V41H593V67H585V77H562V84H517V89H461V85H407V92H345V87H281V93H215V87H161V91H102V84H49V79H23V72H6Z" />
     </svg>
     <Link className="brand-icon" to="/" aria-label="austin carson home"><StudioMark name="counterform" /></Link>
     <nav aria-label="Main navigation">
@@ -179,9 +179,11 @@ function ProjectPage() {
       <p className="eyebrow">{project.category}{!project.date.startsWith('Documented') && ` / ${project.date}`}</p>
       <h1>{project.title}</h1><p className="lead">{text(project.summary)}</p>
       <p className="case-type">{project.type || project.category}{project.status && ` / ${project.status === 'In Progress' ? 'In progress' : project.status}`}</p>
+      {project.purchaseUrl && <a className="text-link" href={project.purchaseUrl} target="_blank" rel="noopener noreferrer">Buy Talivo on Gumroad <ArrowUpRight className="ui-icon" aria-hidden="true" /></a>}
       {outbound && <a className="text-link" href={outbound} target="_blank" rel="noopener noreferrer">Open project <span className="visually-hidden">in a new tab</span><ArrowUpRight className="ui-icon" aria-hidden="true" /></a>}
       {project.slug === 'signal-arcade' && <a className="text-link" href="/work/signal-arcade?view=archive">Open the interactive study <ArrowUpRight className="ui-icon" aria-hidden="true" /></a>}
     </header>
+    {project.slug === 'talivo' && <figure className="type-study"><p className="type-study-display">Aa Gg Rr</p><p className="type-study-text">Tall stems, small commas, quiet curves.</p><figcaption>Portfolio specimen set in Talivo Display and Talivo Text, version 0.10.3.</figcaption></figure>}
     {images[0] && <figure className={`case-hero ${project.screenshotLayouts?.[0] === 'portrait' ? 'portrait' : ''}`}><img src={images[0]} alt={project.screenshotAlt || `${project.title} interface`} /><figcaption>{text(project.screenshotCaptions?.[0] || `${project.title}. Project image from the portfolio archive.`)}</figcaption></figure>}
     <div className="case-body">
       <aside className="case-facts" aria-label="Project details"><dl>

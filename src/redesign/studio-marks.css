@@ -67,6 +67,7 @@
     height: 46px;
     color: var(--accent);
   }
+  .studio-mark--gazpacho::before { background: var(--art) center / contain no-repeat; mask: none; }
   @media (max-width: 640px) {
     .about-biography > p:not(:first-of-type), .about-biography > a { grid-column: 1 / -1; }
   }
