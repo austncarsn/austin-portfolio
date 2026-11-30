@@ -25,7 +25,8 @@ for (const width of [375, 768, 1440]) {
         width: innerWidth,
         contentWidth: document.documentElement.scrollWidth,
         libraryColumns: getComputedStyle(document.querySelector('.slide-library')!).gridTemplateColumns.split(' ').length,
-        shopColumns: getComputedStyle(document.querySelector('.shop-grid')!).gridTemplateColumns.split(' ').length,
+        galleryWidth: document.querySelector('#accents-gallery')!.clientWidth,
+        galleryContentWidth: document.querySelector('#accents-gallery')!.scrollWidth,
         background: getComputedStyle(document.documentElement).backgroundColor,
         primary: getComputedStyle(document.querySelector('h1')!).color,
         muted: getComputedStyle(document.querySelector('.slide-catalog')!).color,
@@ -45,7 +46,17 @@ for (const width of [375, 768, 1440]) {
         expect(new Set(bounds.map(box => Math.round(box!.height))).size).toBe(1);
         await expect(page.locator('.project-slide')).toHaveCount(3);
       }
-      expect(metrics.shopColumns).toBe(width < 641 ? 1 : width < 1024 ? 2 : 3);
+      const gallery = page.locator('#accents-gallery');
+      expect(metrics.galleryContentWidth).toBeGreaterThan(metrics.galleryWidth);
+      const galleryBounds = (await gallery.boundingBox())!;
+      const cards = await gallery.locator('.piece-card').evaluateAll(items => items.map(item => {
+        const { x, y, right } = item.getBoundingClientRect();
+        return { x, y, right };
+      }));
+      expect(cards).toHaveLength(8);
+      expect(new Set(cards.map(card => Math.round(card.y))).size).toBe(1);
+      const rightEdge = galleryBounds.x + galleryBounds.width;
+      expect(cards.some(card => card.x < rightEdge - 8 && card.right > rightEdge + 8)).toBe(true);
       expect(metrics.background).toBe(colorScheme === 'dark' ? 'rgb(11, 12, 14)' : 'rgb(247, 247, 242)');
       expect(metrics.heroSize).toBeGreaterThan(metrics.sectionSize);
       expect(metrics.sectionSize).toBeGreaterThan(metrics.projectSize);
@@ -92,6 +103,8 @@ for (const width of [375, 768, 1440]) {
       await expect(page.locator('.hero-eyebrow')).toHaveText('INDEPENDENT PORTFOLIO & STUDIO');
       if (width === 375) expect((await page.locator('#work').boundingBox())!.y).toBeLessThan(1050);
       const brand = page.getByRole('link', { name: 'austin carson home', exact: true });
+      await expect(brand.locator('img')).toHaveAttribute('src', '/assets/icons/ac-studio-mark.svg');
+      await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/assets/icons/ac-studio-mark.svg');
       await expect.poll(() => brand.locator('img').evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
       const brandSize = await brand.boundingBox();
       expect(brandSize!.width).toBeGreaterThanOrEqual(44);

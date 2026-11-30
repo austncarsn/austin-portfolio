@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import { films, type Film } from './films';
+import SectionHeading from './SectionHeading';
 import './video-library.css';
 
 const categories = ['All films', 'Cosmic', 'Motion', 'Nature'] as const;
@@ -15,10 +16,10 @@ function Starfield({ compact = false }: { compact?: boolean }) {
 
 export function VideoPortal() {
   return <section className="video-portal-section" id="films" aria-labelledby="films-heading">
-    <div className="section-heading"><span className="eyebrow" aria-hidden="true">02</span><h2 id="films-heading">Films</h2><p>AI-generated motion studies.</p></div>
+    <SectionHeading id="films-heading" title="Films" detail="AI-generated motion studies." />
     <Link to="/films" className="film-portal" aria-labelledby="portal-title">
       <Starfield compact /><span className="portal-rail" aria-hidden="true"><i /><i /><i /></span>
-      <span className="portal-copy"><span className="portal-eyebrow">The video library / {String(films.length).padStart(2, '0')} films</span><span className="portal-title" id="portal-title">Enter the screening room</span><span className="portal-caption">Cosmic scenes, material studies, and imagined worlds.</span></span>
+      <span className="portal-copy"><span className="portal-eyebrow">The video library / {films.length} films</span><span className="portal-title" id="portal-title">Enter the screening room</span><span className="portal-caption">Cosmic scenes, material studies, and imagined worlds.</span></span>
       <span className="portal-orbit" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="49" /><ellipse cx="60" cy="60" rx="55" ry="20" transform="rotate(-35 60 60)" /><path d="M43 60h34m-13-13 13 13-13 13" /></svg></span>
     </Link>
   </section>;

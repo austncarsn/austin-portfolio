@@ -120,6 +120,8 @@ test('homepage features three projects and links to the complete project index',
   await expect(page.locator('.slide-title')).toHaveText(['VectorStudio', 'PromptVault', 'Montana Civic Data']);
   await expect(page.getByRole('link', { name: 'View all 23 projects', exact: true })).toHaveAttribute('href', '/work');
   await expect(page.locator('.piece-card')).toHaveCount(8);
+  await expect(page.locator('.section-heading h2')).toHaveText(['SELECTED WORK', 'FILMS', 'THE ACCENTS', 'ABOUT', 'CONTACT']);
+  await expect(page.locator('.section-heading .eyebrow')).toHaveCount(0);
   await expect(page.locator('.piece-card a[href="/shop/obsidian-profile"] img')).toHaveAttribute('src', '/storefront/tulip-relief.webp');
   expect(await page.locator('main > section').evaluateAll(elements => elements.map(el => el.id))).toEqual(['', 'work', 'films', 'shop', 'about', 'contact']);
   expect(await page.locator('link[rel="stylesheet"], style').evaluateAll(elements => elements.map(el => el.getAttribute('href') || el.getAttribute('data-vite-dev-id') || '').join(' '))).not.toContain('globals.css');
@@ -158,6 +160,39 @@ for (const project of projects) {
     expect(errors).toEqual([]);
   });
 }
+
+test('Accents gallery scrolls by button and keyboard and links to the full catalog', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const gallery = page.getByRole('region', { name: 'Browse the studio pieces' });
+  const previous = page.getByRole('button', { name: 'Previous piece' });
+  const next = page.getByRole('button', { name: 'Next piece' });
+  const scrollLeft = () => gallery.evaluate(el => el.scrollLeft);
+  await expect(previous).toBeDisabled();
+  await next.click();
+  await expect.poll(scrollLeft).toBeGreaterThan(40);
+  await expect(previous).toBeEnabled();
+  await previous.click();
+  await expect.poll(scrollLeft).toBeLessThanOrEqual(2);
+  await gallery.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(scrollLeft).toBeGreaterThan(40);
+  await page.keyboard.press('End');
+  await expect(next).toBeDisabled();
+  await expect(gallery.getByRole('link', { name: 'Daisy pin' })).toBeInViewport({ ratio: .95 });
+  await page.keyboard.press('Home');
+  await expect(previous).toBeDisabled();
+  await expect(gallery).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(gallery.getByRole('link', { name: 'Lady portrait' })).toBeFocused();
+  await gallery.getByRole('link', { name: 'Obsidian profile' }).click();
+  await expect(page).toHaveURL(/\/shop\/obsidian-profile$/);
+  await page.goBack();
+  await page.getByRole('link', { name: 'View the collection' }).click();
+  await expect(page).toHaveURL(/\/shop$/);
+  await expect(page.locator('.shop-grid .piece-card')).toHaveCount(8);
+});
 
 for (const piece of pieces) {
   test(`direct piece route and inquiry: ${piece.slug}`, async ({ page }) => {

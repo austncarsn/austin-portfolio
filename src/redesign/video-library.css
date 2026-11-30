@@ -3,6 +3,12 @@
 }
 @layer portfolio-components {
   .video-portal-section { padding: 42px 0 72px; border-top: 1px solid var(--rule); }
+  @media (min-width: 900px) {
+    .video-portal-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; gap: 28px; }
+  }
+  @media (max-width: 899px) {
+    .video-portal-section .section-heading { margin-bottom: 22px; }
+  }
   .film-portal { position: relative; isolation: isolate; overflow: hidden; --console-amber: #F1B66D; display: grid; grid-template-columns: 24px minmax(0, 1fr) 128px; align-items: center; gap: 36px; padding: 32px 40px 32px 0; border: 1px solid #404248; border-radius: 32px 4px 4px 32px; background: #000000; color: #E8EDF0; text-decoration: none; }
   .portal-rail { align-self: stretch; display: flex; flex-direction: column; gap: 7px; }
   .portal-rail i { background: #F1B66D; flex: 1; min-height: 26px; }

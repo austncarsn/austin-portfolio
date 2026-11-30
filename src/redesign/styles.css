@@ -36,7 +36,7 @@
   .site-header nav a[aria-current], .site-header nav a:hover { text-decoration: underline; }
   .wordmark { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; text-decoration: none; }
   .brand-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; }
-  .brand-icon img { width: 40px; height: 40px; object-fit: contain; }
+  .brand-icon img { width: 48px; height: 48px; }
   .theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 0; border-left: 1px solid var(--rule); padding: 0 0 0 24px; min-width: 58px; min-height: 44px; font-size: var(--type-label); cursor: pointer; }
   .powder-shelf { display: block; width: 100%; height: auto; overflow: visible; --shelf-shadow-opacity: 0.12; }
   :root[data-theme="dark"] .powder-shelf { --shelf-shadow-opacity: 0.28; }
@@ -48,12 +48,28 @@
   .chrome-shelf-level > svg { display: block; width: 100%; height: auto; overflow: visible; }
   .chrome-shelf-content { z-index: 3; pointer-events: none; }
   .page-section { padding: 42px 0 72px; border-top: 1px solid var(--rule); }
-  .section-heading { display: grid; grid-template-columns: 60px 1fr auto; gap: 20px; align-items: baseline; margin-bottom: 36px; }
-  .section-heading h2 { font-size: var(--type-section); }
+  .section-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 32px; }
+  .section-heading h2 { font-size: var(--type-section); line-height: 1; letter-spacing: .015em; }
   .section-heading p { font-size: var(--type-control); color: var(--muted); max-width: 300px; }
   .featured-grid, .shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
   .featured-grid { margin-bottom: 48px; }
   .shop-grid { row-gap: 48px; }
+  .home-accents { padding-block: clamp(42px, 6vw, 84px); }
+  .accents-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+  .accents-heading .section-heading, .video-portal-section .section-heading { display: grid; justify-content: start; gap: 12px; margin: 0; }
+  .accents-gallery { --piece-width: 28%; display: grid; grid-auto-flow: column; grid-auto-columns: var(--piece-width); column-gap: clamp(16px, 2vw, 28px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--muted) transparent; padding-block: 2px 14px; }
+  .accents-gallery:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .accents-gallery .piece-card { min-width: 0; scroll-snap-align: start; }
+  .accent-piece { display: block; text-decoration: none; }
+  .accent-piece:focus-visible { outline-offset: -2px; }
+  .accent-piece:focus-visible h3, .accent-piece:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .13em; }
+  .accent-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 13px 3px 6px; }
+  .accent-caption h3 { font-size: var(--type-item); }
+  .accent-caption .finish { margin-top: 3px; }
+  .accents-controls { display: flex; flex: none; gap: 4px; }
+  .accents-controls button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid var(--rule); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
+  .accents-controls button:hover:not([aria-disabled="true"]) { border-color: currentColor; }
+  .accents-controls button[aria-disabled="true"] { color: var(--muted); opacity: .5; cursor: default; }
   .about-section .about-copy { max-width: 760px; margin-left: 80px; }
   .about-copy > p { font-size: clamp(25px, 3vw, 38px); font-weight: 400; line-height: 1.4; letter-spacing: -0.015em; margin-bottom: 28px; }
   .about-biography > p { font-size: var(--type-lead); line-height: 1.65; letter-spacing: -0.01em; max-width: 58ch; }
@@ -71,6 +87,12 @@
   .page-intro h1 { font-size: var(--type-page); margin: 22px 0; }
   .page-intro .lead { margin-bottom: 16px; }
   main > .page-section { border-top: 0; }
+  @media (min-width: 768px) {
+    .about-section:has(.section-heading), .contact-section:has(.section-heading) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: baseline; gap: 28px; }
+    .about-section:has(.section-heading) .about-copy { margin-left: 0; max-width: 36em; }
+    .contact-section:has(.section-heading) { align-items: center; }
+    .contact-section .section-heading { margin-bottom: 0; }
+  }
   .not-found { padding-block: 100px; }
   .not-found h1 { font-size: var(--type-page); margin-bottom: 24px; }
   .not-found p { margin-bottom: 28px; }
@@ -188,12 +210,11 @@
     .shell { width: calc(100% - 64px); }
     .site-header { gap: 24px; }
     .site-header nav { gap: 22px; }
-    .section-heading { grid-template-columns: 36px 1fr; gap: 14px; }
-    .section-heading p { grid-column: 2; max-width: none; }
+    .accents-gallery { --piece-width: 43%; }
     .featured-grid { gap: 20px; }
     .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .project-image { padding: 10px; }
-    .about-section .about-copy { margin-left: 50px; }
+    .about-biography { margin-left: 50px; }
     .project-index { --index-columns: 30px minmax(0, 1fr) minmax(0, 1.15fr) 20px; --index-gap: 20px; }
     .piece-meta { flex-wrap: wrap; gap: 6px 12px; }
   }
@@ -205,7 +226,10 @@
     .theme-toggle { grid-row: 1; grid-column: 2; border-left: 0; padding-left: 10px; }
     .desktop-break { display: none; }
     .page-section { padding: 34px 0 56px; }
-    .section-heading { margin-bottom: 32px; }
+    .section-heading { display: grid; justify-content: start; margin-bottom: 22px; }
+    .accents-heading { align-items: flex-start; margin-bottom: 18px; }
+    .accents-heading .section-heading { margin-bottom: 0; }
+    .accents-gallery { --piece-width: 78%; }
     .featured-grid, .shop-grid, .case-gallery, .piece-detail { grid-template-columns: 1fr; }
     .featured-grid { gap: 40px; margin-bottom: 48px; }
     .project-image { padding: 18px; }

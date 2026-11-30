@@ -8,6 +8,8 @@ import './styles.css';
 import Hero from './Hero';
 import ProjectSlides from './ProjectSlides';
 import VideoLibrary, { VideoPortal } from './VideoLibrary';
+import AccentsGallery from './AccentsGallery';
+import SectionHeading from './SectionHeading';
 
 function PageBehavior() {
   const { pathname, hash } = useLocation();
@@ -72,11 +74,11 @@ function Header() {
     try { localStorage.setItem('portfolio-theme', next ? 'dark' : 'light'); } catch { /* Theme remains usable without storage. */ }
   }
   return <div className="site-header-wrap"><header ref={header} className="site-header shell">
-    <Link className="brand-icon" to="/" aria-label="austin carson home"><img src="/assets/icons/ac-logo-color-block.svg" alt="" width="40" height="40" /></Link>
+    <Link className="brand-icon" to="/" aria-label="austin carson home"><img src="/assets/icons/ac-studio-mark.svg" alt="" width="48" height="48" /></Link>
     <nav aria-label="Main navigation">
       <NavLink to="/work">Work</NavLink>
-      <NavLink to="/shop">Shop</NavLink>
       <NavLink to="/films">Films</NavLink>
+      <NavLink to="/shop">Shop</NavLink>
       <NavLink to="/about">About</NavLink>
       <NavLink to="/contact">Contact</NavLink>
     </nav>
@@ -95,14 +97,6 @@ function Footer() {
     </nav>
     <div className="footer-settings">{pathname === '/' && <FallingHotDog />}<span>2026</span></div>
   </footer>;
-}
-
-function SectionHeading({ number, title, detail, id }: { number: string; title: string; detail?: string; id: string }) {
-  return <div className="section-heading">
-    <span className="eyebrow" aria-hidden="true">{number}</span>
-    <h2 id={id}>{title}</h2>
-    {detail && <p>{detail}</p>}
-  </div>;
 }
 
 function WorkSection({ standalone = false }: { standalone?: boolean }) {
@@ -131,7 +125,7 @@ function WorkSection({ standalone = false }: { standalone?: boolean }) {
   }
   return <section id="work" className={`page-section ${standalone ? 'standalone-work' : 'home-work'}`} aria-labelledby="work-heading" tabIndex={-1}>
     {standalone ? <div className="page-intro"><p className="eyebrow">Portfolio / {projects.length} projects</p><h1 id="work-heading">Work</h1><p className="lead">Interfaces, prompts, and visual systems.</p></div>
-      : <SectionHeading number="01" title="Selected work" detail="Open a case. Explore the interface." id="work-heading" />}
+      : <SectionHeading title="Selected work" detail="Open a case. Explore the interface." id="work-heading" />}
     {standalone && <form className="work-search" role="search" onSubmit={event => event.preventDefault()}>
       <label htmlFor="project-query">Find a project</label>
       <div className="search-field"><Search className="ui-icon search-icon" aria-hidden="true" /><input ref={searchInput} id="project-query" type="search" value={query} onChange={event => updateQuery(event.target.value)} placeholder="Search projects, disciplines, or tools" aria-describedby="project-results" />{query && <button type="button" onClick={() => { updateQuery(''); searchInput.current?.focus(); }}><X className="ui-icon" aria-hidden="true" />Clear search</button>}</div>
@@ -157,10 +151,18 @@ function PieceImage({ piece, eager = false }: { piece: Piece; eager?: boolean })
 }
 
 function ShopSection({ standalone = false }: { standalone?: boolean }) {
+  if (!standalone) return <section id="shop" className="page-section home-accents" aria-labelledby="shop-heading" tabIndex={-1}>
+    <AccentsGallery>{pieces.map(piece => <article className="piece-card" key={piece.slug}>
+      <Link className="accent-piece" to={`/shop/${piece.slug}`} aria-labelledby={`accent-${piece.slug}`}>
+        <PieceImage piece={piece} />
+        <div className="accent-caption"><div><h3 id={`accent-${piece.slug}`}>{piece.name}</h3><p className="finish">{piece.finish}</p></div><ArrowUpRight className="ui-icon" aria-hidden="true" /></div>
+      </Link>
+    </article>)}</AccentsGallery>
+    <Link className="text-link index-link" to="/shop">View the collection <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>
+  </section>;
   return <section id="shop" className="page-section" aria-labelledby="shop-heading" tabIndex={-1}>
-    {standalone ? <div className="page-intro"><p className="eyebrow">The studio collection</p><h1 id="shop-heading">The Accents</h1><p className="lead">Portraits, florals, and ornamental studies.</p><p>Studio mockups. Inquiries by email.</p></div>
-      : <SectionHeading number="03" title="The Accents" detail="Studio mockups. Inquiries by email." id="shop-heading" />}
-    {standalone && <h2 className="visually-hidden">Collection</h2>}
+    <div className="page-intro"><p className="eyebrow">The studio collection</p><h1 id="shop-heading">The Accents</h1><p className="lead">Portraits, florals, and ornamental studies.</p><p>Studio mockups. Inquiries by email.</p></div>
+    <h2 className="visually-hidden">Collection</h2>
     <div className="shop-grid">{pieces.map(piece => <article className="piece-card" key={piece.slug}>
       <Link to={`/shop/${piece.slug}`} className="image-link" tabIndex={-1} aria-hidden="true"><PieceImage piece={piece} /></Link>
       <div className="piece-meta"><h3><Link to={`/shop/${piece.slug}`}>{piece.name}</Link></h3><span>{piece.category}</span></div>
@@ -173,7 +175,7 @@ function ShopSection({ standalone = false }: { standalone?: boolean }) {
 function AboutSection({ standalone = false }: { standalone?: boolean }) {
   return <section id="about" className="page-section about-section" aria-labelledby="about-heading" tabIndex={-1}>
     {standalone ? <div className="page-intro"><p className="eyebrow">austin carson</p><h1 id="about-heading">About</h1></div>
-      : <SectionHeading number="04" title="About" id="about-heading" />}
+      : <SectionHeading title="About" id="about-heading" />}
     <div className={`about-copy ${standalone ? 'about-biography' : ''}`}>
       {standalone ? ABOUT_PARAGRAPHS.map(paragraph => <p key={paragraph}>{paragraph}</p>) : <p>{BIO}</p>}
       <Link className="text-link" to={standalone ? '/work' : '/about'}>{standalone ? 'Explore the work' : 'More about austin'} <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>
@@ -184,8 +186,8 @@ function AboutSection({ standalone = false }: { standalone?: boolean }) {
 function ContactSection({ standalone = false }: { standalone?: boolean }) {
   return <section id="contact" className="page-section contact-section" aria-labelledby="contact-heading" tabIndex={-1}>
     {standalone ? <div className="page-intro"><p className="eyebrow">Get in touch</p><h1 id="contact-heading">Contact</h1></div>
-      : <SectionHeading number="05" title="Contact" id="contact-heading" />}
-    <p className="contact-label">Start a conversation</p><a className="contact-email" href={`mailto:${CONTACT_EMAIL}`}><Mail className="ui-icon" aria-hidden="true" /><span>{CONTACT_EMAIL}</span></a>
+      : <SectionHeading title="Contact" id="contact-heading" />}
+    {standalone && <p className="contact-label">Start a conversation</p>}<a className="contact-email" href={`mailto:${CONTACT_EMAIL}`}><Mail className="ui-icon" aria-hidden="true" /><span>{CONTACT_EMAIL}</span></a>
   </section>;
 }
 
