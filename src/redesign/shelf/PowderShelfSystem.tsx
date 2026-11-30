@@ -4,7 +4,7 @@ import { useId } from 'react';
 export default function PowderShelfSystem() {
   const shadowId = `powder-shelf-shadow-${useId()}`;
   const levels = [60, 190, 320];
-  return <svg className="powder-shelf" viewBox="0 0 340 380" width="340" height="380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  return <svg className="powder-shelf" viewBox="0 -36 340 408" width="340" height="408" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <defs>
       <filter id={shadowId} x="-15%" y="-80%" width="130%" height="300%" colorInterpolationFilters="sRGB">
         <feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#262621" floodOpacity="var(--shelf-shadow-opacity)" />

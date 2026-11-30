@@ -1,74 +1,38 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import { projects } from '../src/data/projects';
 import pieces from '../src/redesign/pieces.json' with { type: 'json' };
 
-test('hot dog falls once on the homepage and does not replay on navigation or reload', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 });
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/contact');
-  await expect(page.locator('.hotdog-sky')).toHaveCount(0);
-  await page.getByRole('link', { name: 'austin carson home', exact: true }).click();
-  const dog = page.locator('.falling-hotdog');
-  await expect(dog).toHaveCount(1, { timeout: 5000 });
-  await expect.poll(() => dog.evaluate(el => el.getBoundingClientRect().y)).toBeGreaterThan(0);
-  const before = (await dog.boundingBox())!.y;
-  await expect.poll(async () => (await dog.boundingBox())!.y).toBeGreaterThan(before + 10);
-  const bounds = (await dog.boundingBox())!;
-  expect(bounds.x).toBeGreaterThanOrEqual(-4);
-  expect(bounds.x + bounds.width).toBeLessThanOrEqual(379);
-  await expect(page.locator('.hotdog-sky')).toHaveCSS('z-index', '-1');
-  await expect(page.locator('.hotdog-sky')).toHaveCSS('pointer-events', 'none');
-  await dog.dispatchEvent('animationend');
-  await expect(dog).toHaveCount(0);
-  await page.clock.install();
-  await page.clock.fastForward(120000);
-  await expect(page.locator('.hotdog-sky')).toHaveCount(0);
-  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Work', exact: true }).click();
-  await expect(page.locator('.hotdog-sky')).toHaveCount(0);
-  await page.getByRole('link', { name: 'austin carson home', exact: true }).click();
-  await page.clock.runFor(5000);
-  await expect(page.locator('.hotdog-sky')).toHaveCount(0);
-  await page.reload();
-  await page.clock.runFor(5000);
-  await expect(page.locator('.hotdog-sky')).toHaveCount(0);
-});
-
-test('hot dog pause, hidden tabs, and reduced motion remain respected', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
-  const dog = page.locator('.falling-hotdog');
-  await expect(dog).toHaveCount(1, { timeout: 5000 });
-  await page.getByRole('button', { name: 'Pause hot dog', exact: true }).click();
-  await expect(dog).toHaveCSS('animation-play-state', 'paused');
-  expect(await page.evaluate(() => localStorage.getItem('portfolio-hotdog-paused'))).toBe('true');
-  await page.getByRole('button', { name: 'Resume hot dog', exact: true }).click();
-  await page.evaluate(() => {
-    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
-    document.dispatchEvent(new Event('visibilitychange'));
-  });
-  await expect(dog).toHaveCSS('animation-play-state', 'paused');
-  await page.evaluate(() => {
-    Object.defineProperty(document, 'hidden', { configurable: true, value: false });
-    document.dispatchEvent(new Event('visibilitychange'));
-  });
-  await expect(dog).toHaveCSS('animation-play-state', 'running');
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(page.locator('.hotdog-sky')).toHaveCount(0);
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(page.locator('.hotdog-sky')).toHaveCount(0);
-});
-
-test('the static hero has no atmospheric layers or controls in either motion preference', async ({ page }) => {
+test('the studio shelf contains personal objects and a direct link to Work', async ({ page }) => {
   await page.goto('/');
   const hero = page.locator('.home-intro');
-  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
-    await page.emulateMedia({ reducedMotion });
-    await expect(hero.getByRole('heading', { name: 'austin carson' })).toBeVisible();
-    await expect(hero.locator('.hero-mist')).toHaveCount(0);
-    await expect(hero.getByRole('button', { name: /atmosphere/i })).toHaveCount(0);
-    await expect(hero.locator('.hero-shelves .gazpacho-journey')).toHaveCount(1);
-    await expect(hero.getByRole('link', { name: 'Explore the work' })).toHaveAttribute('href', '/#work');
-  }
+  await expect(hero.getByRole('heading', { name: 'austin carson' })).toBeVisible();
+  await expect(hero.getByRole('link', { name: 'Explore the work' })).toHaveAttribute('href', '/work');
+  await expect(page.getByRole('button', { name: /pause|resume|turn off animation/i })).toHaveCount(0);
+  await expect(page.locator('.hero-mist, .falling-hotdog')).toHaveCount(0);
+  await expect(page.locator('main #project-index, main #accents-gallery, main video')).toHaveCount(0);
+  const shelf = hero.getByRole('img', { name: /crystal banana/i });
+  await expect(shelf).toHaveAccessibleName(/candle/i);
+  await expect(shelf).toHaveAccessibleName(/panda/i);
+  await expect(shelf).toHaveAccessibleName(/Gazpacho/i);
+  await expect(hero.locator('.shelf-object')).toHaveCount(3);
+  await expect(hero).toContainText(/pathology lab/i);
+  await expect(hero).not.toContainText('Design engineer working with');
+});
+
+test('Gazpacho greets once, settles on the shelf, and respects reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const scene = page.locator('.gazpacho-journey');
+  const sprite = scene.locator('.gazpacho-sprite');
+  await scene.scrollIntoViewIfNeeded();
+  await expect(scene).toHaveAttribute('data-settled', 'true', { timeout: 8000 });
+  await expect(scene).toHaveAttribute('data-running', 'false');
+  await expect(sprite).toHaveCSS('animation-name', 'none');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await expect(scene).toBeVisible();
+  await expect(scene).toHaveAttribute('data-running', 'false');
+  await expect(sprite).toHaveCSS('animation-name', 'none');
 });
 
 test('sentence case and lowercase identity preserve project names and fonts', async ({ page }) => {
@@ -77,34 +41,25 @@ test('sentence case and lowercase identity preserve project names and fonts', as
     await expect(page.locator('#root')).not.toBeEmpty();
     const rendered = await page.locator('#root').innerText();
     expect(rendered).not.toContain('Austin Carson');
-    expect(await page.locator('h1').first().evaluate(el => getComputedStyle(el).textTransform)).toBe('none');
   }
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator('.hero-role')).toContainText('Design engineer working with');
-  await expect(page.getByRole('button', { name: 'VectorStudio', exact: true })).toBeVisible();
-  await expect(page.locator('.eyebrow').first()).toHaveText('INDEPENDENT PORTFOLIO & STUDIO');
   const fonts = await page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.name).filter(name => name.endsWith('.woff2')));
   expect(fonts.length).toBeGreaterThanOrEqual(2);
   expect(fonts.every(name => name.includes('/talivo-0.10.3/'))).toBe(true);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('austin carson');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('text-transform', 'none');
 });
 
-test('homepage features three projects and links to the complete project index', async ({ page }) => {
+test('the homepage links directly to the complete Work index', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('austin carson');
-  await expect(page.locator('.slide-title')).toHaveText(['VectorStudio', 'PromptVault', 'Montana Civic Data']);
-  await expect(page.getByRole('link', { name: 'View all 23 projects', exact: true })).toHaveAttribute('href', '/work');
-  await expect(page.locator('.piece-card')).toHaveCount(8);
-  await expect(page.locator('.section-heading h2')).toHaveText(['SELECTED WORK', 'FILMS', 'THE ACCENTS', 'ABOUT', 'CONTACT']);
-  await expect(page.locator('.section-heading .eyebrow')).toHaveCount(0);
-  await expect(page.locator('.piece-card a[href="/shop/obsidian-profile"] img')).toHaveAttribute('src', '/storefront/tulip-relief.webp');
-  expect(await page.locator('main > section').evaluateAll(elements => elements.map(el => el.id))).toEqual(['', 'work', 'films', 'shop', 'about', 'contact']);
+  await expect(page.locator('main').getByRole('heading', { level: 1 })).toHaveText('austin carson');
   expect(await page.locator('link[rel="stylesheet"], style').evaluateAll(elements => elements.map(el => el.getAttribute('href') || el.getAttribute('data-vite-dev-id') || '').join(' '))).not.toContain('globals.css');
-  await expect(page.locator('body')).not.toContainText('72%');
-  await page.getByRole('link', { name: 'View all 23 projects', exact: true }).click();
-  await expect(page.locator('.project-slide')).toHaveCount(23);
-  for (const project of projects) await expect(page.getByRole('button', { name: project.title, exact: true })).toHaveCount(1);
+  await page.locator('main').getByRole('link', { name: 'Explore the work' }).click();
+  await expect(page).toHaveURL(/\/work$/);
+  for (const project of projects) {
+    await expect(page.getByRole('button', { name: project.title, exact: true })).toHaveCount(1);
+  }
 });
 
 for (const project of projects) {
@@ -137,10 +92,10 @@ for (const project of projects) {
   });
 }
 
-test('Accents gallery scrolls by button and keyboard and links to the full catalog', async ({ page }) => {
+test('Accents gallery scrolls by button and keyboard and opens individual pieces', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/shop');
   const gallery = page.getByRole('region', { name: 'Browse the studio pieces' });
   const previous = page.getByRole('button', { name: 'Previous piece' });
   const next = page.getByRole('button', { name: 'Next piece' });
@@ -156,7 +111,7 @@ test('Accents gallery scrolls by button and keyboard and links to the full catal
   await expect.poll(scrollLeft).toBeGreaterThan(40);
   await page.keyboard.press('End');
   await expect(next).toBeDisabled();
-  const lastPiece = gallery.getByRole('link', { name: 'Daisy pin' });
+  const lastPiece = gallery.getByRole('link', { name: 'Daisy pin', exact: true });
   await expect(lastPiece).toBeInViewport();
   const railBounds = (await gallery.boundingBox())!;
   const lastBounds = (await lastPiece.boundingBox())!;
@@ -166,13 +121,12 @@ test('Accents gallery scrolls by button and keyboard and links to the full catal
   await expect(previous).toBeDisabled();
   await expect(gallery).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(gallery.getByRole('link', { name: 'Lady portrait' })).toBeFocused();
-  await gallery.getByRole('link', { name: 'Obsidian profile' }).click();
+  await expect(gallery.getByRole('link', { name: 'Lady portrait', exact: true })).toBeFocused();
+  await gallery.getByRole('link', { name: 'Obsidian profile', exact: true }).click();
   await expect(page).toHaveURL(/\/shop\/obsidian-profile$/);
   await page.goBack();
-  await page.getByRole('link', { name: 'View the collection' }).click();
   await expect(page).toHaveURL(/\/shop$/);
-  await expect(page.locator('.shop-grid .piece-card')).toHaveCount(8);
+  await expect(page.locator('#accents-gallery .piece-card')).toHaveCount(8);
 });
 
 for (const piece of pieces) {
@@ -205,7 +159,7 @@ test('keyboard navigation, route focus, hash links, and theme persistence', asyn
   await expect(page.locator('main')).toBeFocused();
   await page.getByRole('link', { name: 'austin carson home', exact: true }).click();
   await page.locator('.home-intro').getByRole('link', { name: 'Explore the work' }).click();
-  await expect(page.locator('#work')).toBeFocused();
+  await expect(page.locator('main')).toBeFocused();
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -218,7 +172,6 @@ test('project search supports shared URLs, multiple words, empty results, and ke
   await expect(query).toHaveValue('SVG converter');
   await expect(page.locator('.project-slide')).toHaveCount(1);
   await expect(page.locator('.slide-library')).toContainText('VectorStudio');
-  await expect(page.locator('.slide-library .slide-number')).toHaveText('01');
   const converter = page.getByRole('button', { name: 'VectorStudio', exact: true });
   await converter.click();
   await expect(converter).toHaveAttribute('aria-expanded', 'true');
@@ -239,15 +192,109 @@ test('project search supports shared URLs, multiple words, empty results, and ke
   await expect(query).toHaveValue('');
   await expect(page).toHaveURL(/\/work$/);
   await expect(page.locator('.project-slide')).toHaveCount(projects.length);
-  await expect(page.locator('.slide-number').first()).toHaveText('01');
   await query.fill('Chronoflora Studio');
   await expect(page.locator('.project-slide')).toHaveCount(1);
-  await expect(page.locator('.slide-number')).toHaveText('04');
   await page.getByRole('button', { name: 'Chronoflora Studio', exact: true }).focus();
   await page.keyboard.press('Enter');
   await page.getByRole('link', { name: 'Read case study', exact: true }).click();
   await expect(page).toHaveURL(/\/work\/chronoflora-studio$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chronoflora Studio');
+});
+
+test('old homepage section links open the corresponding page', async ({ page }) => {
+  for (const route of ['work', 'films', 'shop', 'about', 'contact']) {
+    await page.goto('/#' + route);
+    await expect(page).toHaveURL(new RegExp('/' + route + '$'));
+    await expect(page.locator('main h1')).toBeVisible();
+  }
+});
+
+type Gesture = { dx: number; dy?: number; fingers?: number; startX?: number };
+
+async function swipe(target: Locator, gesture: Gesture) {
+  await target.evaluate((element, { dx, dy = 0, fingers = 1, startX }) => {
+    const x = startX ?? (dx < 0 ? 250 : 100);
+    // Desktop Firefox does not expose a Touch constructor. Dispatch the same
+    // contacts and changedTouches lists delivered by a browser touch sequence.
+    const dispatch = (name: string, offset: number) => {
+      const contacts = Array.from({ length: fingers }, (_, i) => ({
+        target: element, identifier: i + 1,
+        clientX: x + i * 10 + offset * dx,
+        clientY: 250 + i * 10 + offset * dy,
+      }));
+      const event = new Event(name, { bubbles: true, cancelable: true });
+      Object.defineProperties(event, {
+        touches: { value: name === 'touchend' ? [] : contacts },
+        targetTouches: { value: name === 'touchend' ? [] : contacts },
+        changedTouches: { value: contacts },
+      });
+      element.dispatchEvent(event);
+    };
+    dispatch('touchstart', 0);
+    dispatch('touchmove', 1);
+    dispatch('touchend', 1);
+  }, gesture);
+}
+
+test('horizontal swipes move between pages in order and stop at the ends', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  const main = page.locator('main');
+  await expect(main.getByRole('heading', { name: 'austin carson' })).toBeVisible();
+  await swipe(main, { dx: 140 });
+  await expect(page).toHaveURL(/\/$/);
+  for (const route of ['work', 'films', 'shop', 'about', 'contact']) {
+    await swipe(main, { dx: -140 });
+    await expect(page).toHaveURL(new RegExp('/' + route + '$'));
+  }
+  await swipe(main, { dx: -140 });
+  await expect(page).toHaveURL(/\/contact$/);
+  await swipe(main, { dx: 140 });
+  await expect(page).toHaveURL(/\/about$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/contact$/);
+});
+
+test('swiping preserves scrolling, controls, selections and detail pages', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/work');
+  const main = page.locator('main');
+  await swipe(page.getByRole('searchbox'), { dx: -140 });
+  for (const gesture of [
+    { dx: -30 }, { dx: -120, dy: 190 }, { dx: -140, fingers: 2 }, { dx: 140, startX: 8 },
+  ]) await swipe(main, gesture);
+  await expect(page).toHaveURL(/\/work$/);
+  await page.locator('main h1').evaluate(el => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    window.getSelection()!.removeAllRanges();
+    window.getSelection()!.addRange(range);
+  });
+  await swipe(main, { dx: -140 });
+  await expect(page).toHaveURL(/\/work$/);
+  await page.goto('/shop');
+  await swipe(page.getByRole('region', { name: 'Browse the studio pieces' }), { dx: -140 });
+  await expect(page).toHaveURL(/\/shop$/);
+  await page.goto('/films');
+  await swipe(page.locator('video'), { dx: -140 });
+  await expect(page).toHaveURL(/\/films$/);
+  await page.goto('/work/svg-converter');
+  await swipe(main, { dx: -140 });
+  await expect(page).toHaveURL(/\/work\/svg-converter$/);
+});
+
+test('trackpad gestures turn one page per gesture and leave gallery scrolling alone', async ({ page }) => {
+  await page.goto('/');
+  const main = page.locator('main');
+  await expect(main.getByRole('heading', { level: 1 })).toBeVisible();
+  await main.dispatchEvent('wheel', { deltaX: 120, deltaY: 3 });
+  await expect(page).toHaveURL(/\/work$/);
+  await main.dispatchEvent('wheel', { deltaX: 100, deltaY: 1 });
+  await expect(page).toHaveURL(/\/work$/);
+  await page.goto('/shop');
+  const gallery = page.getByRole('region', { name: 'Browse the studio pieces' });
+  await gallery.dispatchEvent('wheel', { deltaX: 140, deltaY: 0 });
+  await expect(page).toHaveURL(/\/shop$/);
 });
 
 test('featured case navigation follows the project index and updates canonical URLs', async ({ page }) => {
@@ -289,11 +336,9 @@ test('category filters cover the full index and combine with shareable search', 
   await expect(page).toHaveURL(/\/work$/);
   await expect(page.locator('.project-slide')).toHaveCount(23);
   await expect(page.getByRole('searchbox')).toBeFocused();
-  const colors = await page.locator('.project-slide').evaluateAll(slides => slides.map(slide => ({ featured: slide.getAttribute('data-featured') === 'true', edge: getComputedStyle(slide.querySelector('.slide-paper')!).borderLeftColor })));
-  expect(colors.every(item => item.edge === (item.featured ? 'rgb(200, 58, 43)' : 'rgba(0, 0, 0, 0)'))).toBe(true);
 });
 
-test('sticky navigation remains visible and hash destinations clear the header', async ({ page }) => {
+test('sticky navigation remains visible and page titles clear the header', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const width of [375, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -368,7 +413,7 @@ test('closed cases load lightweight thumbnails and open cases retain original pr
   const requests: string[] = [];
   page.on('request', request => requests.push(new URL(request.url()).pathname));
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/work');
   const thumbnail = page.locator('#slide-svg-converter img');
   await thumbnail.scrollIntoViewIfNeeded();
   await expect.poll(() => thumbnail.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
@@ -377,49 +422,6 @@ test('closed cases load lightweight thumbnails and open cases retain original pr
   await page.getByRole('button', { name: 'VectorStudio', exact: true }).click();
   await expect(page.locator('.slide-preview img')).toHaveAttribute('src', '/project-screenshots/svg-converter.png');
   await expect.poll(() => requests.includes('/project-screenshots/svg-converter.png')).toBe(true);
-});
-
-test('Gazpacho stays stationary with quiet gestures and no desert backdrop', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.addInitScript(() => {
-    let seed = 19;
-    Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-  });
-  await page.clock.install();
-  await page.goto('/');
-  const scene = page.locator('.gazpacho-journey');
-  await page.evaluate(() => document.fonts.ready);
-  await scene.scrollIntoViewIfNeeded();
-  await expect(scene).toHaveAttribute('data-running', 'true');
-  await expect(scene.locator('svg:not(.ui-icon), .desert-stage, .gazpacho-route')).toHaveCount(0);
-  await expect(scene).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-  const activities = new Set<string>();
-  const positions = new Set<string>();
-  for (let second = 0; second < 80; second += 2) {
-    await page.clock.runFor(2000);
-    activities.add((await scene.getAttribute('data-activity'))!);
-    const sprite = (await page.locator('.gazpacho-sprite').boundingBox())!;
-    const anchor = (await scene.boundingBox())!;
-    positions.add(Math.round(sprite.x - anchor.x) + ':' + Math.round(sprite.y - anchor.y));
-  }
-  expect(activities.has('nod')).toBe(true);
-  expect([...activities].every(activity => ['idle', 'nod', 'wave', 'look', 'inspect'].includes(activity))).toBe(true);
-  expect(positions.size).toBe(1);
-  await page.getByRole('button', { name: 'Pause Gazpacho', exact: true }).click();
-  await expect(scene).toHaveAttribute('data-running', 'false');
-  const frame = await scene.getAttribute('data-frame');
-  await page.clock.runFor(10000);
-  expect(await scene.getAttribute('data-frame')).toBe(frame);
-  await page.getByRole('button', { name: 'Resume Gazpacho', exact: true }).click();
-  await expect(scene).toHaveAttribute('data-running', 'true');
-  await page.locator('#contact').scrollIntoViewIfNeeded();
-  await expect(scene).toHaveAttribute('data-running', 'false');
-  await scene.scrollIntoViewIfNeeded();
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(scene).toHaveAttribute('data-reduced', 'true');
-  await expect(scene).toHaveAttribute('data-activity', 'idle');
-  await expect(scene).toHaveAttribute('data-frame', '0');
-  await expect(page.getByRole('button', { name: 'Pause Gazpacho', exact: true })).toHaveCount(0);
 });
 
 test('About contains two supported paragraphs and the intended font loads locally', async ({ page }) => {
@@ -437,7 +439,8 @@ test('About contains two supported paragraphs and the intended font loads locall
 test('film library supports entry, filters, selection links, and theme restoration', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
-  await page.getByRole('link', { name: 'Enter the screening room', exact: true }).click();
+  const portfolioBackground = await page.locator('html').evaluate(el => getComputedStyle(el).backgroundColor);
+  await page.getByRole('navigation', { name: 'Main navigation' }).locator('a[href="/films"]').click();
   await expect(page).toHaveURL(/\/films$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Moving images.');
   await expect(page.locator('html')).toHaveAttribute('data-exhibit', 'films');
@@ -454,7 +457,7 @@ test('film library supports entry, filters, selection links, and theme restorati
   await expect(page.locator('#film-title')).toHaveText('Ethereal flames');
   await page.getByRole('link', { name: 'Return to the portfolio', exact: true }).click();
   await expect(page.locator('html')).not.toHaveAttribute('data-exhibit', 'films');
-  expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(246, 248, 245)');
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe(portfolioBackground);
 });
 
 test('every film plays on request with the correct caption track or silent label', async ({ page }) => {
@@ -517,13 +520,14 @@ for (const route of ['/history', '/playbook', '/workbench', '/work/signal-arcade
 test('studio marks sign their respective portfolio sections and standalone pages', async ({ page, request }) => {
   await page.goto('/');
   const placements = [
-    ['header .brand-icon', 'counterform'],
-    ['#work-heading', 'serial-section'],
-    ['#shop .collection-imprint', 'selvedge'],
-    ['#about .about-copy', 'intaglio'],
-    ['footer .wordmark', 'gazpacho'],
+    ['/', 'header .brand-icon', 'counterform'],
+    ['/work', 'main', 'serial-section'],
+    ['/shop', 'main', 'selvedge'],
+    ['/about', 'main', 'intaglio'],
+    ['/', 'footer .wordmark', 'gazpacho'],
   ] as const;
-  for (const [scope, name] of placements) {
+  for (const [route, scope, name] of placements) {
+    await page.goto(route);
     const mark = page.locator(scope).locator(`.studio-mark--${name}`);
     await expect(mark).toBeVisible();
     await expect(mark).toHaveAttribute('aria-hidden', 'true');
@@ -534,10 +538,6 @@ test('studio marks sign their respective portfolio sections and standalone pages
     expect(asset.headers()['content-type']).toContain('image/svg+xml');
   }
   await expect(page.locator('#studio-marks, a[href*="#studio-marks"]')).toHaveCount(0);
-  for (const [route, name] of [['/work', 'serial-section'], ['/shop', 'selvedge'], ['/about', 'intaglio']]) {
-    await page.goto(route);
-    await expect(page.locator(`main .studio-mark--${name}`)).toBeVisible();
-  }
   await page.locator('footer .wordmark').click();
   await expect(page).toHaveURL(/\/$/);
 });

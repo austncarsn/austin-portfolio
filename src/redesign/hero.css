@@ -1,31 +1,29 @@
 @layer portfolio-components {
   .home-intro {
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(190px, 2fr);
-    grid-template-areas: "identity shelf" "role shelf";
-    gap: 12px clamp(24px, 6vw, 88px);
-    padding: clamp(20px, 3.2vw, 44px) 0 clamp(20px, 3vw, 40px);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 80px);
+    width: min(100%, 990px);
+    margin-inline: auto;
+    padding-block: clamp(24px, 4vw, 60px);
   }
-  .hero-identity { grid-area: identity; align-self: end; }
-  .hero-identity .hero-eyebrow { color: var(--accent); letter-spacing: .09em; line-height: 1.4; }
-  .home-intro h1 { font-size: var(--type-hero); letter-spacing: -.025em; line-height: .98; margin-top: 12px; }
-  .hero-role { grid-area: role; align-self: start; max-width: 33ch; color: var(--muted); font-size: var(--type-lead); line-height: 1.35; }
-  .hero-shelf-column { grid-area: shelf; display: grid; justify-items: center; align-content: center; gap: 8px; min-width: 0; }
-  .hero-shelves { position: relative; width: min(100%, clamp(190px, 18vw, 246px)); }
+  .home-intro h1 { font-size: var(--type-hero); letter-spacing: -.025em; line-height: .98; }
+  .hero-role { max-width: 32ch; margin: 18px 0 0; color: var(--muted); font-size: var(--type-lead); line-height: 1.35; text-wrap: pretty; }
+  .hero-shelf-column { display: grid; justify-items: center; gap: 4px; min-width: 0; }
+  .hero-shelves { position: relative; width: min(100%, 300px); }
+  /* Object bases line up with the three shelf surfaces in the 340 by 408 drawing. */
+  .shelf-object { display: block; position: absolute; height: auto; transform: translateX(-50%); pointer-events: none; }
+  .shelf-crystal { width: 23%; left: 50%; bottom: 77.4%; }
+  .shelf-candle { width: 7%; left: 67%; bottom: 45.35%; }
+  .shelf-bear { width: 23.5%; left: 50%; bottom: 13.52%; }
   .hero-work-link { min-height: 44px; }
 }
-
 @layer responsive {
   @media (max-width: 640px) {
-    .home-intro {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      grid-template-areas: "identity identity" "role shelf";
-      gap: 12px 14px;
-      padding: 24px 0 18px;
-    }
-    .home-intro h1 { font-size: clamp(60px, 16vw, 88px); margin-top: 8px; }
-    .hero-role { align-self: center; font-size: clamp(1.125rem, 4.8vw, 1.375rem); }
-    .hero-shelves { width: min(100%, 164px); }
-    .hero-shelf-column { gap: 4px; }
+    .home-intro { grid-template-columns: 1fr; gap: 24px; padding-block: 24px; }
+    .home-intro h1 { font-size: clamp(60px, 16vw, 88px); }
+    .hero-role { font-size: 1.25rem; margin-top: 10px; }
+    .hero-shelves { width: min(80%, 230px); }
   }
 }

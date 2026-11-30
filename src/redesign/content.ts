@@ -2,10 +2,18 @@ import { projects as originalProjects } from '../data/projects';
 import pieces from './pieces.json';
 
 export const CONTACT_EMAIL = 'austncarsn@gmail.com';
-export const BIO = 'austin carson is a solo design engineer who documents prompts, React builds, and the decisions behind the work.';
+export const destinations = [
+  { path: '/', label: 'Studio' },
+  { path: '/work', label: 'Work' },
+  { path: '/films', label: 'Theater' },
+  { path: '/shop', label: 'Shop' },
+  { path: '/about', label: 'About' },
+  { path: '/contact', label: 'Contact' },
+];
+export const BIO = 'Digital tools, type, films, and objects from the studio of austin carson in Missoula, Montana.';
 export const ABOUT_PARAGRAPHS = [
-  'austin carson is a solo design engineer and pathology accessioning clerk. The portfolio brings together browser tools, native learning interfaces, visual systems, and studio studies.',
-  'Current work includes VectorStudio, an image to SVG converter. Other projects explore reusable prompts, civic information, color tools, and procedure-based learning. The project notes document the available source, design approach, and work still in progress.',
+  'I studied biology at Southern Methodist University. These days I split my time between the studio and a pathology lab in Missoula, where I work as a pathology accessioning clerk.',
+  'I built VectorStudio to turn raster images into editable SVGs. Other things I make take a different form, from typefaces and short films to small studies in relief.',
 ];
 
 // Match every query word against visitor-facing project information.

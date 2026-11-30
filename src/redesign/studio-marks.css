@@ -22,19 +22,8 @@
     --art: url('/assets/studio-marks/serial-section.svg');
     width: 1.14em;
     height: .72em;
-    color: #f6e6a3;
+    color: var(--studio-ink);
   }
-  .section-heading h2:has(.studio-mark) {
-    display: inline-flex;
-    align-items: center;
-    gap: .3em;
-  }
-  .index-heading .list-heading:has(.studio-mark) {
-    display: flex;
-    align-items: center;
-    gap: .4em;
-  }
-  .index-heading .studio-mark--serial-section { color: var(--ink); }
   .collection-imprint {
     display: inline-flex;
     align-items: center;
@@ -63,9 +52,9 @@
     width: clamp(65px, 6.5vw, 100px);
     aspect-ratio: 5 / 6;
     margin-top: .25rem;
-    color: #38633c;
+    color: var(--studio-ink);
   }
-  :root[data-theme="dark"] .studio-mark--intaglio { color: #b8d69c; }
+  :root[data-theme="dark"] .studio-mark--selvedge { border-color: #77727B; background: #383639; color: #E5E0DD; }
   .site-footer .wordmark {
     display: inline-flex;
     align-items: center;

@@ -1,23 +1,40 @@
 @layer portfolio-components {
   .gazpacho-journey {
-    --pet-scale: .625;
-    --pet-height: 65px;
     position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, calc(2px - var(--pet-height)));
-    width: max-content;
-    margin: 0;
+    left: 33%;
+    bottom: 44.7%;
+    width: 26%;
+    aspect-ratio: 192 / 208;
+    transform: translateX(-50%);
+    pointer-events: none;
   }
-  /* The decoded frame has a small transparent margin below the feet. */
-  .gazpacho-stage { display: flex; justify-content: center; align-items: flex-end; width: 96px; height: var(--pet-height); margin-inline: auto; }
-  .gazpacho-sprite { flex: none; width: 96px; height: 104px; background-repeat: no-repeat; background-size: 768px 1144px; transform: scale(var(--pet-scale)); transform-origin: center bottom; }
-  .journey-caption { display: flex; justify-content: center; align-items: center; gap: 2px; min-height: 44px; max-width: none; margin: 0; color: var(--muted); font-size: var(--type-label); }
-  .journey-caption button { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--muted); }
-  .journey-caption button:hover { color: var(--ink); }
-}
-@layer responsive {
-  @media (max-width: 640px) {
-    .gazpacho-journey { --pet-scale: .46; --pet-height: 47.84px; }
+  .gazpacho-sprite, .gazpacho-sprite::after {
+    background: url('/assets/shelf/gazpacho-rest.webp') left center / 200% 100% no-repeat;
+  }
+  .gazpacho-sprite { width: 100%; height: 100%; transform-origin: 50% 96%; }
+  /* The second atlas cell supplies the original closed eyes, on the same resting pose. */
+  .gazpacho-sprite::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-position: right center;
+    clip-path: ellipse(16% 5.5% at 50% 26%);
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .gazpacho-journey[data-settled="false"] .gazpacho-sprite { animation: gazpacho-settle 2.8s ease-in-out both paused; }
+    .gazpacho-journey[data-settled="false"] .gazpacho-sprite::after { animation: gazpacho-blink 2.8s ease-in-out both paused; }
+    .gazpacho-journey[data-running="true"] .gazpacho-sprite,
+    .gazpacho-journey[data-running="true"] .gazpacho-sprite::after { animation-play-state: running; }
+  }
+  @keyframes gazpacho-settle {
+    0%, 100% { transform: rotate(0) scaleY(1); }
+    24% { transform: rotate(-1deg) scaleY(1.012); }
+    54% { transform: rotate(2deg) scaleY(.986); }
+    78% { transform: rotate(-.5deg) scaleY(1.006); }
+  }
+  @keyframes gazpacho-blink {
+    0%, 29%, 39%, 70%, 81%, 100% { opacity: 0; }
+    33%, 35%, 75%, 77% { opacity: 1; }
   }
 }
