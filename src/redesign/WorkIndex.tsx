@@ -26,7 +26,7 @@ export default function WorkIndex() {
 
   return <section id="work" className="page-section work-index-page" aria-labelledby="work-heading" tabIndex={-1}>
     <header className="work-masthead">
-      <h1 id="work-heading"><StudioMark name="serial-section" />WORK</h1>
+      <h1 className="projected-title" id="work-heading"><StudioMark name="serial-section" />WORK</h1>
       <form className="work-query" role="search" onSubmit={event => event.preventDefault()}>
         <label className="visually-hidden" htmlFor="project-query">Find a project</label>
         <Search className="ui-icon" aria-hidden="true" />

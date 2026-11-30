@@ -9,7 +9,6 @@ import WorkIndex from './WorkIndex';
 import VideoLibrary from './VideoLibrary';
 import AccentsGallery from './AccentsGallery';
 import PageNavigation from './PageNavigation';
-import StudioMark from './StudioMark';
 
 function PageBehavior() {
   const { pathname, hash } = useLocation();
@@ -74,10 +73,7 @@ function Header() {
     try { localStorage.setItem('portfolio-theme', next ? 'dark' : 'light'); } catch { /* Theme remains usable without storage. */ }
   }
   return <div className="site-header-wrap"><header ref={header} className="site-header">
-    <svg className="menu-cloud" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path vectorEffect="non-scaling-stroke" strokeLinejoin="round" d="M6 65V43H16V31H36V23H58V13H94V7H132V14H151V21H180V13H211V7H246V15H269V21H307V12H338V6H380V13H400V21H435V15H461V10H495V18H516V25H548V32H573V41H593V67H585V77H562V84H517V89H461V85H407V92H345V87H281V93H215V87H161V91H102V84H49V79H23V72H6Z" />
-    </svg>
-    <Link className="brand-icon" to="/" aria-label="austin carson home"><StudioMark name="counterform" /></Link>
+    <Link className="brand-icon" to="/" aria-label="austin carson home"><img className="original-cloud" src="/assets/originals/cloud.webp" alt="" /></Link>
     <nav aria-label="Main navigation">
       {destinations.slice(1).map(page => <NavLink key={page.path} to={page.path}>{page.label}</NavLink>)}
     </nav>
@@ -87,7 +83,7 @@ function Header() {
 
 function Footer() {
   return <footer className="site-footer shell">
-    <Link to="/" className="wordmark"><StudioMark name="gazpacho" />austin carson</Link>
+    <Link to="/" className="wordmark"><img className="original-tulip" src="/assets/originals/tulip.webp" alt="" />austin carson</Link>
     <nav aria-label="Reference pages">
       <a href="/playbook">Playbook</a>
       <a href="/workbench">Workbench</a>
@@ -118,9 +114,9 @@ function ShopSection() {
 
 function AboutSection() {
   return <section id="about" className="page-section about-section" aria-labelledby="about-heading">
-    <header className="page-intro"><h1 id="about-heading">ABOUT</h1></header>
+    <header className="page-intro"><h1 className="projected-title" id="about-heading">ABOUT</h1></header>
     <div className="about-copy about-biography">
-      <StudioMark name="intaglio" />
+      <img className="original-gazpacho" src="/assets/originals/gazpacho.webp" alt="" />
       {ABOUT_PARAGRAPHS.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       <Link className="text-link" to="/work">Explore the work <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>
     </div>
@@ -129,7 +125,7 @@ function AboutSection() {
 
 function ContactSection() {
   return <section id="contact" className="page-section contact-section" aria-labelledby="contact-heading">
-    <header className="page-intro"><h1 id="contact-heading">CONTACT</h1></header>
+    <header className="page-intro"><h1 className="projected-title" id="contact-heading">CONTACT</h1></header>
     <a className="contact-email" href={`mailto:${CONTACT_EMAIL}`}><Mail className="ui-icon" aria-hidden="true" /><span>{CONTACT_EMAIL}</span></a>
   </section>;
 }

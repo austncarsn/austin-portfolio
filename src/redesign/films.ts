@@ -1,17 +1,16 @@
 export const films = [
   {
-    "slug": "cosmic-stardust",
-    "title": "Cosmic stardust",
-    "category": "Cosmic",
-    "description": "Violet stardust falling through a dark field.",
-    "src": "/assets/films/cosmic-stardust.mp4",
-    "captions": "/assets/films/cosmic-stardust.en.vtt",
-    "poster": "/assets/films/cosmic-stardust.jpg",
-    "duration": 8.0,
+    "slug": "interface-elegance",
+    "title": "Interface elegance",
+    "category": "Motion",
+    "description": "Ribbons of light cross a dark glass surface.",
+    "src": "/assets/films/interface-elegance.mp4",
+    "poster": "/assets/films/interface-elegance.jpg",
+    "duration": 5,
     "format": "Landscape",
-    "width": 1280,
-    "height": 720,
-    "hasAudio": true
+    "width": 720,
+    "height": 404,
+    "hasAudio": false
   },
   {
     "slug": "celestial-ram",
@@ -28,6 +27,19 @@ export const films = [
     "hasAudio": true
   },
   {
+    "slug": "sapling-to-oak",
+    "title": "Sapling to oak",
+    "category": "Nature",
+    "description": "A young tree grows into its canopy.",
+    "src": "/assets/films/sapling-to-oak.mp4",
+    "poster": "/assets/films/sapling-to-oak.jpg",
+    "duration": 5,
+    "format": "Landscape",
+    "width": 720,
+    "height": 406,
+    "hasAudio": false
+  },
+  {
     "slug": "amethyst-orbit",
     "title": "Amethyst orbit",
     "category": "Cosmic",
@@ -40,6 +52,19 @@ export const films = [
     "width": 720,
     "height": 1280,
     "hasAudio": true
+  },
+  {
+    "slug": "circuit-board",
+    "title": "Circuit board",
+    "category": "Motion",
+    "description": "Raised metallic traces form a monochrome circuit.",
+    "src": "/assets/films/circuit-board.mp4",
+    "poster": "/assets/films/circuit-board.jpg",
+    "duration": 5,
+    "format": "Landscape",
+    "width": 720,
+    "height": 480,
+    "hasAudio": false
   },
   {
     "slug": "ethereal-flames",
@@ -79,6 +104,20 @@ export const films = [
     "width": 720,
     "height": 1080,
     "hasAudio": false
+  },
+  {
+    "slug": "cosmic-stardust",
+    "title": "Cosmic stardust",
+    "category": "Cosmic",
+    "description": "Violet stardust falling through a dark field.",
+    "src": "/assets/films/cosmic-stardust.mp4",
+    "captions": "/assets/films/cosmic-stardust.en.vtt",
+    "poster": "/assets/films/cosmic-stardust.jpg",
+    "duration": 8.0,
+    "format": "Landscape",
+    "width": 1280,
+    "height": 720,
+    "hasAudio": true
   }
 ] as const;
 export type Film = (typeof films)[number];

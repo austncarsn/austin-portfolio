@@ -443,11 +443,11 @@ test('film library supports entry, filters, selection links, and theme restorati
   const portfolioBackground = await page.locator('html').evaluate(el => getComputedStyle(el).backgroundColor);
   await page.getByRole('navigation', { name: 'Main navigation' }).locator('a[href="/films"]').click();
   await expect(page).toHaveURL(/\/films$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Moving images.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('THEATER');
   await expect(page.locator('html')).toHaveAttribute('data-exhibit', 'films');
-  await expect(page.locator('.film-card')).toHaveCount(6);
+  await expect(page.locator('.film-card')).toHaveCount(9);
   await page.getByRole('group', { name: 'Filter films' }).getByRole('button', { name: 'Motion', exact: true }).click();
-  await expect(page.locator('.film-card')).toHaveCount(2);
+  await expect(page.locator('.film-card')).toHaveCount(4);
   await page.getByRole('button', { name: 'Select Ethereal flames', exact: true }).click();
   await expect(page).toHaveURL(/film=ethereal-flames/);
   await expect(page.locator('#film-title')).toHaveText('Ethereal flames');
@@ -468,7 +468,7 @@ test('every film plays on request with the correct caption track or silent label
     ['Amethyst orbit', 'amethyst-orbit'],
   ]);
   await page.goto('/films');
-  for (const title of ['Cosmic stardust', 'Celestial ram', 'Amethyst orbit', 'Ethereal flames', 'Retro racing thrills', 'Peaceful panda moments']) {
+  for (const title of ['Cosmic stardust', 'Celestial ram', 'Amethyst orbit', 'Ethereal flames', 'Retro racing thrills', 'Peaceful panda moments', 'Interface elegance', 'Sapling to oak', 'Circuit board']) {
     await page.getByRole('button', { name: `Select ${title}`, exact: true }).click();
     const video = page.locator('video');
     await expect(video).toHaveCount(1);
@@ -518,29 +518,35 @@ for (const route of ['/history', '/playbook', '/workbench', '/work/signal-arcade
   });
 }
 
-test('studio marks sign their respective portfolio sections and standalone pages', async ({ page, request }) => {
-  await page.goto('/');
-  const placements = [
-    ['/', 'header .brand-icon', 'counterform'],
-    ['/work', 'main', 'serial-section'],
-    ['/shop', 'main', 'selvedge'],
-    ['/about', 'main', 'intaglio'],
-    ['/', 'footer .wordmark', 'gazpacho'],
-  ] as const;
-  for (const [route, scope, name] of placements) {
+test('studio destinations use projected titles and the original illustrations', async ({ page }) => {
+  for (const route of ['/', '/work', '/films', '/shop', '/about', '/contact']) {
     await page.goto(route);
-    const mark = page.locator(scope).locator(`.studio-mark--${name}`);
-    await expect(mark).toBeVisible();
-    await expect(mark).toHaveAttribute('aria-hidden', 'true');
-    const mask = await mark.evaluate((el, name) => name === 'gazpacho' ? getComputedStyle(el, '::before').backgroundImage : getComputedStyle(el, '::before').maskImage, name);
-    expect(mask).toContain(`/assets/studio-marks/${name}.svg`);
-    const asset = await request.get(`/assets/studio-marks/${name}.svg`);
-    expect(asset.ok()).toBe(true);
-    expect(asset.headers()['content-type']).toContain('image/svg+xml');
+    await expect(page.locator('h1.projected-title')).toBeVisible();
+    await expect(page.locator('.brand-icon img')).toHaveAttribute('src', '/assets/originals/cloud.webp');
+    if (route === '/work') await expect(page.locator('.studio-mark--serial-section')).toBeVisible();
+    if (route === '/about') await expect(page.locator('.original-gazpacho')).toBeVisible();
+    await expect(page.locator('.wordmark img')).toHaveAttribute('src', '/assets/originals/tulip.webp');
   }
-  await expect(page.locator('#studio-marks, a[href*="#studio-marks"]')).toHaveCount(0);
-  await page.locator('footer .wordmark').click();
-  await expect(page).toHaveURL(/\/$/);
+});
+
+test('the reel advances during playback and supports touch and paused navigation', async ({ page }) => {
+  await page.goto('/films?film=cosmic-stardust');
+  const video = page.locator('video');
+  await page.getByRole('button', { name: 'Play film', exact: true }).click();
+  await expect.poll(() => video.evaluate(el => el.currentTime)).toBeGreaterThan(0);
+  await video.evaluate(el => { el.currentTime = el.duration - .25; });
+  await expect(page.locator('#film-title')).toHaveText('Interface elegance');
+  await expect.poll(() => video.evaluate(el => !el.paused && el.currentTime > 0)).toBe(true);
+  await page.getByRole('button', { name: 'Pause film', exact: true }).click();
+  const surface = page.locator('.film-screen');
+  const bounds = (await surface.boundingBox())!;
+  const start = { identifier: 3, clientX: bounds.x + 40, clientY: bounds.y + 75 };
+  await surface.dispatchEvent('touchstart', { touches: [start] });
+  await surface.dispatchEvent('touchend', { touches: [], changedTouches: [{ ...start, clientY: start.clientY - 65 }] });
+  await expect(page.locator('#film-title')).toHaveText('Celestial ram');
+  await page.getByRole('button', { name: 'Previous film' }).click();
+  await expect(page.locator('#film-title')).toHaveText('Interface elegance');
+  expect(await video.evaluate(el => el.paused)).toBe(true);
 });
 
 test('Talivo leads Work and links its specimen to the published shop listing', async ({ page }) => {

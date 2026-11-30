@@ -7,7 +7,7 @@ import './hero.css';
 export default function Hero() {
   return <section className="home-intro" aria-labelledby="home-title">
     <div className="hero-identity">
-      <h1 id="home-title">austin carson</h1>
+      <h1 className="projected-title" id="home-title">austin carson</h1>
       <p className="hero-role">I work in a pathology lab in Missoula. I also make tools, type, and short films.</p>
     </div>
     <div className="hero-shelf-column">

@@ -64,14 +64,13 @@ for (const width of [375, 768, 1440]) {
       }
       const menu = page.getByRole('navigation', { name: 'Main navigation' });
       await expect(menu.getByRole('link')).toHaveCount(5);
-      const cloud = page.locator('.menu-cloud');
-      await expect(cloud).toHaveAttribute('aria-hidden', 'true');
-      const cloudFill = await cloud.evaluate(el => getComputedStyle(el).fill);
+      const cloud = page.locator('.site-header');
+      const cloudFill = await cloud.evaluate(el => getComputedStyle(el).backgroundColor);
       const menuInk = await menu.getByRole('link').first().evaluate(el => getComputedStyle(el).color);
       expect(contrast(menuInk, cloudFill)).toBeGreaterThanOrEqual(4.5);
       const brand = page.getByRole('link', { name: 'austin carson home', exact: true });
-      await expect(brand.locator('.studio-mark--counterform')).toBeVisible();
-      await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/assets/studio-marks/counterform.svg');
+      await expect(brand.locator('.original-cloud')).toBeVisible();
+      await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/assets/originals/cloud.webp');
       const brandSize = await brand.boundingBox();
       expect(brandSize!.width).toBeGreaterThanOrEqual(44);
       expect(brandSize!.height).toBeGreaterThanOrEqual(44);
@@ -127,12 +126,12 @@ for (const width of [375, 768, 1440]) {
           expect(new Set(cards.map(Math.round)).size).toBe(1);
         }
         if (route === '/about') {
-          const portrait = page.locator('.about-copy .studio-mark--intaglio');
-          expect(contrast(await portrait.evaluate(el => getComputedStyle(el).color), metrics.background)).toBeGreaterThanOrEqual(3);
+          const portrait = page.locator('.about-copy .original-gazpacho');
+          await expect.poll(() => portrait.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
         }
         if (route === '/films') {
           await page.evaluate(() => document.fonts.ready);
-          await expect(page.locator('.film-card')).toHaveCount(6);
+          await expect(page.locator('.film-card')).toHaveCount(9);
           expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(0, 0, 0)');
           const colors = await page.locator('.film-intro-copy').evaluate(el => ({ text: getComputedStyle(el).color, background: getComputedStyle(document.documentElement).backgroundColor }));
           expect(contrast(colors.text, colors.background)).toBeGreaterThanOrEqual(4.5);
