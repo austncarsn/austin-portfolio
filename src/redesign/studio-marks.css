@@ -17,7 +17,7 @@
     max-height: clamp(145px, 13.5vw, 230px);
     object-fit: contain;
   }
-  .mark-plate figcaption { padding-top: .75rem; }
+  .mark-plate figcaption { padding-top: .75rem; color: inherit; }
   .mark-plate h3 { font-size: var(--type-item); line-height: 1.12; }
   .mark-plate figcaption p {
     margin-top: .3rem;

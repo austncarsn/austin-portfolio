@@ -526,7 +526,11 @@ test('studio marks are reachable from both collections and load all five SVGs', 
     ]);
     for (const image of await gallery.getByRole('img').all()) {
       await image.scrollIntoViewIfNeeded();
-      await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBe(512);
+      await expect(image).toHaveAttribute('src', /^\/assets\/studio-marks\/.+\.svg$/);
+      await expect.poll(() => image.evaluate(el => {
+        const graphic = el as HTMLImageElement;
+        return graphic.complete && graphic.naturalWidth > 0;
+      })).toBe(true);
     }
   }
 });

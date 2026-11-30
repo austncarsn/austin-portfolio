@@ -100,6 +100,13 @@ for (const width of [375, 768, 1440]) {
       const cloudFill = await cloud.evaluate(el => getComputedStyle(el).fill);
       const menuInk = await menu.getByRole('link').first().evaluate(el => getComputedStyle(el).color);
       expect(contrast(menuInk, cloudFill)).toBeGreaterThanOrEqual(4.5);
+      const plates = page.locator('#studio-marks figure');
+      await expect(plates).toHaveCount(5);
+      const plateColors = await plates.evaluateAll(items => items.map(el => ({
+        ink: getComputedStyle(el.querySelector('figcaption')!).color,
+        face: getComputedStyle(el).backgroundColor,
+      })));
+      for (const { ink, face } of plateColors) expect(contrast(ink, face)).toBeGreaterThanOrEqual(4.5);
       const signs = page.locator('.section-heading h2');
       await expect(signs).toHaveCount(6);
       const signColors = await signs.evaluateAll(items => items.map(el => ({

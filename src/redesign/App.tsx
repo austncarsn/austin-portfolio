@@ -164,11 +164,11 @@ function ShopSection({ standalone = false }: { standalone?: boolean }) {
     </article>)}</AccentsGallery>
     <div className="collection-links">
       <Link className="text-link index-link" to="/shop">View the collection <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>
-      <Link className="text-link index-link" to="/#studio-marks">Studio marks</Link>
+      <a className="text-link index-link" href="#studio-marks">Studio marks</a>
     </div>
   </section>;
   return <section id="shop" className="page-section" aria-labelledby="shop-heading" tabIndex={-1}>
-    <div className="page-intro"><p className="eyebrow">The studio collection</p><h1 id="shop-heading">The Accents</h1><p className="lead">Portraits, florals, and ornamental studies.</p><p>Studio mockups. Inquiries by email.</p><Link className="text-link" to="/shop#studio-marks">Studio marks</Link></div>
+    <div className="page-intro"><p className="eyebrow">The studio collection</p><h1 id="shop-heading">The Accents</h1><p className="lead">Portraits, florals, and ornamental studies.</p><p>Studio mockups. Inquiries by email.</p><a className="text-link" href="#studio-marks">Studio marks</a></div>
     <h2 className="visually-hidden">Collection</h2>
     <div className="shop-grid">{pieces.map(piece => <article className="piece-card" key={piece.slug}>
       <Link to={`/shop/${piece.slug}`} className="image-link" tabIndex={-1} aria-hidden="true"><PieceImage piece={piece} /></Link>
