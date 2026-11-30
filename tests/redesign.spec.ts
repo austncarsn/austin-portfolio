@@ -209,10 +209,10 @@ test('old homepage section links open the corresponding page', async ({ page }) 
   }
 });
 
-type Gesture = { dx: number; dy?: number; fingers?: number; startX?: number };
+type Gesture = { dx: number; dy?: number; fingers?: number; startX?: number; startY?: number };
 
 async function swipe(target: Locator, gesture: Gesture) {
-  await target.evaluate((element, { dx, dy = 0, fingers = 1, startX }) => {
+  await target.evaluate((element, { dx, dy = 0, fingers = 1, startX, startY = 250 }) => {
     const x = startX ?? (dx < 0 ? 250 : 100);
     // Desktop Firefox does not expose a Touch constructor. Dispatch the same
     // contacts and changedTouches lists delivered by a browser touch sequence.
@@ -220,7 +220,7 @@ async function swipe(target: Locator, gesture: Gesture) {
       const contacts = Array.from({ length: fingers }, (_, i) => ({
         target: element, identifier: i + 1,
         clientX: x + i * 10 + offset * dx,
-        clientY: 250 + i * 10 + offset * dy,
+        clientY: startY + i * 10 + offset * dy,
       }));
       const event = new Event(name, { bubbles: true, cancelable: true });
       Object.defineProperties(event, {
@@ -540,9 +540,7 @@ test('the reel advances during playback and supports touch and paused navigation
   await page.getByRole('button', { name: 'Pause film', exact: true }).click();
   const surface = page.locator('.film-screen');
   const bounds = (await surface.boundingBox())!;
-  const start = { identifier: 3, clientX: bounds.x + 40, clientY: bounds.y + 75 };
-  await surface.dispatchEvent('touchstart', { touches: [start] });
-  await surface.dispatchEvent('touchend', { touches: [], changedTouches: [{ ...start, clientY: start.clientY - 65 }] });
+  await swipe(surface, { dx: 0, dy: -65, startX: bounds.x + 40, startY: bounds.y + 75 });
   await expect(page.locator('#film-title')).toHaveText('Celestial ram');
   await page.getByRole('button', { name: 'Previous film' }).click();
   await expect(page.locator('#film-title')).toHaveText('Interface elegance');
