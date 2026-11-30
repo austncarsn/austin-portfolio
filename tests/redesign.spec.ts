@@ -414,8 +414,9 @@ test('each project has its own symbol and screenshots load on expansion', async 
   page.on('request', request => requests.push(new URL(request.url()).pathname));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/work');
-  const symbols = await page.locator('.slide-trigger [data-project-icon] path').evaluateAll(paths => paths.map(path => path.getAttribute('d')));
-  expect(symbols).toHaveLength(projects.length);
+  const paths = page.locator('.slide-trigger [data-project-icon] path');
+  await expect(paths).toHaveCount(projects.length);
+  const symbols = await paths.evaluateAll(paths => paths.map(path => path.getAttribute('d')));
   expect(new Set(symbols).size).toBe(projects.length);
   await expect(page.locator('.slide-trigger img')).toHaveCount(0);
   expect(requests).not.toContain('/project-screenshots/svg-converter.png');
