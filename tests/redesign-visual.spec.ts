@@ -100,15 +100,18 @@ for (const width of [375, 768, 1440]) {
       const cloudFill = await cloud.evaluate(el => getComputedStyle(el).fill);
       const menuInk = await menu.getByRole('link').first().evaluate(el => getComputedStyle(el).color);
       expect(contrast(menuInk, cloudFill)).toBeGreaterThanOrEqual(4.5);
-      const plates = page.locator('#studio-marks figure');
-      await expect(plates).toHaveCount(5);
-      const plateColors = await plates.evaluateAll(items => items.map(el => ({
-        ink: getComputedStyle(el.querySelector('figcaption')!).color,
-        face: getComputedStyle(el).backgroundColor,
-      })));
-      for (const { ink, face } of plateColors) expect(contrast(ink, face)).toBeGreaterThanOrEqual(4.5);
+      const contextualMarks = page.locator('.studio-mark');
+      await expect(contextualMarks).toHaveCount(5);
+      for (const mark of await contextualMarks.all()) {
+        const bounds = (await mark.boundingBox())!;
+        expect(bounds.x).toBeGreaterThanOrEqual(0);
+        expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
+        expect(bounds.height).toBeGreaterThan(20);
+      }
+      const portrait = page.locator('.about-copy .studio-mark--intaglio');
+      expect(contrast(await portrait.evaluate(el => getComputedStyle(el).color), metrics.background)).toBeGreaterThanOrEqual(3);
       const signs = page.locator('.section-heading h2');
-      await expect(signs).toHaveCount(6);
+      await expect(signs).toHaveCount(5);
       const signColors = await signs.evaluateAll(items => items.map(el => ({
         face: getComputedStyle(el).backgroundColor, ink: getComputedStyle(el).color,
         border: getComputedStyle(el, '::after').borderTopWidth,
@@ -119,9 +122,8 @@ for (const width of [375, 768, 1440]) {
         expect(contrast(sign.ink, sign.face)).toBeGreaterThanOrEqual(4.5);
       }
       const brand = page.getByRole('link', { name: 'austin carson home', exact: true });
-      await expect(brand.locator('img')).toHaveAttribute('src', '/assets/icons/ac-studio-mark.svg');
-      await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/assets/icons/ac-studio-mark.svg');
-      await expect.poll(() => brand.locator('img').evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      await expect(brand.locator('.studio-mark--counterform')).toBeVisible();
+      await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/assets/studio-marks/counterform.svg');
       const brandSize = await brand.boundingBox();
       expect(brandSize!.width).toBeGreaterThanOrEqual(44);
       expect(brandSize!.height).toBeGreaterThanOrEqual(44);

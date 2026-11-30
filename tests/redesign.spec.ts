@@ -96,10 +96,10 @@ test('homepage features three projects and links to the complete project index',
   await expect(page.locator('.slide-title')).toHaveText(['VectorStudio', 'PromptVault', 'Montana Civic Data']);
   await expect(page.getByRole('link', { name: 'View all 23 projects', exact: true })).toHaveAttribute('href', '/work');
   await expect(page.locator('.piece-card')).toHaveCount(8);
-  await expect(page.locator('.section-heading h2')).toHaveText(['SELECTED WORK', 'FILMS', 'THE ACCENTS', 'STUDIO MARKS', 'ABOUT', 'CONTACT']);
+  await expect(page.locator('.section-heading h2')).toHaveText(['SELECTED WORK', 'FILMS', 'THE ACCENTS', 'ABOUT', 'CONTACT']);
   await expect(page.locator('.section-heading .eyebrow')).toHaveCount(0);
   await expect(page.locator('.piece-card a[href="/shop/obsidian-profile"] img')).toHaveAttribute('src', '/storefront/tulip-relief.webp');
-  expect(await page.locator('main > section').evaluateAll(elements => elements.map(el => el.id))).toEqual(['', 'work', 'films', 'shop', 'studio-marks', 'about', 'contact']);
+  expect(await page.locator('main > section').evaluateAll(elements => elements.map(el => el.id))).toEqual(['', 'work', 'films', 'shop', 'about', 'contact']);
   expect(await page.locator('link[rel="stylesheet"], style').evaluateAll(elements => elements.map(el => el.getAttribute('href') || el.getAttribute('data-vite-dev-id') || '').join(' '))).not.toContain('globals.css');
   await expect(page.locator('body')).not.toContainText('72%');
   await page.getByRole('link', { name: 'View all 23 projects', exact: true }).click();
@@ -514,23 +514,30 @@ for (const route of ['/history', '/playbook', '/workbench', '/work/signal-arcade
   });
 }
 
-test('studio marks are reachable from both collections and load all five SVGs', async ({ page }) => {
-  for (const route of ['/#shop', '/shop']) {
-    await page.goto(route);
-    await page.getByRole('link', { name: 'Studio marks', exact: true }).click();
-    const gallery = page.getByRole('region', { name: 'STUDIO MARKS', exact: true });
-    await expect(gallery).toBeInViewport();
-    await expect(gallery).toBeFocused();
-    await expect(gallery.getByRole('heading', { level: 3 })).toHaveText([
-      'Intaglio', 'Counterform', 'Gazpacho', 'Serial Section', 'Selvedge',
-    ]);
-    for (const image of await gallery.getByRole('img').all()) {
-      await image.scrollIntoViewIfNeeded();
-      await expect(image).toHaveAttribute('src', /^\/assets\/studio-marks\/.+\.svg$/);
-      await expect.poll(() => image.evaluate(el => {
-        const graphic = el as HTMLImageElement;
-        return graphic.complete && graphic.naturalWidth > 0;
-      })).toBe(true);
-    }
+test('studio marks sign their respective portfolio sections and standalone pages', async ({ page, request }) => {
+  await page.goto('/');
+  const placements = [
+    ['header .brand-icon', 'counterform'],
+    ['#work-heading', 'serial-section'],
+    ['#shop .collection-imprint', 'selvedge'],
+    ['#about .about-copy', 'intaglio'],
+    ['footer .wordmark', 'gazpacho'],
+  ] as const;
+  for (const [scope, name] of placements) {
+    const mark = page.locator(scope).locator(`.studio-mark--${name}`);
+    await expect(mark).toBeVisible();
+    await expect(mark).toHaveAttribute('aria-hidden', 'true');
+    const mask = await mark.evaluate(el => getComputedStyle(el, '::before').maskImage);
+    expect(mask).toContain(`/assets/studio-marks/${name}.svg`);
+    const asset = await request.get(`/assets/studio-marks/${name}.svg`);
+    expect(asset.ok()).toBe(true);
+    expect(asset.headers()['content-type']).toContain('image/svg+xml');
   }
+  await expect(page.locator('#studio-marks, a[href*="#studio-marks"]')).toHaveCount(0);
+  for (const [route, name] of [['/work', 'serial-section'], ['/shop', 'selvedge'], ['/about', 'intaglio']]) {
+    await page.goto(route);
+    await expect(page.locator(`main .studio-mark--${name}`)).toBeVisible();
+  }
+  await page.locator('footer .wordmark').click();
+  await expect(page).toHaveURL(/\/$/);
 });

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import SectionHeading from './SectionHeading';
+import StudioMark from './StudioMark';
 
 export default function AccentsGallery({ children }: { children: ReactNode }) {
   const gallery = useRef<HTMLDivElement>(null);
@@ -48,7 +49,7 @@ export default function AccentsGallery({ children }: { children: ReactNode }) {
 
   return <>
     <div className="accents-heading">
-      <SectionHeading id="shop-heading" title="The Accents" detail="Studio mockups. Inquiries by email." />
+      <SectionHeading id="shop-heading" title="The Accents" detail={<span className="collection-imprint"><StudioMark name="selvedge" /><span>Studio mockups. Inquiries by email.</span></span>} />
       <div className="accents-controls">
         <button type="button" aria-label="Previous piece" aria-controls="accents-gallery" aria-disabled={atStart} onClick={() => !atStart && advance(-1)}><ArrowLeft className="ui-icon" aria-hidden="true" /></button>
         <button type="button" aria-label="Next piece" aria-controls="accents-gallery" aria-disabled={atEnd} onClick={() => !atEnd && advance(1)}><ArrowRight className="ui-icon" aria-hidden="true" /></button>

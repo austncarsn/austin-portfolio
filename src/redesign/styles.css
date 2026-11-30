@@ -38,7 +38,6 @@
   .site-header :is(a, button):focus-visible { outline-color: var(--cloud-ink); outline-offset: 1px; }
   .wordmark { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; text-decoration: none; }
   .brand-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; }
-  .brand-icon img { width: 48px; height: 48px; }
   .theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-width: 44px; min-height: 44px; padding: 0 2px; color: inherit; border: 0; background: transparent; font-size: var(--type-label); cursor: pointer; }
   .powder-shelf { display: block; width: 100%; height: auto; overflow: visible; --shelf-shadow-opacity: 0.12; }
   :root[data-theme="dark"] .powder-shelf { --shelf-shadow-opacity: 0.28; }
@@ -240,7 +239,7 @@
     .site-header nav { gap: 0; }
     .site-header nav a { padding-inline: clamp(3px, 1.1vw, 7px); }
     .site-header .brand-icon { width: 46px; height: 46px; }
-    .site-header .brand-icon img { width: 38px; height: 38px; }
+    .site-header .studio-mark--counterform { width: 34px; height: 34px; }
     .theme-toggle span { display: none; }
     .desktop-break { display: none; }
     .page-section { padding: 34px 0 56px; }

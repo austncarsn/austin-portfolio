@@ -10,7 +10,7 @@ import ProjectSlides from './ProjectSlides';
 import VideoLibrary, { VideoPortal } from './VideoLibrary';
 import AccentsGallery from './AccentsGallery';
 import SectionHeading from './SectionHeading';
-import StudioMarks from './StudioMarks';
+import StudioMark from './StudioMark';
 
 function PageBehavior() {
   const { pathname, hash } = useLocation();
@@ -78,7 +78,7 @@ function Header() {
     <svg className="menu-cloud" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path vectorEffect="non-scaling-stroke" d="M44 83C20 85 5 75 5 59C5 43 17 33 34 33C40 15 61 10 77 21C93 1 122 4 138 23C154 13 174 13 187 22C205 0 240 1 259 20C274 12 294 12 309 21C331 4 362 6 380 22C407 3 440 7 455 25C470 14 495 16 507 28C525 13 553 18 561 34C580 33 595 44 595 59C595 76 579 85 559 83C541 91 519 90 504 85C465 96 433 93 411 87C377 94 341 94 314 88C274 96 235 94 210 87C174 94 142 94 114 86C88 94 61 91 44 83Z" />
     </svg>
-    <Link className="brand-icon" to="/" aria-label="austin carson home"><img src="/assets/icons/ac-studio-mark.svg" alt="" width="48" height="48" /></Link>
+    <Link className="brand-icon" to="/" aria-label="austin carson home"><StudioMark name="counterform" /></Link>
     <nav aria-label="Main navigation">
       <NavLink to="/work">Work</NavLink>
       <NavLink to="/films">Films</NavLink>
@@ -93,7 +93,7 @@ function Header() {
 function Footer() {
   const { pathname } = useLocation();
   return <footer className="site-footer shell">
-    <Link to="/" className="wordmark">austin carson</Link>
+    <Link to="/" className="wordmark"><StudioMark name="gazpacho" />austin carson</Link>
     <nav aria-label="Reference pages">
       <a href="/playbook">Playbook</a>
       <a href="/workbench">Workbench</a>
@@ -129,7 +129,7 @@ function WorkSection({ standalone = false }: { standalone?: boolean }) {
   }
   return <section id="work" className={`page-section ${standalone ? 'standalone-work' : 'home-work'}`} aria-labelledby="work-heading" tabIndex={-1}>
     {standalone ? <div className="page-intro"><p className="eyebrow">Portfolio / {projects.length} projects</p><h1 id="work-heading">Work</h1><p className="lead">Interfaces, prompts, and visual systems.</p></div>
-      : <SectionHeading title="Selected work" detail="Open a case. Explore the interface." id="work-heading" />}
+      : <SectionHeading icon={<StudioMark name="serial-section" />} title="Selected work" detail="Open a case. Explore the interface." id="work-heading" />}
     {standalone && <form className="work-search" role="search" onSubmit={event => event.preventDefault()}>
       <label htmlFor="project-query">Find a project</label>
       <div className="search-field"><Search className="ui-icon search-icon" aria-hidden="true" /><input ref={searchInput} id="project-query" type="search" value={query} onChange={event => updateQuery(event.target.value)} placeholder="Search projects, disciplines, or tools" aria-describedby="project-results" />{query && <button type="button" onClick={() => { updateQuery(''); searchInput.current?.focus(); }}><X className="ui-icon" aria-hidden="true" />Clear search</button>}</div>
@@ -138,7 +138,7 @@ function WorkSection({ standalone = false }: { standalone?: boolean }) {
     {standalone && <div className="project-filters" role="group" aria-label="Filter projects">{projectFilters.map(filter => <button key={filter.id} type="button" aria-pressed={selectedFilter.id === filter.id} onClick={() => updateCategory(filter.id)}>{filter.label}</button>)}</div>}
     <section className="project-index" id="project-index" aria-labelledby="project-index-title" tabIndex={-1}>
       {standalone ? <div className="index-heading">
-        <div><h2 className="list-heading" id="project-index-title">{filtering ? 'Filtered projects' : 'Project index'}</h2><p className="index-instruction">Open a case to explore the interface and project notes.</p></div>
+        <div><h2 className="list-heading" id="project-index-title"><StudioMark name="serial-section" />{filtering ? 'Filtered projects' : 'Project index'}</h2><p className="index-instruction">Open a case to explore the interface and project notes.</p></div>
         <p className="index-count">{matches.length} {matches.length === 1 ? 'project' : 'projects'}</p>
       </div> : <h3 id="project-index-title" className="visually-hidden">Three selected projects</h3>}
       {filtering && !matches.length ? <div className="search-empty"><p>No projects match these filters. Try a different category or search term.</p><button type="button" onClick={() => { setSearchParams({}, { replace: true }); searchInput.current?.focus(); }}>Reset filters</button></div> : <ProjectSlides key={`${query}:${selectedFilter.id}`} items={matches} standalone={standalone} />}
@@ -162,13 +162,10 @@ function ShopSection({ standalone = false }: { standalone?: boolean }) {
         <div className="accent-caption"><div><h3 id={`accent-${piece.slug}`}>{piece.name}</h3><p className="finish">{piece.finish}</p></div><ArrowUpRight className="ui-icon" aria-hidden="true" /></div>
       </Link>
     </article>)}</AccentsGallery>
-    <div className="collection-links">
-      <Link className="text-link index-link" to="/shop">View the collection <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>
-      <a className="text-link index-link" href="#studio-marks">Studio marks</a>
-    </div>
+    <Link className="text-link index-link" to="/shop">View the collection <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>
   </section>;
   return <section id="shop" className="page-section" aria-labelledby="shop-heading" tabIndex={-1}>
-    <div className="page-intro"><p className="eyebrow">The studio collection</p><h1 id="shop-heading">The Accents</h1><p className="lead">Portraits, florals, and ornamental studies.</p><p>Studio mockups. Inquiries by email.</p><a className="text-link" href="#studio-marks">Studio marks</a></div>
+    <div className="page-intro"><p className="eyebrow collection-imprint"><StudioMark name="selvedge" />The studio collection</p><h1 id="shop-heading">The Accents</h1><p className="lead">Portraits, florals, and ornamental studies.</p><p>Studio mockups. Inquiries by email.</p></div>
     <h2 className="visually-hidden">Collection</h2>
     <div className="shop-grid">{pieces.map(piece => <article className="piece-card" key={piece.slug}>
       <Link to={`/shop/${piece.slug}`} className="image-link" tabIndex={-1} aria-hidden="true"><PieceImage piece={piece} /></Link>
@@ -184,6 +181,7 @@ function AboutSection({ standalone = false }: { standalone?: boolean }) {
     {standalone ? <div className="page-intro"><p className="eyebrow">austin carson</p><h1 id="about-heading">About</h1></div>
       : <SectionHeading title="About" id="about-heading" />}
     <div className={`about-copy ${standalone ? 'about-biography' : ''}`}>
+      <StudioMark name="intaglio" />
       {standalone ? ABOUT_PARAGRAPHS.map(paragraph => <p key={paragraph}>{paragraph}</p>) : <p>{BIO}</p>}
       <Link className="text-link" to={standalone ? '/work' : '/about'}>{standalone ? 'Explore the work' : 'More about austin'} <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>
     </div>
@@ -201,7 +199,7 @@ function ContactSection({ standalone = false }: { standalone?: boolean }) {
 function Home() {
   return <>
     <Hero />
-    <WorkSection /><VideoPortal /><ShopSection /><StudioMarks /><AboutSection /><ContactSection />
+    <WorkSection /><VideoPortal /><ShopSection /><AboutSection /><ContactSection />
   </>;
 }
 
@@ -302,7 +300,7 @@ export default function App() {
       <Route path="/work" element={<WorkSection standalone />} />
       <Route path="/work/:projectId" element={<ProjectPage />} />
       <Route path="/films" element={<VideoLibrary />} />
-      <Route path="/shop" element={<><ShopSection standalone /><StudioMarks /></>} />
+      <Route path="/shop" element={<ShopSection standalone />} />
       <Route path="/shop/:slug" element={<PiecePage />} />
       <Route path="/about" element={<AboutSection standalone />} />
       <Route path="/contact" element={<ContactSection standalone />} />
