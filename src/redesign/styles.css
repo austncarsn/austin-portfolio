@@ -263,7 +263,6 @@
 }
 
 @layer responsive {
-  .site-header-wrap { padding-top: 6px; }
   .site-header {
     min-height: 50px; padding: 2px clamp(5px, 1.6vw, 20px);
     background: var(--cloud); border: 1px solid var(--cloud-edge);
