@@ -1,52 +1,29 @@
 @layer portfolio-components {
-  .home-intro { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .85fr); align-items: center; column-gap: clamp(32px, 5vw, 72px); padding: 40px 0 48px; text-align: center; }
-  .hero-copy { min-width: 0; position: relative; display: flex; flex-direction: column; align-items: center; }
-  .hero-copy .gazpacho-journey { flex: none; margin-bottom: 16px; }
-  .hero-eyebrow { letter-spacing: .1em; line-height: 1.6; }
-  .home-intro h1 { font-size: var(--type-hero); line-height: 1.05; letter-spacing: -.02em; margin: 22px 0 28px; }
-  .intro-bottom { display: flex; flex-direction: column; align-items: center; gap: 20px; }
-  .intro-bottom p { max-width: 640px; margin-inline: auto; font-size: var(--type-lead); line-height: 1.45; font-weight: 400; letter-spacing: -.015em; }
-  .hero-shelf-column { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; min-width: 0; }
-  .hero-shelves { width: min(100%, 340px); }
-  .hero-work-link { min-height: 44px; }
-  .hero-motion-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; padding: 4px 8px; border: 0; background: none; color: var(--muted); font-size: var(--type-label); cursor: pointer; }
-  .hero-motion-toggle:hover { color: var(--ink); }
-  .hero-mist { position: absolute; z-index: -1; inset: 0 -24px; overflow: hidden; pointer-events: none; mask-image: linear-gradient(transparent, #000 18%, #000 76%, transparent); }
-  .hero-mist span { --mist-opacity: .16; position: absolute; width: 50%; height: 58%; bottom: -24%; left: 0; border-radius: 47% 53% 58% 42% / 55% 44% 56% 45%; background: #C9E0F0; opacity: 0; filter: blur(48px); animation: hero-mist-rise 56s linear infinite paused; }
-  .hero-mist span:nth-child(2) { --mist-opacity: .13; width: 38%; height: 50%; left: 38%; animation-duration: 68s; animation-delay: -25s; }
-  .hero-mist span:nth-child(3) { --mist-opacity: .11; width: 44%; height: 54%; left: 60%; animation-duration: 76s; animation-delay: -48s; }
-  .home-intro[data-running="true"] .hero-mist span { animation-play-state: running; }
-  :root[data-theme="dark"] .hero-mist span { --mist-opacity: .05; background: #8CBAD8; }
-  :root[data-theme="dark"] .hero-mist span:nth-child(2) { --mist-opacity: .04; }
-  :root[data-theme="dark"] .hero-mist span:nth-child(3) { --mist-opacity: .03; }
-  /* Transform and opacity keep the blurred forms off the layout path. */
-  @keyframes hero-mist-rise {
-    0% { transform: translate3d(-4%, 30%, 0) scale(.86, 1.08); opacity: 0; }
-    15% { opacity: var(--mist-opacity); }
-    45% { transform: translate3d(5%, -60%, 0) scale(1.08, .94); }
-    75% { transform: translate3d(-3%, -132%, 0) scale(.94, 1.06); opacity: var(--mist-opacity); }
-    100% { transform: translate3d(2%, -190%, 0) scale(.88, 1.12); opacity: 0; }
+  .home-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 80px);
+    width: min(100%, 990px);
+    margin-inline: auto;
+    padding-block: clamp(24px, 4vw, 60px);
   }
+  .home-intro h1 { font-size: var(--type-hero); letter-spacing: -.025em; line-height: .98; }
+  .hero-role { max-width: 32ch; margin: 18px 0 0; color: var(--muted); font-size: var(--type-lead); line-height: 1.35; text-wrap: pretty; }
+  .hero-shelf-column { display: grid; justify-items: center; gap: 4px; min-width: 0; }
+  .hero-shelves { position: relative; width: min(100%, 300px); }
+  /* Object bases line up with the three shelf surfaces in the 340 by 408 drawing. */
+  .shelf-object { display: block; position: absolute; height: auto; transform: translateX(-50%); pointer-events: none; }
+  .shelf-crystal { width: 23%; left: 50%; bottom: 77.4%; }
+  .shelf-candle { width: 7%; left: 67%; bottom: 45.35%; }
+  .shelf-bear { width: 23.5%; left: 50%; bottom: 13.52%; }
+  .home-intro .hero-work-link { min-height: 48px; }
 }
-
 @layer responsive {
-  @media (max-width: 1023px) {
-    .home-intro { grid-template-columns: minmax(0, 1.45fr) minmax(0, .85fr); column-gap: 28px; }
-    .hero-copy .desktop-break { display: none; }
-  }
-  @media (max-width: 767px) {
-    .home-intro { grid-template-columns: 1fr; gap: 28px; padding: 28px 0 32px; }
-    .hero-copy .gazpacho-journey { margin-bottom: 12px; }
-    .home-intro h1 { font-size: clamp(53px, 15.2vw, 97px); margin: 16px 0 20px; }
-    .intro-bottom { gap: 16px; }
-    .intro-bottom p { max-width: 29ch; font-size: 22px; line-height: 1.45; }
-    .hero-shelves { width: min(60%, 210px); }
-    .hero-mist { inset-inline: -20px; }
-    .hero-mist span { width: 76%; height: 45%; left: -12%; filter: blur(36px); }
-    .hero-mist span:nth-child(2) { width: 64%; height: 42%; left: 28%; }
-    .hero-mist span:nth-child(3) { width: 70%; height: 48%; left: 48%; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-mist span { animation: none; transform: translate3d(0, -48%, 0); opacity: var(--mist-opacity); }
+  @media (max-width: 640px) {
+    .home-intro { grid-template-columns: 1fr; gap: 24px; padding-block: 24px; }
+    .home-intro h1 { font-size: clamp(60px, 16vw, 88px); }
+    .hero-role { font-size: 1.25rem; margin-top: 10px; }
+    .hero-shelves { width: min(80%, 230px); }
   }
 }

@@ -24,75 +24,53 @@ for (const width of [375, 768, 1440]) {
       const metrics = await page.evaluate(() => ({
         width: innerWidth,
         contentWidth: document.documentElement.scrollWidth,
-        libraryColumns: getComputedStyle(document.querySelector('.slide-library')!).gridTemplateColumns.split(' ').length,
-        shopColumns: getComputedStyle(document.querySelector('.shop-grid')!).gridTemplateColumns.split(' ').length,
         background: getComputedStyle(document.documentElement).backgroundColor,
         primary: getComputedStyle(document.querySelector('h1')!).color,
-        muted: getComputedStyle(document.querySelector('.slide-catalog')!).color,
+        muted: getComputedStyle(document.querySelector('.hero-role')!).color,
         heroSize: parseFloat(getComputedStyle(document.querySelector('h1')!).fontSize),
-        sectionSize: parseFloat(getComputedStyle(document.querySelector('.section-heading h2')!).fontSize),
-        projectSize: parseFloat(getComputedStyle(document.querySelector('.slide-title')!).fontSize),
         bodySize: parseFloat(getComputedStyle(document.querySelector('body')!).fontSize),
         minimumTextSize: Math.min(...Array.from(document.querySelectorAll('#root *')).filter(element => element.getClientRects().length && Array.from(element.childNodes).some(node => node.nodeType === Node.TEXT_NODE && node.textContent?.trim())).map(element => parseFloat(getComputedStyle(element).fontSize))),
       }));
       expect(metrics.contentWidth).toBe(metrics.width);
-      expect(metrics.libraryColumns).toBe(width < 1024 ? 1 : 6);
-      if (width === 1440) {
-        const featured = await page.locator('.project-slide[data-featured="true"]').all();
-        const bounds = await Promise.all(featured.map(slide => slide.boundingBox()));
-        expect(bounds).toHaveLength(3);
-        expect(new Set(bounds.map(box => box!.y)).size).toBe(1);
-        expect(new Set(bounds.map(box => Math.round(box!.height))).size).toBe(1);
-        await expect(page.locator('.project-slide')).toHaveCount(3);
-      }
-      expect(metrics.shopColumns).toBe(width < 641 ? 1 : width < 1024 ? 2 : 3);
-      expect(metrics.background).toBe(colorScheme === 'dark' ? 'rgb(11, 12, 14)' : 'rgb(247, 247, 242)');
-      expect(metrics.heroSize).toBeGreaterThan(metrics.sectionSize);
-      expect(metrics.sectionSize).toBeGreaterThan(metrics.projectSize);
-      expect(metrics.projectSize).toBeGreaterThan(metrics.bodySize);
+      expect(metrics.background).toBe(colorScheme === 'dark' ? 'rgb(22, 21, 23)' : 'rgb(248, 247, 244)');
+      expect(metrics.heroSize).toBeGreaterThan(metrics.bodySize);
       expect(metrics.bodySize).toBeGreaterThanOrEqual(18);
       expect(metrics.minimumTextSize).toBeGreaterThanOrEqual(14);
       const ratios = { primary: contrast(metrics.primary, metrics.background), muted: contrast(metrics.muted, metrics.background) };
       expect(ratios.primary).toBeGreaterThanOrEqual(4.5);
       expect(ratios.muted).toBeGreaterThanOrEqual(4.5);
       await testInfo.attach('typography-audit', { body: JSON.stringify({ ...metrics, contrast: ratios }, null, 2), contentType: 'application/json' });
-      for (const trigger of await page.locator('.slide-trigger').all()) {
-        const bounds = await trigger.boundingBox();
-        expect(bounds!.height).toBeGreaterThanOrEqual(44);
-        const clipped = await trigger.locator('.slide-title').evaluate(element => {
-          const range = document.createRange();
-          range.selectNodeContents(element);
-          const text = range.getBoundingClientRect();
-          const label = element.closest('.slide-paper')!.getBoundingClientRect();
-          return text.left < label.left - 1 || text.right > label.right + 1 || text.top < label.top - 1 || text.bottom > label.bottom + 1;
-        });
-        expect(clipped).toBe(false);
-      }
-      const heroCopy = await page.locator('.hero-copy').boundingBox();
-      const shelf = await page.getByRole('img', { name: "Three-tier white powder-coated shelves with thin red front edges" }).boundingBox();
-      expect(heroCopy).not.toBeNull();
-      expect(shelf).not.toBeNull();
-      const workLink = (await page.locator('.hero-shelf-column').getByRole('link', { name: 'Explore the work' }).boundingBox())!;
-      expect(workLink.y).toBeGreaterThanOrEqual(shelf!.y + shelf!.height + 16);
-      expect(Math.abs(workLink.x + workLink.width / 2 - (shelf!.x + shelf!.width / 2))).toBeLessThan(1);
+      const hero = page.locator('.home-intro');
+      const identity = (await hero.locator('.hero-identity').boundingBox())!;
+      const shelf = (await hero.locator('.hero-shelves').boundingBox())!;
+      const workLink = (await hero.getByRole('link', { name: 'Explore the work' }).boundingBox())!;
+      expect(workLink.y).toBeGreaterThanOrEqual(shelf.y + shelf.height - 1);
       expect(workLink.height).toBeGreaterThanOrEqual(44);
-      if (width >= 768) {
-        expect(shelf!.x).toBeGreaterThanOrEqual(heroCopy!.x + heroCopy!.width);
-        expect(shelf!.y).toBeLessThan(heroCopy!.y + heroCopy!.height);
-        expect(shelf!.y + shelf!.height).toBeGreaterThan(heroCopy!.y);
-      } else {
-        expect(shelf!.y).toBeGreaterThanOrEqual(heroCopy!.y + heroCopy!.height);
-        expect(Math.abs(heroCopy!.x + heroCopy!.width / 2 - width / 2)).toBeLessThan(1);
+      if (width === 375) {
+        expect(shelf.y).toBeGreaterThanOrEqual(identity.y + identity.height - 1);
+      } else if (width === 1440) {
+        expect(shelf.x).toBeGreaterThanOrEqual(identity.x + identity.width - 1);
       }
-      await expect(page.locator('.hero-copy')).toHaveCSS('text-align', 'center');
-      const pet = (await page.locator('.gazpacho-journey').boundingBox())!;
-      const label = (await page.locator('.hero-eyebrow').boundingBox())!;
-      expect(pet.y + pet.height).toBeLessThanOrEqual(label.y);
-      expect(Math.abs(pet.x + pet.width / 2 - (heroCopy!.x + heroCopy!.width / 2))).toBeLessThan(1);
-      await expect(page.locator('.hero-eyebrow')).toHaveText('INDEPENDENT PORTFOLIO & STUDIO');
-      if (width === 375) expect((await page.locator('#work').boundingBox())!.y).toBeLessThan(1050);
+      const objects = hero.locator('.shelf-object, .gazpacho-journey');
+      await expect(objects).toHaveCount(4);
+      for (const object of await objects.all()) {
+        const bounds = (await object.boundingBox())!;
+        expect(bounds.width).toBeGreaterThan(10);
+        expect(bounds.height).toBeGreaterThan(10);
+        expect(bounds.x).toBeGreaterThanOrEqual(shelf.x - 1);
+        expect(bounds.y).toBeGreaterThanOrEqual(shelf.y - 1);
+        expect(bounds.x + bounds.width).toBeLessThanOrEqual(shelf.x + shelf.width + 1);
+        expect(bounds.y + bounds.height).toBeLessThanOrEqual(shelf.y + shelf.height + 1);
+      }
+      const menu = page.getByRole('navigation', { name: 'Main navigation' });
+      await expect(menu.getByRole('link')).toHaveCount(5);
+      const cloud = page.locator('.site-header');
+      const cloudFill = await cloud.evaluate(el => getComputedStyle(el).backgroundColor);
+      const menuInk = await menu.getByRole('link').first().evaluate(el => getComputedStyle(el).color);
+      expect(contrast(menuInk, cloudFill)).toBeGreaterThanOrEqual(4.5);
       const brand = page.getByRole('link', { name: 'austin carson home', exact: true });
-      await expect.poll(() => brand.locator('img').evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      await expect(brand.locator('.original-cloud')).toBeVisible();
+      await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/assets/originals/cloud.webp');
       const brandSize = await brand.boundingBox();
       expect(brandSize!.width).toBeGreaterThanOrEqual(44);
       expect(brandSize!.height).toBeGreaterThanOrEqual(44);
@@ -105,41 +83,55 @@ for (const width of [375, 768, 1440]) {
       const screenshotPath = testInfo.outputPath(`homepage-${width}-${colorScheme}.png`);
       await page.screenshot({ path: screenshotPath, fullPage: true });
       await testInfo.attach(`homepage-${width}-${colorScheme}`, { path: screenshotPath, contentType: 'image/png' });
-      await page.locator('#project-index').evaluate(element => element.scrollIntoView({ block: 'start' }));
-      await page.screenshot({ path: testInfo.outputPath(`slide-library-${width}-${colorScheme}.png`) });
-      await page.getByRole('button', { name: 'VectorStudio', exact: true }).click();
-      await expect(page.locator('.slide-preview img')).toBeVisible();
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-      await page.locator('[data-open="true"]').evaluate(element => element.scrollIntoView({ block: 'start' }));
-      await page.screenshot({ path: testInfo.outputPath(`slide-open-${width}-${colorScheme}.png`) });
-      await page.getByRole('button', { name: 'Close VectorStudio', exact: true }).click();
-      await page.locator('.gazpacho-journey').evaluate(element => element.scrollIntoView({ block: 'center' }));
-      await page.screenshot({ path: testInfo.outputPath(`gazpacho-${width}-${colorScheme}.png`) });
-      for (const route of ['/work', '/work?category=design-systems', '/work?q=SVG+converter', '/work?q=zz-no-project-zz', '/work/promptvault', '/shop/lady-portrait', '/films', '/about', '/contact', ...projects.filter(project => project.evidence).map(project => `/work/${project.slug}`)]) {
+      for (const route of ['/work', '/work?category=design-systems', '/work?q=SVG+converter', '/work?q=zz-no-project-zz', '/work/promptvault', '/shop', '/shop/lady-portrait', '/films', '/about', '/contact', ...projects.filter(project => project.evidence).map(project => `/work/${project.slug}`)]) {
         await page.goto(route);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
         if (route === '/work?category=design-systems') {
           const selectedFilter = page.getByRole('button', { name: 'Design systems', exact: true });
-          const colors = await selectedFilter.evaluate(el => ({ text: getComputedStyle(el).color, background: getComputedStyle(el).backgroundColor }));
+          const colors = await selectedFilter.evaluate(el => {
+            let surface: Element = el;
+            while (surface.parentElement && getComputedStyle(surface).backgroundColor === 'rgba(0, 0, 0, 0)') surface = surface.parentElement;
+            return { text: getComputedStyle(el).color, background: getComputedStyle(surface).backgroundColor };
+          });
           expect(contrast(colors.text, colors.background)).toBeGreaterThanOrEqual(4.5);
         }
         if (route === '/work') {
-          await expect(page.locator('.project-slide')).toHaveCount(23);
+          await expect(page.locator('.project-slide')).toHaveCount(projects.length);
           await expect(page.getByRole('group', { name: 'Filter projects' })).toBeVisible();
-          for (const title of await page.locator('.slide-title').all()) {
-            expect(await title.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
-          }
-          if (width === 1440) {
-            const featured = (await page.locator('.project-slide[data-featured="true"]').first().boundingBox())!;
-            const regular = (await page.locator('.project-slide[data-featured="false"]').first().boundingBox())!;
-            expect(regular.y).toBeGreaterThan(featured.y + featured.height);
-          }
+          const rows = page.locator('.slide-trigger');
+          const rowBounds = await rows.evaluateAll(elements => elements.map(el => {
+            const { y, height, x, width } = el.getBoundingClientRect();
+            const title = el.querySelector('.slide-title')!;
+            const range = document.createRange();
+            range.selectNodeContents(title);
+            const text = range.getBoundingClientRect();
+            return { y, height, x, width, clipped: text.left < x - 1 || text.right > x + width + 1 };
+          }));
+          expect(rowBounds.every(row => row.height >= 44 && !row.clipped)).toBe(true);
+          expect(new Set(rowBounds.map(row => Math.round(row.x))).size).toBe(1);
+          expect(rowBounds.every((row, i) => !i || row.y >= rowBounds[i - 1].y + rowBounds[i - 1].height - 1)).toBe(true);
           await page.screenshot({ path: testInfo.outputPath(`project-index-${width}-${colorScheme}.png`) });
+          await page.getByRole('button', { name: 'VectorStudio', exact: true }).click();
+          await expect(page.locator('.slide-preview img')).toBeVisible();
+          expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+          await page.screenshot({ path: testInfo.outputPath(`project-open-${width}-${colorScheme}.png`) });
+        }
+        if (route === '/shop') {
+          const gallery = page.getByRole('region', { name: 'Browse the studio pieces' });
+          const dimensions = await gallery.evaluate(el => ({ width: el.clientWidth, scrollWidth: el.scrollWidth }));
+          expect(dimensions.scrollWidth).toBeGreaterThan(dimensions.width);
+          const cards = await gallery.locator('.piece-card').evaluateAll(items => items.map(item => item.getBoundingClientRect().y));
+          expect(cards).toHaveLength(8);
+          expect(new Set(cards.map(Math.round)).size).toBe(1);
+        }
+        if (route === '/about') {
+          const portrait = page.locator('.about-copy .original-gazpacho');
+          await expect.poll(() => portrait.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
         }
         if (route === '/films') {
           await page.evaluate(() => document.fonts.ready);
-          await expect(page.locator('.film-card')).toHaveCount(6);
+          await expect(page.locator('.film-card')).toHaveCount(9);
           expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(0, 0, 0)');
           const colors = await page.locator('.film-intro-copy').evaluate(el => ({ text: getComputedStyle(el).color, background: getComputedStyle(document.documentElement).backgroundColor }));
           expect(contrast(colors.text, colors.background)).toBeGreaterThanOrEqual(4.5);
@@ -152,6 +144,11 @@ for (const width of [375, 768, 1440]) {
             expect(screen!.height).toBeLessThanOrEqual(900 * .76 + 1);
             expect(Math.abs(player!.width - screen!.width)).toBeLessThanOrEqual(1);
             expect(Math.abs(player!.height - screen!.height)).toBeLessThanOrEqual(1);
+            const nativeRatio = await page.locator('video').evaluate(el => el.width / el.height);
+            expect(Math.abs(screen!.width - screen!.height * nativeRatio)).toBeLessThanOrEqual(2);
+            const device = (await page.locator('.film-device').boundingBox())!;
+            expect(device.width - screen!.width).toBeLessThanOrEqual(16);
+            expect(device.height - screen!.height).toBeLessThanOrEqual(16);
             expect(await page.locator('video').evaluate(el => getComputedStyle(el).objectFit)).toBe('contain');
             expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
           }

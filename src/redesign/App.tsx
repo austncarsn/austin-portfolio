@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { getProjectScreenshots, type Project } from '../data/projects';
-import { ABOUT_PARAGRAPHS, BIO, CONTACT_EMAIL, editorialText as text, hasUnknown, inquiryHref, matchesProjectSearch, orderedProjects, pieces, projectFilters, projects, selectedProjects, type Piece } from './content';
-import { ArrowLeft, ArrowUpRight, Mail, Moon, Search, Sun, X } from 'lucide-react';
-import FallingHotDog from './FallingHotDog';
+import { ABOUT_PARAGRAPHS, BIO, CONTACT_EMAIL, destinations, editorialText as text, hasUnknown, inquiryHref, orderedProjects, pieces, projects, type Piece } from './content';
+import { ArrowLeft, ArrowUpRight, Mail, Moon, Sun } from 'lucide-react';
 import './styles.css';
 import Hero from './Hero';
-import ProjectSlides from './ProjectSlides';
-import VideoLibrary, { VideoPortal } from './VideoLibrary';
+import WorkIndex from './WorkIndex';
+import VideoLibrary from './VideoLibrary';
+import AccentsGallery from './AccentsGallery';
+import PageNavigation from './PageNavigation';
 
 function PageBehavior() {
   const { pathname, hash } = useLocation();
@@ -17,8 +18,8 @@ function PageBehavior() {
     else delete document.documentElement.dataset.exhibit;
     const project = projects.find(item => pathname === `/work/${item.slug}`);
     const piece = pieces.find(item => pathname === `/shop/${item.slug}`);
-    const names: Record<string, string> = { '/films': 'Films', '/work': 'Work', '/shop': 'The Accents', '/about': 'About', '/contact': 'Contact' };
-    document.title = `${project?.title || piece?.name || names[pathname] || 'Design engineer'} | austin carson`;
+    const names: Record<string, string> = { '/films': 'Theater', '/work': 'Work', '/shop': 'The Accents', '/about': 'About', '/contact': 'Contact' };
+    document.title = `${project?.title || piece?.name || names[pathname] || 'Studio'} | austin carson`;
     const description = document.querySelector('meta[name="description"]');
     description?.setAttribute('content', text(pathname === '/films' ? 'AI-generated films, visual experiments, and imagined worlds by austin carson.' : project?.summary || piece?.description || BIO));
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://austincarson.dev${pathname === '/' ? '/' : pathname.replace(/\/$/, '')}`);
@@ -56,7 +57,7 @@ function Header() {
   });
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', pathname === '/films' ? '#000000' : dark ? '#0B0C0E' : '#F7F7F2');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim());
   }, [dark, pathname]);
   useEffect(() => {
     if (explicitTheme) return;
@@ -71,82 +72,25 @@ function Header() {
     setExplicitTheme(true);
     try { localStorage.setItem('portfolio-theme', next ? 'dark' : 'light'); } catch { /* Theme remains usable without storage. */ }
   }
-  return <div className="site-header-wrap"><header ref={header} className="site-header shell">
-    <Link className="brand-icon" to="/" aria-label="austin carson home"><img src="/assets/icons/ac-logo-color-block.svg" alt="" width="40" height="40" /></Link>
+  return <div className="site-header-wrap"><header ref={header} className="site-header">
+    <Link className="brand-icon" to="/" aria-label="austin carson home"><img className="original-cloud" src="/assets/originals/cloud.webp" alt="" /></Link>
     <nav aria-label="Main navigation">
-      <NavLink to="/work">Work</NavLink>
-      <NavLink to="/shop">Shop</NavLink>
-      <NavLink to="/films">Films</NavLink>
-      <NavLink to="/about">About</NavLink>
-      <NavLink to="/contact">Contact</NavLink>
+      {destinations.slice(1).map(page => <NavLink key={page.path} to={page.path}>{page.label}</NavLink>)}
     </nav>
-    {pathname !== '/films' && <button className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${dark ? 'light' : 'dark'} theme`}>{dark ? <Sun className="ui-icon" aria-hidden="true" /> : <Moon className="ui-icon" aria-hidden="true" />}{dark ? 'Light' : 'Dark'}</button>}
+    {pathname !== '/films' && <button className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${dark ? 'light' : 'dark'} theme`}>{dark ? <Sun className="ui-icon" aria-hidden="true" /> : <Moon className="ui-icon" aria-hidden="true" />}<span>{dark ? 'Light' : 'Dark'}</span></button>}
   </header></div>;
 }
 
 function Footer() {
-  const { pathname } = useLocation();
   return <footer className="site-footer shell">
-    <Link to="/" className="wordmark">austin carson</Link>
+    <Link to="/" className="wordmark"><img className="original-tulip" src="/assets/originals/tulip.webp" alt="" />austin carson</Link>
     <nav aria-label="Reference pages">
       <a href="/playbook">Playbook</a>
       <a href="/workbench">Workbench</a>
       <a href="/history">Site history</a>
     </nav>
-    <div className="footer-settings">{pathname === '/' && <FallingHotDog />}<span>2026</span></div>
+    <span>2026</span>
   </footer>;
-}
-
-function SectionHeading({ number, title, detail, id }: { number: string; title: string; detail?: string; id: string }) {
-  return <div className="section-heading">
-    <span className="eyebrow" aria-hidden="true">{number}</span>
-    <h2 id={id}>{title}</h2>
-    {detail && <p>{detail}</p>}
-  </div>;
-}
-
-function WorkSection({ standalone = false }: { standalone?: boolean }) {
-  const searchInput = useRef<HTMLInputElement>(null);
-  const [searchParams, setSearchParams] = useSearchParams();
-  const query = standalone ? searchParams.get('q') || '' : '';
-  const selectedFilter = projectFilters.find(filter => standalone && filter.id === searchParams.get('category')) || projectFilters[0];
-  const filtering = Boolean(query.trim()) || selectedFilter.id !== 'all';
-  const ordered = standalone ? orderedProjects : selectedProjects;
-  const matches = ordered.filter(project => matchesProjectSearch(project, query) && (selectedFilter.id === 'all' || selectedFilter.categories.includes(project.category)));
-  function updateCategory(category: string) {
-    setSearchParams(previous => {
-      const next = new URLSearchParams(previous);
-      if (category === 'all') next.delete('category');
-      else next.set('category', category);
-      return next;
-    }, { replace: true });
-  }
-  function updateQuery(value: string) {
-    setSearchParams(previous => {
-      const next = new URLSearchParams(previous);
-      if (value) next.set('q', value);
-      else next.delete('q');
-      return next;
-    }, { replace: true });
-  }
-  return <section id="work" className={`page-section ${standalone ? 'standalone-work' : 'home-work'}`} aria-labelledby="work-heading" tabIndex={-1}>
-    {standalone ? <div className="page-intro"><p className="eyebrow">Portfolio / {projects.length} projects</p><h1 id="work-heading">Work</h1><p className="lead">Interfaces, prompts, and visual systems.</p></div>
-      : <SectionHeading number="01" title="Selected work" detail="Open a case. Explore the interface." id="work-heading" />}
-    {standalone && <form className="work-search" role="search" onSubmit={event => event.preventDefault()}>
-      <label htmlFor="project-query">Find a project</label>
-      <div className="search-field"><Search className="ui-icon search-icon" aria-hidden="true" /><input ref={searchInput} id="project-query" type="search" value={query} onChange={event => updateQuery(event.target.value)} placeholder="Search projects, disciplines, or tools" aria-describedby="project-results" />{query && <button type="button" onClick={() => { updateQuery(''); searchInput.current?.focus(); }}><X className="ui-icon" aria-hidden="true" />Clear search</button>}</div>
-      <p id="project-results" role="status">{filtering ? `${matches.length} ${matches.length === 1 ? 'project' : 'projects'} found` : `${projects.length} projects. Select a slide to open a project.`}</p>
-    </form>}
-    {standalone && <div className="project-filters" role="group" aria-label="Filter projects">{projectFilters.map(filter => <button key={filter.id} type="button" aria-pressed={selectedFilter.id === filter.id} onClick={() => updateCategory(filter.id)}>{filter.label}</button>)}</div>}
-    <section className="project-index" id="project-index" aria-labelledby="project-index-title" tabIndex={-1}>
-      {standalone ? <div className="index-heading">
-        <div><h2 className="list-heading" id="project-index-title">{filtering ? 'Filtered projects' : 'Project index'}</h2><p className="index-instruction">Open a case to explore the interface and project notes.</p></div>
-        <p className="index-count">{matches.length} {matches.length === 1 ? 'project' : 'projects'}</p>
-      </div> : <h3 id="project-index-title" className="visually-hidden">Three selected projects</h3>}
-      {filtering && !matches.length ? <div className="search-empty"><p>No projects match these filters. Try a different category or search term.</p><button type="button" onClick={() => { setSearchParams({}, { replace: true }); searchInput.current?.focus(); }}>Reset filters</button></div> : <ProjectSlides key={`${query}:${selectedFilter.id}`} items={matches} standalone={standalone} />}
-    </section>
-    {!standalone && <Link className="text-link index-link" to="/work">View all {projects.length} projects <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>}
-  </section>;
 }
 
 function PieceImage({ piece, eager = false }: { piece: Piece; eager?: boolean }) {
@@ -156,44 +100,40 @@ function PieceImage({ piece, eager = false }: { piece: Piece; eager?: boolean })
   </div>;
 }
 
-function ShopSection({ standalone = false }: { standalone?: boolean }) {
-  return <section id="shop" className="page-section" aria-labelledby="shop-heading" tabIndex={-1}>
-    {standalone ? <div className="page-intro"><p className="eyebrow">The studio collection</p><h1 id="shop-heading">The Accents</h1><p className="lead">Portraits, florals, and ornamental studies.</p><p>Studio mockups. Inquiries by email.</p></div>
-      : <SectionHeading number="03" title="The Accents" detail="Studio mockups. Inquiries by email." id="shop-heading" />}
-    {standalone && <h2 className="visually-hidden">Collection</h2>}
-    <div className="shop-grid">{pieces.map(piece => <article className="piece-card" key={piece.slug}>
-      <Link to={`/shop/${piece.slug}`} className="image-link" tabIndex={-1} aria-hidden="true"><PieceImage piece={piece} /></Link>
-      <div className="piece-meta"><h3><Link to={`/shop/${piece.slug}`}>{piece.name}</Link></h3><span>{piece.category}</span></div>
-      <p className="finish">{piece.finish}</p>
-      <a className="text-link" href={inquiryHref(piece.name)}><Mail className="ui-icon" aria-hidden="true" />Inquire about {piece.name}</a>
-    </article>)}</div>
+function ShopSection() {
+  return <section id="shop" className="page-section accents-page" aria-labelledby="shop-heading">
+    <AccentsGallery>{pieces.map(piece => <article className="piece-card" key={piece.slug}>
+      <Link className="accent-piece" to={`/shop/${piece.slug}`} aria-labelledby={`accent-${piece.slug}`}>
+        <PieceImage piece={piece} />
+        <div className="accent-caption"><div><h2 id={`accent-${piece.slug}`}>{piece.name}</h2><p className="finish">{piece.finish}</p></div><ArrowUpRight className="ui-icon" aria-hidden="true" /></div>
+      </Link>
+      <a className="text-link" href={inquiryHref(piece.name)} aria-label={`Inquire about ${piece.name}`}><Mail className="ui-icon" aria-hidden="true" />Inquire</a>
+    </article>)}</AccentsGallery>
   </section>;
 }
 
-function AboutSection({ standalone = false }: { standalone?: boolean }) {
-  return <section id="about" className="page-section about-section" aria-labelledby="about-heading" tabIndex={-1}>
-    {standalone ? <div className="page-intro"><p className="eyebrow">austin carson</p><h1 id="about-heading">About</h1></div>
-      : <SectionHeading number="04" title="About" id="about-heading" />}
-    <div className={`about-copy ${standalone ? 'about-biography' : ''}`}>
-      {standalone ? ABOUT_PARAGRAPHS.map(paragraph => <p key={paragraph}>{paragraph}</p>) : <p>{BIO}</p>}
-      <Link className="text-link" to={standalone ? '/work' : '/about'}>{standalone ? 'Explore the work' : 'More about austin'} <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>
+function AboutSection() {
+  return <section id="about" className="page-section about-section" aria-labelledby="about-heading">
+    <header className="page-intro"><h1 className="projected-title" id="about-heading">ABOUT</h1></header>
+    <div className="about-copy about-biography">
+      <img className="original-gazpacho" src="/assets/originals/gazpacho.webp" alt="" />
+      {ABOUT_PARAGRAPHS.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+      <Link className="text-link" to="/work">Explore the work <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>
     </div>
   </section>;
 }
 
-function ContactSection({ standalone = false }: { standalone?: boolean }) {
-  return <section id="contact" className="page-section contact-section" aria-labelledby="contact-heading" tabIndex={-1}>
-    {standalone ? <div className="page-intro"><p className="eyebrow">Get in touch</p><h1 id="contact-heading">Contact</h1></div>
-      : <SectionHeading number="05" title="Contact" id="contact-heading" />}
-    <p className="contact-label">Start a conversation</p><a className="contact-email" href={`mailto:${CONTACT_EMAIL}`}><Mail className="ui-icon" aria-hidden="true" /><span>{CONTACT_EMAIL}</span></a>
+function ContactSection() {
+  return <section id="contact" className="page-section contact-section" aria-labelledby="contact-heading">
+    <header className="page-intro"><h1 className="projected-title" id="contact-heading">CONTACT</h1></header>
+    <a className="contact-email" href={`mailto:${CONTACT_EMAIL}`}><Mail className="ui-icon" aria-hidden="true" /><span>{CONTACT_EMAIL}</span></a>
   </section>;
 }
 
 function Home() {
-  return <>
-    <Hero />
-    <WorkSection /><VideoPortal /><ShopSection /><AboutSection /><ContactSection />
-  </>;
+  const { hash, search } = useLocation();
+  const page = destinations.slice(1).find(item => item.path.slice(1) === hash.slice(1));
+  return page ? <Navigate replace to={page.path + search} /> : <Hero />;
 }
 
 function TextSection({ heading, copy }: { heading: string; copy?: string }) {
@@ -235,9 +175,11 @@ function ProjectPage() {
       <p className="eyebrow">{project.category}{!project.date.startsWith('Documented') && ` / ${project.date}`}</p>
       <h1>{project.title}</h1><p className="lead">{text(project.summary)}</p>
       <p className="case-type">{project.type || project.category}{project.status && ` / ${project.status === 'In Progress' ? 'In progress' : project.status}`}</p>
+      {project.purchaseUrl && <a className="text-link" href={project.purchaseUrl} target="_blank" rel="noopener noreferrer">Buy Talivo on Gumroad <ArrowUpRight className="ui-icon" aria-hidden="true" /></a>}
       {outbound && <a className="text-link" href={outbound} target="_blank" rel="noopener noreferrer">Open project <span className="visually-hidden">in a new tab</span><ArrowUpRight className="ui-icon" aria-hidden="true" /></a>}
       {project.slug === 'signal-arcade' && <a className="text-link" href="/work/signal-arcade?view=archive">Open the interactive study <ArrowUpRight className="ui-icon" aria-hidden="true" /></a>}
     </header>
+    {project.slug === 'talivo' && <figure className="type-study"><p className="type-study-display">Aa Gg Rr</p><p className="type-study-text">Tall stems, small commas, quiet curves.</p><figcaption>Portfolio specimen set in Talivo Display and Talivo Text, version 0.10.3.</figcaption></figure>}
     {images[0] && <figure className={`case-hero ${project.screenshotLayouts?.[0] === 'portrait' ? 'portrait' : ''}`}><img src={images[0]} alt={project.screenshotAlt || `${project.title} interface`} /><figcaption>{text(project.screenshotCaptions?.[0] || `${project.title}. Project image from the portfolio archive.`)}</figcaption></figure>}
     <div className="case-body">
       <aside className="case-facts" aria-label="Project details"><dl>
@@ -288,16 +230,16 @@ function NotFound() {
 
 export default function App() {
   return <BrowserRouter><PageBehavior /><a href="#main-content" className="skip-link">Skip to content</a><Header />
-    <main id="main-content" className="shell" tabIndex={-1}><Routes>
+    <PageNavigation><Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/work" element={<WorkSection standalone />} />
+      <Route path="/work" element={<WorkIndex />} />
       <Route path="/work/:projectId" element={<ProjectPage />} />
       <Route path="/films" element={<VideoLibrary />} />
-      <Route path="/shop" element={<ShopSection standalone />} />
+      <Route path="/shop" element={<ShopSection />} />
       <Route path="/shop/:slug" element={<PiecePage />} />
-      <Route path="/about" element={<AboutSection standalone />} />
-      <Route path="/contact" element={<ContactSection standalone />} />
+      <Route path="/about" element={<AboutSection />} />
+      <Route path="/contact" element={<ContactSection />} />
       <Route path="*" element={<NotFound />} />
-    </Routes></main><Footer />
+    </Routes></PageNavigation><Footer />
   </BrowserRouter>;
 }

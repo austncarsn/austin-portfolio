@@ -115,6 +115,6 @@ VectorStudio does not currently support embedding.
 Remote embedding policies and behavior may change.
 Final film curation and publication rights remain pending review.
 Source prompts and exact model versions remain [unknown].
-Spoken-audio transcription and caption review remain [incomplete].
+Cosmic stardust, Celestial ram, and Amethyst orbit now have English WebVTT tracks. Draft cues were based on analysis of the decoded audio, including sound classification and speech recognition. The remaining three exports have no audio stream and are identified as silent in the player. A human listening review of the cues remains open.
 Native Safari, physical-device, and assistive-technology checks remain [incomplete].
 Production publication remains pending review.

@@ -1,0 +1,77 @@
+@layer portfolio-components {
+  .studio-mark {
+    display: inline-block;
+    flex: none;
+    vertical-align: middle;
+  }
+  .studio-mark::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: currentColor;
+    mask: var(--art) center / contain no-repeat;
+  }
+  .studio-mark--counterform {
+    --art: url('/assets/studio-marks/counterform.svg');
+    width: 40px;
+    height: 40px;
+    color: var(--accent);
+  }
+  .studio-mark--serial-section {
+    --art: url('/assets/studio-marks/serial-section.svg');
+    width: 1.14em;
+    height: .72em;
+    color: var(--studio-ink);
+  }
+  .collection-imprint {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .studio-mark--selvedge {
+    --art: url('/assets/studio-marks/selvedge.svg');
+    width: 52px;
+    height: 33px;
+    padding: 5px 7px;
+    border-inline: 1px dashed #4b7278;
+    background: #c5dee1;
+    color: #204449;
+  }
+  .about-copy {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: clamp(13px, 1.5vw, 23px);
+    align-items: start;
+    justify-items: start;
+  }
+  .about-copy > :is(p, a) { grid-column: 2; }
+  .studio-mark--intaglio {
+    --art: url('/assets/studio-marks/intaglio.svg');
+    grid-area: 1 / 1;
+    width: clamp(65px, 6.5vw, 100px);
+    aspect-ratio: 5 / 6;
+    margin-top: .25rem;
+    color: var(--studio-ink);
+  }
+  :root[data-theme="dark"] .studio-mark--selvedge { border-color: #77727B; background: #383639; color: #E5E0DD; }
+  .site-footer .wordmark {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: .75rem;
+  }
+  .studio-mark--gazpacho {
+    --art: url('/assets/studio-marks/gazpacho.svg');
+    width: 42px;
+    height: 46px;
+    color: var(--accent);
+  }
+  .studio-mark--gazpacho::before { background: var(--art) center / contain no-repeat; mask: none; }
+  @media (max-width: 640px) {
+    .about-biography > p:not(:first-of-type), .about-biography > a { grid-column: 1 / -1; }
+  }
+  @media (forced-colors: active) {
+    .studio-mark::before { forced-color-adjust: none; background: CanvasText; }
+  }
+}

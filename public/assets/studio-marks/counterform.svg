@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 38 448 448" width="64" height="64" role="img" aria-labelledby="title">
+  <title id="title">Austin Carson | Counterform</title>
+  <desc>AC monogram with a shared upright and open C.</desc>
+  <style>@media (prefers-color-scheme: dark) { .monogram { fill: #ffa58f; } }</style>
+  <g class="monogram" fill="#ad382a" fill-rule="evenodd">
+  <path d="M 42 388 L 207 100 L 294 100 L 293.5 178.5
+C 317 164 342 155.5 369 155.5 C 407 155.5 440 171 464.5 197
+L 423 251 C 408 230 392 222.5 366.5 222.5
+C 326.5 222.5 289 263.5 289 302.5 C 289 335 308.5 356 337 356
+C 361.5 356 384 341.5 401 322 L 440.5 371.5
+C 413 404 376 423.5 332 423.5 C 270 423.5 222.5 377.5 221 319 L 151.5 319
+L 118 388 Z M 166 269 L 241 269 L 241 143 Z"/>
+  </g>
+</svg>

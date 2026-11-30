@@ -1,8 +1,40 @@
 @layer portfolio-components {
-  .gazpacho-journey { flex: 0 0 116px; width: 116px; margin: 0; background: none; }
-  .gazpacho-stage { width: 96px; height: 104px; margin-inline: auto; }
-  .gazpacho-sprite { width: 96px; height: 104px; background-repeat: no-repeat; background-size: 768px 1144px; }
-  .journey-caption { display: flex; justify-content: center; align-items: center; gap: 4px; max-width: none; min-height: 44px; margin: 4px 0 0; font-size: var(--type-label); color: var(--muted); }
-  .journey-caption button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--muted); }
-  .journey-caption button:hover { color: var(--ink); }
+  .gazpacho-journey {
+    position: absolute;
+    left: 33%;
+    bottom: 44.7%;
+    width: 26%;
+    aspect-ratio: 192 / 208;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .gazpacho-sprite, .gazpacho-sprite::after {
+    background: url('/assets/shelf/gazpacho-rest.webp') left center / 200% 100% no-repeat;
+  }
+  .gazpacho-sprite { width: 100%; height: 100%; transform-origin: 50% 96%; }
+  /* The second atlas cell supplies the original closed eyes, on the same resting pose. */
+  .gazpacho-sprite::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-position: right center;
+    clip-path: ellipse(16% 5.5% at 50% 26%);
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .gazpacho-journey[data-settled="false"] .gazpacho-sprite { animation: gazpacho-settle 2.8s ease-in-out both paused; }
+    .gazpacho-journey[data-settled="false"] .gazpacho-sprite::after { animation: gazpacho-blink 2.8s ease-in-out both paused; }
+    .gazpacho-journey[data-running="true"] .gazpacho-sprite,
+    .gazpacho-journey[data-running="true"] .gazpacho-sprite::after { animation-play-state: running; }
+  }
+  @keyframes gazpacho-settle {
+    0%, 100% { transform: rotate(0) scaleY(1); }
+    24% { transform: rotate(-1deg) scaleY(1.012); }
+    54% { transform: rotate(2deg) scaleY(.986); }
+    78% { transform: rotate(-.5deg) scaleY(1.006); }
+  }
+  @keyframes gazpacho-blink {
+    0%, 29%, 39%, 70%, 81%, 100% { opacity: 0; }
+    33%, 35%, 75%, 77% { opacity: 1; }
+  }
 }
