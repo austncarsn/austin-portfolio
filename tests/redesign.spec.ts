@@ -96,10 +96,10 @@ test('homepage features three projects and links to the complete project index',
   await expect(page.locator('.slide-title')).toHaveText(['VectorStudio', 'PromptVault', 'Montana Civic Data']);
   await expect(page.getByRole('link', { name: 'View all 23 projects', exact: true })).toHaveAttribute('href', '/work');
   await expect(page.locator('.piece-card')).toHaveCount(8);
-  await expect(page.locator('.section-heading h2')).toHaveText(['SELECTED WORK', 'FILMS', 'THE ACCENTS', 'ABOUT', 'CONTACT']);
+  await expect(page.locator('.section-heading h2')).toHaveText(['SELECTED WORK', 'FILMS', 'THE ACCENTS', 'STUDIO MARKS', 'ABOUT', 'CONTACT']);
   await expect(page.locator('.section-heading .eyebrow')).toHaveCount(0);
   await expect(page.locator('.piece-card a[href="/shop/obsidian-profile"] img')).toHaveAttribute('src', '/storefront/tulip-relief.webp');
-  expect(await page.locator('main > section').evaluateAll(elements => elements.map(el => el.id))).toEqual(['', 'work', 'films', 'shop', 'about', 'contact']);
+  expect(await page.locator('main > section').evaluateAll(elements => elements.map(el => el.id))).toEqual(['', 'work', 'films', 'shop', 'studio-marks', 'about', 'contact']);
   expect(await page.locator('link[rel="stylesheet"], style').evaluateAll(elements => elements.map(el => el.getAttribute('href') || el.getAttribute('data-vite-dev-id') || '').join(' '))).not.toContain('globals.css');
   await expect(page.locator('body')).not.toContainText('72%');
   await page.getByRole('link', { name: 'View all 23 projects', exact: true }).click();
@@ -513,3 +513,20 @@ for (const route of ['/history', '/playbook', '/workbench', '/work/signal-arcade
     await expect(page.locator('main.app-shell')).toHaveCount(0);
   });
 }
+
+test('studio marks are reachable from both collections and load all five SVGs', async ({ page }) => {
+  for (const route of ['/#shop', '/shop']) {
+    await page.goto(route);
+    await page.getByRole('link', { name: 'Studio marks', exact: true }).click();
+    const gallery = page.getByRole('region', { name: 'STUDIO MARKS', exact: true });
+    await expect(gallery).toBeInViewport();
+    await expect(gallery).toBeFocused();
+    await expect(gallery.getByRole('heading', { level: 3 })).toHaveText([
+      'Intaglio', 'Counterform', 'Gazpacho', 'Serial Section', 'Selvedge',
+    ]);
+    for (const image of await gallery.getByRole('img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBe(512);
+    }
+  }
+});

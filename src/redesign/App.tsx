@@ -10,6 +10,7 @@ import ProjectSlides from './ProjectSlides';
 import VideoLibrary, { VideoPortal } from './VideoLibrary';
 import AccentsGallery from './AccentsGallery';
 import SectionHeading from './SectionHeading';
+import StudioMarks from './StudioMarks';
 
 function PageBehavior() {
   const { pathname, hash } = useLocation();
@@ -161,10 +162,13 @@ function ShopSection({ standalone = false }: { standalone?: boolean }) {
         <div className="accent-caption"><div><h3 id={`accent-${piece.slug}`}>{piece.name}</h3><p className="finish">{piece.finish}</p></div><ArrowUpRight className="ui-icon" aria-hidden="true" /></div>
       </Link>
     </article>)}</AccentsGallery>
-    <Link className="text-link index-link" to="/shop">View the collection <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>
+    <div className="collection-links">
+      <Link className="text-link index-link" to="/shop">View the collection <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>
+      <Link className="text-link index-link" to="/#studio-marks">Studio marks</Link>
+    </div>
   </section>;
   return <section id="shop" className="page-section" aria-labelledby="shop-heading" tabIndex={-1}>
-    <div className="page-intro"><p className="eyebrow">The studio collection</p><h1 id="shop-heading">The Accents</h1><p className="lead">Portraits, florals, and ornamental studies.</p><p>Studio mockups. Inquiries by email.</p></div>
+    <div className="page-intro"><p className="eyebrow">The studio collection</p><h1 id="shop-heading">The Accents</h1><p className="lead">Portraits, florals, and ornamental studies.</p><p>Studio mockups. Inquiries by email.</p><Link className="text-link" to="/shop#studio-marks">Studio marks</Link></div>
     <h2 className="visually-hidden">Collection</h2>
     <div className="shop-grid">{pieces.map(piece => <article className="piece-card" key={piece.slug}>
       <Link to={`/shop/${piece.slug}`} className="image-link" tabIndex={-1} aria-hidden="true"><PieceImage piece={piece} /></Link>
@@ -197,7 +201,7 @@ function ContactSection({ standalone = false }: { standalone?: boolean }) {
 function Home() {
   return <>
     <Hero />
-    <WorkSection /><VideoPortal /><ShopSection /><AboutSection /><ContactSection />
+    <WorkSection /><VideoPortal /><ShopSection /><StudioMarks /><AboutSection /><ContactSection />
   </>;
 }
 
@@ -298,7 +302,7 @@ export default function App() {
       <Route path="/work" element={<WorkSection standalone />} />
       <Route path="/work/:projectId" element={<ProjectPage />} />
       <Route path="/films" element={<VideoLibrary />} />
-      <Route path="/shop" element={<ShopSection standalone />} />
+      <Route path="/shop" element={<><ShopSection standalone /><StudioMarks /></>} />
       <Route path="/shop/:slug" element={<PiecePage />} />
       <Route path="/about" element={<AboutSection standalone />} />
       <Route path="/contact" element={<ContactSection standalone />} />

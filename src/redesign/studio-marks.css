@@ -1,0 +1,49 @@
+@layer portfolio-components {
+  .marks-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+    gap: clamp(4px, .6vw, 9px);
+  }
+  .mark-plate {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-width: 0;
+    padding: clamp(14px, 1.8vw, 30px);
+    color: #171916;
+  }
+  .mark-plate img {
+    place-self: center;
+    width: 84%;
+    max-height: clamp(145px, 13.5vw, 230px);
+    object-fit: contain;
+  }
+  .mark-plate figcaption { padding-top: .75rem; }
+  .mark-plate h3 { font-size: var(--type-item); line-height: 1.12; }
+  .mark-plate figcaption p {
+    margin-top: .3rem;
+    font-size: var(--type-control);
+    line-height: 1.35;
+  }
+  .mark-intaglio { grid-row: span 2; background: #b8df8b; }
+  .mark-intaglio img { width: 94%; max-height: none; }
+  .mark-intaglio h3 { font-size: clamp(2rem, 3.2vw, 3.3rem); }
+  .mark-counterform { background: #eaece5; }
+  .mark-gazpacho { background: #ff513b; }
+  .mark-serial-section { background: #f9ed91; }
+  .mark-selvedge { background: #a4d4ef; }
+  .collection-links { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+}
+@layer responsive {
+  @media (max-width: 700px) {
+    .marks-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mark-intaglio { grid-column: 1 / -1; grid-row: auto; }
+    .mark-intaglio img { width: min(64%, 265px); }
+    .mark-plate:not(.mark-intaglio) img { width: min(100%, 175px); }
+    .mark-plate figcaption p { font-size: var(--type-label); }
+  }
+  @media (max-width: 359px) {
+    .mark-plate { padding: 12px; }
+    .mark-plate h3 { font-size: 1.25rem; }
+    .mark-intaglio h3 { font-size: 2rem; }
+  }
+}

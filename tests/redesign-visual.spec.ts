@@ -101,7 +101,7 @@ for (const width of [375, 768, 1440]) {
       const menuInk = await menu.getByRole('link').first().evaluate(el => getComputedStyle(el).color);
       expect(contrast(menuInk, cloudFill)).toBeGreaterThanOrEqual(4.5);
       const signs = page.locator('.section-heading h2');
-      await expect(signs).toHaveCount(5);
+      await expect(signs).toHaveCount(6);
       const signColors = await signs.evaluateAll(items => items.map(el => ({
         face: getComputedStyle(el).backgroundColor, ink: getComputedStyle(el).color,
         border: getComputedStyle(el, '::after').borderTopWidth,
