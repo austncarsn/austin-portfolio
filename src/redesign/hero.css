@@ -17,7 +17,7 @@
   .shelf-crystal { width: 23%; left: 50%; bottom: 77.4%; }
   .shelf-candle { width: 7%; left: 67%; bottom: 45.35%; }
   .shelf-bear { width: 23.5%; left: 50%; bottom: 13.52%; }
-  .hero-work-link { min-height: 44px; }
+  .home-intro .hero-work-link { min-height: 48px; }
 }
 @layer responsive {
   @media (max-width: 640px) {
