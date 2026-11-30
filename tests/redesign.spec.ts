@@ -180,7 +180,12 @@ test('Accents gallery scrolls by button and keyboard and links to the full catal
   await expect.poll(scrollLeft).toBeGreaterThan(40);
   await page.keyboard.press('End');
   await expect(next).toBeDisabled();
-  await expect(gallery.getByRole('link', { name: 'Daisy pin' })).toBeInViewport({ ratio: .95 });
+  const lastPiece = gallery.getByRole('link', { name: 'Daisy pin' });
+  await expect(lastPiece).toBeInViewport();
+  const railBounds = (await gallery.boundingBox())!;
+  const lastBounds = (await lastPiece.boundingBox())!;
+  expect(lastBounds.x).toBeGreaterThanOrEqual(railBounds.x - 1);
+  expect(lastBounds.x + lastBounds.width).toBeLessThanOrEqual(railBounds.x + railBounds.width + 1);
   await page.keyboard.press('Home');
   await expect(previous).toBeDisabled();
   await expect(gallery).toBeFocused();
