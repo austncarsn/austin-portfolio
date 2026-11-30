@@ -1,8 +1,23 @@
 @layer portfolio-components {
-  .gazpacho-journey { flex: 0 0 116px; width: 116px; margin: 0; background: none; }
-  .gazpacho-stage { width: 96px; height: 104px; margin-inline: auto; }
-  .gazpacho-sprite { width: 96px; height: 104px; background-repeat: no-repeat; background-size: 768px 1144px; }
-  .journey-caption { display: flex; justify-content: center; align-items: center; gap: 4px; max-width: none; min-height: 44px; margin: 4px 0 0; font-size: var(--type-label); color: var(--muted); }
-  .journey-caption button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--muted); }
+  .gazpacho-journey {
+    --pet-scale: .625;
+    --pet-height: 65px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, calc(2px - var(--pet-height)));
+    width: max-content;
+    margin: 0;
+  }
+  /* The decoded frame has a small transparent margin below the feet. */
+  .gazpacho-stage { display: flex; justify-content: center; align-items: flex-end; width: 96px; height: var(--pet-height); margin-inline: auto; }
+  .gazpacho-sprite { flex: none; width: 96px; height: 104px; background-repeat: no-repeat; background-size: 768px 1144px; transform: scale(var(--pet-scale)); transform-origin: center bottom; }
+  .journey-caption { display: flex; justify-content: center; align-items: center; gap: 2px; min-height: 44px; max-width: none; margin: 0; color: var(--muted); font-size: var(--type-label); }
+  .journey-caption button { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--muted); }
   .journey-caption button:hover { color: var(--ink); }
+}
+@layer responsive {
+  @media (max-width: 640px) {
+    .gazpacho-journey { --pet-scale: .46; --pet-height: 47.84px; }
+  }
 }

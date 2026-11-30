@@ -58,41 +58,17 @@ test('hot dog pause, hidden tabs, and reduced motion remain respected', async ({
   await expect(page.locator('.hotdog-sky')).toHaveCount(0);
 });
 
-test('hero haze rises slowly while text stays still and motion pauses accessibly', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
+test('the static hero has no atmospheric layers or controls in either motion preference', async ({ page }) => {
   await page.goto('/');
   const hero = page.locator('.home-intro');
-  const copy = page.locator('.hero-copy');
-  await expect(hero).toHaveAttribute('data-running', 'true');
-  await expect(page.locator('.hero-mist span').first()).toHaveCSS('animation-play-state', 'running');
-  await expect(page.locator('.hero-mist span')).toHaveCount(3);
-  await expect(copy).toHaveCSS('transform', 'none');
-  await page.evaluate(() => window.scrollTo(0, 220));
-  await expect(copy).toHaveCSS('transform', 'none');
-  await page.getByRole('button', { name: 'Pause atmosphere', exact: true }).click();
-  await expect(hero).toHaveAttribute('data-running', 'false');
-  await expect(page.locator('.hero-mist span').first()).toHaveCSS('animation-play-state', 'paused');
-  const rise = await page.locator('.hero-mist span').first().evaluate(element => {
-    const animation = element.getAnimations()[0];
-    const duration = Number(animation.effect!.getTiming().duration);
-    animation.currentTime = duration * .2;
-    const lower = new DOMMatrix(getComputedStyle(element).transform).m42;
-    animation.currentTime = duration * .7;
-    const upper = new DOMMatrix(getComputedStyle(element).transform).m42;
-    return { lower, upper, duration };
-  });
-  expect(rise.duration).toBeGreaterThanOrEqual(50000);
-  expect(rise.upper).toBeLessThan(rise.lower - 100);
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(copy).toHaveCSS('transform', 'none');
-  await page.getByRole('button', { name: 'Resume atmosphere', exact: true }).click();
-  await page.locator('#contact').scrollIntoViewIfNeeded();
-  await expect(hero).toHaveAttribute('data-running', 'false');
-  await hero.scrollIntoViewIfNeeded();
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(copy).toHaveCSS('transform', 'none');
-  await expect(page.locator('.hero-mist span').first()).toHaveCSS('animation-name', 'none');
-  await expect(page.getByRole('button', { name: /atmosphere/ })).toHaveCount(0);
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    await page.emulateMedia({ reducedMotion });
+    await expect(hero.getByRole('heading', { name: 'austin carson' })).toBeVisible();
+    await expect(hero.locator('.hero-mist')).toHaveCount(0);
+    await expect(hero.getByRole('button', { name: /atmosphere/i })).toHaveCount(0);
+    await expect(hero.locator('.hero-shelves .gazpacho-journey')).toHaveCount(1);
+    await expect(hero.getByRole('link', { name: 'Explore the work' })).toHaveAttribute('href', '/#work');
+  }
 });
 
 test('sentence case and lowercase identity preserve project names and fonts', async ({ page }) => {
@@ -105,7 +81,7 @@ test('sentence case and lowercase identity preserve project names and fonts', as
   }
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator('.intro-bottom')).toContainText('Design engineer working with');
+  await expect(page.locator('.hero-role')).toContainText('Design engineer working with');
   await expect(page.getByRole('button', { name: 'VectorStudio', exact: true })).toBeVisible();
   await expect(page.locator('.eyebrow').first()).toHaveText('INDEPENDENT PORTFOLIO & STUDIO');
   const fonts = await page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.name).filter(name => name.endsWith('.woff2')));
@@ -478,7 +454,7 @@ test('film library supports entry, filters, selection links, and theme restorati
   await expect(page.locator('#film-title')).toHaveText('Ethereal flames');
   await page.getByRole('link', { name: 'Return to the portfolio', exact: true }).click();
   await expect(page.locator('html')).not.toHaveAttribute('data-exhibit', 'films');
-  expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(247, 247, 242)');
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(246, 248, 245)');
 });
 
 test('every film plays on request with the correct caption track or silent label', async ({ page }) => {

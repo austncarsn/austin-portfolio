@@ -57,7 +57,7 @@ for (const width of [375, 768, 1440]) {
       expect(new Set(cards.map(card => Math.round(card.y))).size).toBe(1);
       const rightEdge = galleryBounds.x + galleryBounds.width;
       expect(cards.some(card => card.x < rightEdge - 8 && card.right > rightEdge + 8)).toBe(true);
-      expect(metrics.background).toBe(colorScheme === 'dark' ? 'rgb(11, 12, 14)' : 'rgb(247, 247, 242)');
+      expect(metrics.background).toBe(colorScheme === 'dark' ? 'rgb(25, 26, 24)' : 'rgb(246, 248, 245)');
       expect(metrics.heroSize).toBeGreaterThan(metrics.sectionSize);
       expect(metrics.sectionSize).toBeGreaterThan(metrics.projectSize);
       expect(metrics.projectSize).toBeGreaterThan(metrics.bodySize);
@@ -79,29 +79,38 @@ for (const width of [375, 768, 1440]) {
         });
         expect(clipped).toBe(false);
       }
-      const heroCopy = await page.locator('.hero-copy').boundingBox();
-      const shelf = await page.getByRole('img', { name: "Three-tier white powder-coated shelves with thin red front edges" }).boundingBox();
-      expect(heroCopy).not.toBeNull();
-      expect(shelf).not.toBeNull();
-      const workLink = (await page.locator('.hero-shelf-column').getByRole('link', { name: 'Explore the work' }).boundingBox())!;
-      expect(workLink.y).toBeGreaterThanOrEqual(shelf!.y + shelf!.height + 16);
-      expect(Math.abs(workLink.x + workLink.width / 2 - (shelf!.x + shelf!.width / 2))).toBeLessThan(1);
+      const hero = page.locator('.home-intro');
+      const identity = (await hero.locator('.hero-identity').boundingBox())!;
+      const role = (await hero.locator('.hero-role').boundingBox())!;
+      const shelf = (await hero.getByRole('img', { name: /three-tier/i }).boundingBox())!;
+      const sprite = (await hero.locator('.gazpacho-sprite').boundingBox())!;
+      const workLink = (await hero.getByRole('link', { name: 'Explore the work' }).boundingBox())!;
+      expect(Math.abs(sprite.x + sprite.width / 2 - shelf.x - shelf.width / 2)).toBeLessThan(2);
+      expect(Math.abs(sprite.y + sprite.height - shelf.y - shelf.height / 2)).toBeLessThan(4);
+      expect(workLink.y).toBeGreaterThanOrEqual(shelf.y + shelf.height);
       expect(workLink.height).toBeGreaterThanOrEqual(44);
-      if (width >= 768) {
-        expect(shelf!.x).toBeGreaterThanOrEqual(heroCopy!.x + heroCopy!.width);
-        expect(shelf!.y).toBeLessThan(heroCopy!.y + heroCopy!.height);
-        expect(shelf!.y + shelf!.height).toBeGreaterThan(heroCopy!.y);
-      } else {
-        expect(shelf!.y).toBeGreaterThanOrEqual(heroCopy!.y + heroCopy!.height);
-        expect(Math.abs(heroCopy!.x + heroCopy!.width / 2 - width / 2)).toBeLessThan(1);
+      expect(role.y).toBeGreaterThanOrEqual(identity.y + identity.height - 1);
+      expect(shelf.x).toBeGreaterThanOrEqual(role.x + role.width);
+      if (width === 375) expect(shelf.y).toBeGreaterThanOrEqual(identity.y + identity.height);
+      expect((await hero.boundingBox())!.height).toBeLessThan(450);
+      const menu = page.getByRole('navigation', { name: 'Main navigation' });
+      await expect(menu.getByRole('link')).toHaveCount(5);
+      const cloud = page.locator('.menu-cloud');
+      await expect(cloud).toHaveAttribute('aria-hidden', 'true');
+      const cloudFill = await cloud.evaluate(el => getComputedStyle(el).fill);
+      const menuInk = await menu.getByRole('link').first().evaluate(el => getComputedStyle(el).color);
+      expect(contrast(menuInk, cloudFill)).toBeGreaterThanOrEqual(4.5);
+      const signs = page.locator('.section-heading h2');
+      await expect(signs).toHaveCount(5);
+      const signColors = await signs.evaluateAll(items => items.map(el => ({
+        face: getComputedStyle(el).backgroundColor, ink: getComputedStyle(el).color,
+        border: getComputedStyle(el, '::after').borderTopWidth,
+      })));
+      for (const sign of signColors) {
+        expect(sign.face).toBe(colorScheme === 'dark' ? 'rgb(41, 89, 63)' : 'rgb(32, 99, 65)');
+        expect(sign.border).toBe('1px');
+        expect(contrast(sign.ink, sign.face)).toBeGreaterThanOrEqual(4.5);
       }
-      await expect(page.locator('.hero-copy')).toHaveCSS('text-align', 'center');
-      const pet = (await page.locator('.gazpacho-journey').boundingBox())!;
-      const label = (await page.locator('.hero-eyebrow').boundingBox())!;
-      expect(pet.y + pet.height).toBeLessThanOrEqual(label.y);
-      expect(Math.abs(pet.x + pet.width / 2 - (heroCopy!.x + heroCopy!.width / 2))).toBeLessThan(1);
-      await expect(page.locator('.hero-eyebrow')).toHaveText('INDEPENDENT PORTFOLIO & STUDIO');
-      if (width === 375) expect((await page.locator('#work').boundingBox())!.y).toBeLessThan(1050);
       const brand = page.getByRole('link', { name: 'austin carson home', exact: true });
       await expect(brand.locator('img')).toHaveAttribute('src', '/assets/icons/ac-studio-mark.svg');
       await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/assets/icons/ac-studio-mark.svg');

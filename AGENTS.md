@@ -61,8 +61,8 @@ The preview branch runs `tests/redesign.spec.ts` with `npm test` and responsive 
 
 ## Design System Rules
 
-- Light theme background: `#F7F7F2`.
-- Dark theme background: `#0B0C0E`.
+- Light theme uses powder white `#F6F8F5` with a powder-blue cloud menu.
+- Dark theme uses warm charcoal `#191A18` with a sage cloud menu. Avoid navy in both themes.
 - Keep the initial HTML background and browser theme color aligned with the selected theme.
 - Use the shared typography scale. Main reading text is 18px, controls are 16px, and labels are at least 14px at the default root size.
 - Use near black text on light theme.
@@ -70,10 +70,10 @@ The preview branch runs `tests/redesign.spec.ts` with `npm test` and responsive 
 - Talivo Text is the primary font for UI, body text, metadata, navigation, labels, buttons, forms, captions, and project descriptions.
 - Talivo Display Regular is used for page titles, the large homepage name, and major homepage section headings.
 - Keep the packaged font version explicit. The preview uses Talivo 0.10.3, a development candidate. Do not change the font source project or substitute an unreviewed working build.
-- Set homepage section headings and the hero label INDEPENDENT PORTFOLIO & STUDIO in uppercase. Omit homepage section numbers. Use sentence case for other UI text and keep the name austin carson lowercase. Preserve proper project names, acronyms, source records, paths, and URLs.
-- The hero uses two columns from 768px: centered introduction on the left and a separate shelf column on the right. Stack the columns on phones. Place Explore the work beneath the shelves in the shelf column. Keep the text still. Three faint blue forms rise slowly from the bottom like a lava lamp. Include a pause control and respect reduced motion. The shelves use warm white powder-coated surfaces with a thin #C83A2B red front edge. Preserve the original chrome components.
+- Set homepage section headings and the hero label INDEPENDENT PORTFOLIO & STUDIO in uppercase. Give homepage section titles green street-sign faces with pale lettering and an inset keyline. Omit homepage section numbers. Use sentence case for other UI text and keep the name austin carson lowercase. Preserve proper project names, acronyms, source records, paths, and URLs.
+- Keep the homepage hero compact. Pair the name and role with a three-tier shelf. On phones place the name above the role and shelf. Place Explore the work beneath the shelves. Keep the hero backdrop static and plain. Preserve the powder-coated shelves, red front edges, and chrome hardware.
 - Work uses histology-inspired project slides. The homepage shows only the three selected projects. The searchable, filterable 23-project library lives at /work. A red edge identifies selected work. One slide opens at a time.
-- Gazpacho uses a separately cleaned copy of the original pet sprite sheet at the top of the introduction, above INDEPENDENT PORTFOLIO & STUDIO. Keep Gazpacho stationary with head nods and quiet idle actions. Do not render the desert backdrop or walking and hopping frames. Preserve pause, offscreen suspension, and reduced-motion behavior. Preserve the original sheet and exact frame geometry. Use the pixel-identical lossless WebP display copy. Schedule sprite updates only at frame boundaries and sleep through idle poses.
+- Gazpacho uses a separately cleaned copy of the original pet sprite sheet on the middle studio shelf. Keep Gazpacho stationary with head nods and quiet idle actions. Do not render the desert backdrop or walking and hopping frames. Preserve pause, offscreen suspension, and reduced-motion behavior. Preserve the original sheet and exact frame geometry. Use the pixel-identical lossless WebP display copy. Schedule sprite updates only at frame boundaries and sleep through idle poses.
 - The film library is a separate pure-black #000000 starfield theater at `/films`. Its restrained amber, ice, and violet accents are intentional. Size each video fluidly without cropping or stretching. Preserve the portfolio theme when leaving the exhibit.
 - The crystal banana shelf decoration is deferred. Do not substitute the banana sticker.
 - The Raptor trial font is retired. Preserve the archived application styling separately.
@@ -88,7 +88,7 @@ The preview branch runs `tests/redesign.spec.ts` with `npm test` and responsive 
 - Keep primary navigation sticky and account for its measured height in scroll and focus offsets.
 - Use visible focus states on all interactive elements.
 - Respect `prefers-reduced-motion`.
-- Do not add cursor following effects, pointer tracked radial highlights, flashlight hovers, scan animations, or glow trails. The requested falling hot dog is an exception for ornamental motion: one fall per browser tab session, only on the homepage, a random horizontal position, a pause control, hidden-tab suspension, and no animation with reduced motion. The requested slowly rising hero haze is also an allowed exception.
+- Do not add cursor following effects, pointer tracked radial highlights, flashlight hovers, scan animations, or glow trails. The requested falling hot dog is an exception for ornamental motion: one fall per browser tab session, only on the homepage, a random horizontal position, a pause control, hidden-tab suspension, and no animation with reduced motion.
 - Project specific interactive exhibits may keep their identity when required for the case study, but site chrome and portfolio navigation should remain calm.
 
 ## Case Study Rules

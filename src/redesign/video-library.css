@@ -1,5 +1,5 @@
 @layer theme {
-  :root[data-exhibit="films"], :root[data-theme="dark"][data-exhibit="films"] { color-scheme: dark; --paper: #000000; --ink: #E8EDF0; --muted: #B0B4BA; --rule: #303338; --image: #090A0C; }
+  :root[data-exhibit="films"], :root[data-theme="dark"][data-exhibit="films"] { color-scheme: dark; --paper: #000000; --ink: #E8EDF0; --muted: #BAC1B9; --rule: #3C413B; --image: #111310; --cloud: #37473C; --cloud-edge: #7B907E; --cloud-ink: #F0F4E8; }
 }
 @layer portfolio-components {
   .video-portal-section { padding: 42px 0 72px; border-top: 1px solid var(--rule); }

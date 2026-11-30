@@ -12,19 +12,20 @@
     <meta property="og:url" content="https://austincarson.dev/" />
     <meta property="og:image" content="https://austincarson.dev/project-screenshots/svg-converter.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#F7F7F2" />
+    <meta name="theme-color" content="#F6F8F5" />
     <link rel="icon" type="image/svg+xml" href="/assets/icons/ac-studio-mark.svg" />
     <link rel="preload" href="/assets/fonts/talivo-0.10.3/TalivoDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/talivo-0.10.3/TalivoText-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <title>austin carson | Design engineer</title>
+    <style>html{--canvas:#F6F8F5;background:var(--canvas)}html[data-theme="dark"]{--canvas:#191A18}html[data-exhibit="films"]{--canvas:#000000}</style>
     <script>
       try {
         var theme = localStorage.getItem('portfolio-theme');
         document.documentElement.dataset.theme = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
       } catch (_) { document.documentElement.dataset.theme = 'light'; }
       if (location.pathname.replace(/\/$/, '') === '/films') document.documentElement.dataset.exhibit = 'films';
+      document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim();
     </script>
-    <style>html{background:#F7F7F2}html[data-theme="dark"]{background:#0B0C0E}html[data-exhibit="films"]{background:#000000}</style>
   </head>
   <body>
     <div id="root"></div>

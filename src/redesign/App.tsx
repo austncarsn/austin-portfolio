@@ -58,7 +58,7 @@ function Header() {
   });
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', pathname === '/films' ? '#000000' : dark ? '#0B0C0E' : '#F7F7F2');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim());
   }, [dark, pathname]);
   useEffect(() => {
     if (explicitTheme) return;
@@ -73,7 +73,10 @@ function Header() {
     setExplicitTheme(true);
     try { localStorage.setItem('portfolio-theme', next ? 'dark' : 'light'); } catch { /* Theme remains usable without storage. */ }
   }
-  return <div className="site-header-wrap"><header ref={header} className="site-header shell">
+  return <div className="site-header-wrap"><header ref={header} className="site-header">
+    <svg className="menu-cloud" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path vectorEffect="non-scaling-stroke" d="M44 83C20 85 5 75 5 59C5 43 17 33 34 33C40 15 61 10 77 21C93 1 122 4 138 23C154 13 174 13 187 22C205 0 240 1 259 20C274 12 294 12 309 21C331 4 362 6 380 22C407 3 440 7 455 25C470 14 495 16 507 28C525 13 553 18 561 34C580 33 595 44 595 59C595 76 579 85 559 83C541 91 519 90 504 85C465 96 433 93 411 87C377 94 341 94 314 88C274 96 235 94 210 87C174 94 142 94 114 86C88 94 61 91 44 83Z" />
+    </svg>
     <Link className="brand-icon" to="/" aria-label="austin carson home"><img src="/assets/icons/ac-studio-mark.svg" alt="" width="48" height="48" /></Link>
     <nav aria-label="Main navigation">
       <NavLink to="/work">Work</NavLink>
@@ -82,7 +85,7 @@ function Header() {
       <NavLink to="/about">About</NavLink>
       <NavLink to="/contact">Contact</NavLink>
     </nav>
-    {pathname !== '/films' && <button className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${dark ? 'light' : 'dark'} theme`}>{dark ? <Sun className="ui-icon" aria-hidden="true" /> : <Moon className="ui-icon" aria-hidden="true" />}{dark ? 'Light' : 'Dark'}</button>}
+    {pathname !== '/films' && <button className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${dark ? 'light' : 'dark'} theme`}>{dark ? <Sun className="ui-icon" aria-hidden="true" /> : <Moon className="ui-icon" aria-hidden="true" />}<span>{dark ? 'Light' : 'Dark'}</span></button>}
   </header></div>;
 }
 

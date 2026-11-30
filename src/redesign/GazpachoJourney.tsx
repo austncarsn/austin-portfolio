@@ -83,7 +83,7 @@ export default function GazpachoJourney() {
 
   const displayed = reduced ? initialActor() : pose;
   const animation = animations[displayed.activity];
-  return <figure ref={scene} className="gazpacho-journey" data-running={running} data-activity={displayed.activity} data-frame={displayed.frame} data-reduced={reduced} aria-label="Gazpacho, a cowboy hamster, resting above the portfolio introduction">
+  return <figure ref={scene} className="gazpacho-journey" data-running={running} data-activity={displayed.activity} data-frame={displayed.frame} data-reduced={reduced} aria-label="Gazpacho, a cowboy hamster, resting on the middle studio shelf">
     <div className="gazpacho-stage" aria-hidden="true"><div className="gazpacho-sprite" style={{ backgroundImage: `url('${images.gazpacho}')`, backgroundPosition: (-displayed.frame * 96) + 'px ' + (-animation.row * 104) + 'px' }} /></div>
     <figcaption className="journey-caption">
       <span>Gazpacho</span>
