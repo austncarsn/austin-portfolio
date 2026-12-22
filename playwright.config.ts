@@ -2,7 +2,7 @@ import type { PlaywrightTestConfig } from "@playwright/test";
 
 const config: PlaywrightTestConfig = {
   testDir: "tests",
-  testMatch: /redesign.*\.spec\.ts/,
+  testMatch: /specimen.*\.spec\.ts/,
   timeout: 60000,
   workers: 1, // Prevent launching too many concurrent browsers on M2 Mac (fixes system freezes)
   expect: {

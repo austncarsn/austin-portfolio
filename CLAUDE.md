@@ -4,16 +4,19 @@ This repository is Austin Carson's portfolio: a multi-route site built with Reac
 TypeScript, Tailwind CSS (utilities only — most styling lives in `src/styles/globals.css` and
 CSS modules), Framer Motion, and react-router-dom v6.
 
-## Architecture facts (verified 2026-07)
-- Routes live in `src/App.tsx`: `/` (Hero, Projects, AISystems, Footer), `/work`,
-  `/work/:projectId` (case studies), `/history`, `/workbench`, `/playbook`.
-- Typography: Inter variable (400–900) loaded via `<link>` in `index.html` — not
-  `@fontsource/inter`, and not a CSS `@import`. Font roles are CSS variables
-  (`--font-display`, `--font-body`, etc.) defined in `globals.css`. The former "Raptor"
-  trial-licensed display font was retired; do not reintroduce unlicensed fonts.
-- Dark mode is class-based on `<html>`, controlled from `src/App.tsx`, with a pre-paint
-  inline script in `index.html` to prevent theme flash.
-- The hero name uses the `.hc-name` class; keep name styling on that class, not the `h1` rule.
+## Architecture facts (verified 2026-12-21)
+- `index.html` loads `src/specimen/main.tsx`, the H&E specimen site. Routes live in
+  `src/specimen/App.tsx`: `/`, `/work`, `/work/:projectId`, `/type`, `/films`, `/shop`,
+  `/shop/:slug`, `/contact` (`/about` redirects to `/contact`). `/history`, `/playbook` and
+  `/workbench` still load the archived `src/App.tsx`. `src/redesign/` is the previous
+  launch, kept for rollback; it is no longer the entry.
+- Design rules and tokens: `docs/design.md`. All specimen styling is in
+  `src/specimen/specimen.css`; use its tokens, not new values.
+- Typography: Austin's own fonts, self-hosted. Eosin 0.14 in
+  `public/assets/fonts/eosin-0.14.0` (Talivo was renamed Eosin) and Hematoxylin 0.340 in
+  `public/assets/fonts/hematoxylin-0.340`. Do not add Inter, Google Fonts or unlicensed fonts.
+  Hematoxylin has no bold cut; keep `font-synthesis: none`.
+- Light theme only on the specimen site.
 - `assets-src/` holds font/image masters, backups, and unused artwork. Everything in
   `public/` ships verbatim in deploys — never put oversized originals or backups there.
   Generate optimized web derivatives (webp) into `public/` from `assets-src/` masters.
@@ -33,7 +36,7 @@ CSS modules), Framer Motion, and react-router-dom v6.
 - Reuse existing patterns before adding new abstractions.
 - Do not add new dependencies unless they materially simplify the work and have been
   approved. Animation is `framer-motion` only — do not add the `motion` package back.
-- Keep the visual system minimal: near-white/near-black palette, strong typography,
+- Follow `docs/design.md`: paper and ink with the two stain accents, strong typography,
   restrained motion. No gradients, glassmorphism, or gimmick hover effects.
 
 ## Code standards
@@ -48,9 +51,10 @@ After meaningful changes, run all three — all must pass before shipping:
 - `npm run typecheck` — standalone `tsc --noEmit`
 - `npm run lint` — ESLint across `src/**/*.{ts,tsx}`
 
-Automated tests are **not configured**. `npm run test` is a temporary placeholder that
-prints a notice and exits 0. It does not provide real coverage. Do not treat a passing
-`test` run as meaningful validation. Vitest is deferred until there is logic worth testing.
+Playwright covers the specimen site: `npm test` runs `tests/specimen.spec.ts` (routes,
+navigation, filters, forms) and `npm run test:visual` runs `tests/specimen-layout.spec.ts`
+(no overflow, 13px text floor, real fonts loaded, contrast). The older `redesign*` and
+`visual` specs test the retired launch and are not matched by the config.
 
 If a command fails:
 - identify the actual root cause

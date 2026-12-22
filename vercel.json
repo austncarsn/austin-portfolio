@@ -8,7 +8,7 @@
   ],
   "routes": [
     {
-      "src": "/assets/(?:optimized/[^/]+\\.webp|fonts/talivo-0\\.10\\.3/[^/]+\\.woff2|[^/]+-[A-Za-z0-9_-]{8,}\\.(?:js|css))",
+      "src": "/assets/(?:optimized/[^/]+\\.webp|fonts/(?:eosin-0\\.14\\.0|hematoxylin-0\\.340)/[^/]+\\.woff2|optimized/shrimps/[^/]+\\.webp|[^/]+-[A-Za-z0-9_-]{8,}\\.(?:js|css))",
       "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
       "continue": true
     },

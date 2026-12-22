@@ -6,13 +6,13 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/assets/fonts/talivo-0.10.3/TalivoDisplay-Regular.woff2') format('woff2');
+  src: url('/assets/fonts/eosin-0.14.0/EosinDisplay-Regular.woff2') format('woff2');
 }
 
-@font-face { font-family: 'Talivo Text'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/talivo-0.10.3/TalivoText-Regular.woff2') format('woff2'); }
-@font-face { font-family: 'Talivo Text'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/talivo-0.10.3/TalivoText-Medium.woff2') format('woff2'); }
-@font-face { font-family: 'Talivo Text'; font-style: normal; font-weight: 600; font-display: swap; src: url('/assets/fonts/talivo-0.10.3/TalivoText-Semibold.woff2') format('woff2'); }
-@font-face { font-family: 'Talivo Text'; font-style: italic; font-weight: 400; font-display: swap; src: url('/assets/fonts/talivo-0.10.3/TalivoText-Italic.woff2') format('woff2'); }
+@font-face { font-family: 'Talivo Text'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/eosin-0.14.0/EosinText-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Talivo Text'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/eosin-0.14.0/EosinText-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Talivo Text'; font-style: normal; font-weight: 600; font-display: swap; src: url('/assets/fonts/eosin-0.14.0/EosinText-Semibold.woff2') format('woff2'); }
+@font-face { font-family: 'Talivo Text'; font-style: italic; font-weight: 400; font-display: swap; src: url('/assets/fonts/eosin-0.14.0/EosinText-Italic.woff2') format('woff2'); }
 
 /* Author sentence case in UI copy. Preserve proper names and acronyms. */
 /* Neutralize older uppercase styles on preserved reference pages. */

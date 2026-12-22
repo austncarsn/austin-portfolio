@@ -13,8 +13,8 @@
     "screenshots": "node scripts/capture-project-screenshots.mjs",
     "check:uncodixfy": "sh scripts/check-uncodixfy.sh",
     "prepreview": "node scripts/check-node-version.mjs",
-    "test": "playwright test tests/redesign.spec.ts",
-    "test:visual": "playwright test tests/redesign-visual.spec.ts",
+    "test": "playwright test tests/specimen.spec.ts",
+    "test:visual": "playwright test tests/specimen-layout.spec.ts",
     "test:visual:update": "npm run test:visual",
     "preview": "vite preview"
   },

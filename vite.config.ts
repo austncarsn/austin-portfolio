@@ -4,7 +4,7 @@ import { projects } from './src/data/projects'
 import pieces from './src/redesign/pieces.json'
 
 const published = process.env.VERCEL_ENV === 'production'
-const paths = ['/', '/work', '/shop', '/films', '/about', '/contact', ...projects.map(project => `/work/${project.slug}`), ...pieces.map(piece => `/shop/${piece.slug}`)]
+const paths = ['/', '/work', '/shop', '/films', '/type', '/contact', ...projects.map(project => `/work/${project.slug}`), ...pieces.map(piece => `/shop/${piece.slug}`)]
 
 export default defineConfig({
   plugins: [react(), {
