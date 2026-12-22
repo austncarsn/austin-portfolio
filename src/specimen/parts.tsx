@@ -4,26 +4,16 @@ import { Link, NavLink } from 'react-router-dom';
 const NAV = [
   { to: '/work', label: 'Work' },
   { to: '/type', label: 'Type' },
+  { to: '/shrimps', label: 'Shrimps' },
   { to: '/films', label: 'Films' },
   { to: '/contact', label: 'Contact' },
 ];
 
-export function Requisition(): JSX.Element {
+export function SiteHeader(): JSX.Element {
   return (
-    <header className="req">
-      <div>
-        <span className="label">Requisition</span>
-        <Link className="req-name" to="/">Austin Carson</Link>
-      </div>
-      <div className="small">
-        <span className="label">Submitting practice</span>
-        Design engineering, type, AI systems
-      </div>
-      <div className="small">
-        <span className="label">Location</span>
-        Missoula, Montana
-      </div>
-      <nav className="req-nav" aria-label="Main">
+    <header className="site-header">
+      <Link className="site-name" to="/">Austin Carson</Link>
+      <nav className="site-nav" aria-label="Main">
         {NAV.map(item => <NavLink key={item.to} to={item.to}>{item.label}</NavLink>)}
       </nav>
     </header>
@@ -44,7 +34,7 @@ export function Footer(): JSX.Element {
     <footer className="footer label">
       <span>&copy; 2026 Austin Carson</span>
       <span>Set in Eosin and Hematoxylin</span>
-      <span>End of report</span>
+      <span>Missoula, Montana</span>
     </footer>
   );
 }
@@ -70,7 +60,7 @@ export function Cassette({ id, color, status, title, description, tools, href, i
       <div className={`cassette-block${image ? ' has-image' : ''}`} style={{ background: color }} data-id={id} aria-hidden="true">
         {image && <img src={image} alt="" loading="lazy" decoding="async" />}
       </div>
-      <div className="cassette-meta label"><span>Gross description</span><span>{status}</span></div>
+      <span className="label muted">{status}</span>
       <Heading className="title-m">{titleNode}</Heading>
       <p className="body">{description}</p>
       <span className="cassette-tools label">{tools}</span>

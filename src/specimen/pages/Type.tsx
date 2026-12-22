@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { mailto } from '../data';
 import { PartHead } from '../parts';
-import { GlyphSheet } from './Home';
+import { GlyphSheet } from '../glyphs';
 
 const EOSIN_CUTS = [
   { name: 'Display Hairline', style: { fontFamily: "'Eosin Display'", fontWeight: 100 } },
@@ -23,7 +23,7 @@ export default function TypePage(): JSX.Element {
     <>
       <section className="report-head" aria-labelledby="type-title">
         <div>
-          <span className="label">Part B. Type</span>
+          <span className="label">Type</span>
           <h1 id="type-title" className="display-xl">Eosin <em className="stain">&amp;</em> Hematoxylin</h1>
         </div>
         <div>
@@ -39,7 +39,7 @@ export default function TypePage(): JSX.Element {
       </section>
 
       <section className="part" aria-labelledby="eosin-title">
-        <PartHead id="eosin-title" title="AC26-001. Eosin 0.14" detail="Early access / Display and Text cuts" />
+        <PartHead id="eosin-title" title="Eosin 0.14" detail="Early access / Display and Text cuts" />
         <div className="sheet">
           {EOSIN_CUTS.map(cut => (
             <div key={cut.name} className="cut">
@@ -53,7 +53,7 @@ export default function TypePage(): JSX.Element {
       </section>
 
       <section id="hematoxylin" className="part" aria-labelledby="hema-title">
-        <PartHead id="hema-title" title="AC26-002. Hematoxylin 0.340" detail="In review / Mono and Type cuts" />
+        <PartHead id="hema-title" title="Hematoxylin 0.340" detail="In review / Mono and Type cuts" />
         <div className="sheet">
           {HEMA_CUTS.map(cut => (
             <div key={cut.name} className="cut">

@@ -6,7 +6,7 @@ CSS modules), Framer Motion, and react-router-dom v6.
 
 ## Architecture facts (verified 2026-12-21)
 - `index.html` loads `src/specimen/main.tsx`, the H&E specimen site. Routes live in
-  `src/specimen/App.tsx`: `/`, `/work`, `/work/:projectId`, `/type`, `/films`, `/shop`,
+  `src/specimen/App.tsx`: `/`, `/work`, `/work/:projectId`, `/type`, `/shrimps`, `/films`, `/shop`,
   `/shop/:slug`, `/contact` (`/about` redirects to `/contact`). `/history`, `/playbook` and
   `/workbench` still load the archived `src/App.tsx`. `src/redesign/` is the previous
   launch, kept for rollback; it is no longer the entry.

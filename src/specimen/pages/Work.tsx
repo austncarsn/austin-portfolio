@@ -30,14 +30,14 @@ export function Work(): JSX.Element {
     <>
       <section className="report-head" aria-labelledby="work-title">
         <div>
-          <span className="label">Part A. Work</span>
-          <h1 id="work-title" className="display-l">Every case on file, <em className="stain">numbered.</em></h1>
+          <span className="label">Work</span>
+          <h1 id="work-title" className="display-l">Work</h1>
         </div>
-        <p className="body">{orderedProjects.length} project reports, the film library and The Accents. Each cassette opens its full report.</p>
+        <p className="body">{orderedProjects.length} project reports, the film library and The Accents. Each one opens its own page.</p>
       </section>
 
       <section className="part" style={{ marginTop: 'var(--space-7)' }} aria-labelledby="index-title">
-        <PartHead id="index-title" title="Cassette index" detail={`${list.length + (showExhibits ? 2 : 0)} shown`} />
+        <PartHead id="index-title" title="All work" detail={`${list.length + (showExhibits ? 2 : 0)} shown`} />
         <ul className="filters" aria-label="Filter projects">
           {projectFilters.map(f => (
             <li key={f.id}>
@@ -80,10 +80,10 @@ export function ProjectReport(): JSX.Element {
 
   return (
     <article>
-      <Back to="/work">Back to the index</Back>
+      <Back to="/work">All work</Back>
       <header className="report-head">
         <div>
-          <span className="label">Report {caseNumber(index)} / {project.category}{!project.date.startsWith('Documented') && ` / ${project.date}`}</span>
+          <span className="label">{project.category}{!project.date.startsWith('Documented') && ` / ${project.date}`}</span>
           <h1 className="display-l">{project.title}</h1>
           <p className="lead">{text(project.summary)}</p>
         </div>
@@ -112,18 +112,18 @@ export function ProjectReport(): JSX.Element {
           </dl>
         </aside>
         <div>
-          <Section heading="Clinical history" copy={project.overview || project.description} />
+          <Section heading="Overview" copy={project.overview || project.description} />
           <Section heading="Role" copy={project.myRole} />
           <Section heading="Problem" copy={project.problem} />
           <Section heading="Approach" copy={project.approach} />
           {Boolean(project.approachSteps?.length) && (
-            <section className="report-section"><h2>Procedure</h2>
+            <section className="report-section"><h2>Steps</h2>
               <ol className="body">{project.approachSteps?.map(step => <li key={step.title}><strong style={{ fontWeight: 400, textTransform: 'uppercase', letterSpacing: 'var(--track-label)' }}>{text(step.title)}.</strong> {text(step.body)}</li>)}</ol>
             </section>
           )}
           <Section heading="Implementation" copy={project.engineering} />
           <List heading="Key decisions" items={project.keyDecisions} />
-          <Section heading="Final diagnosis" copy={project.outcome} />
+          <Section heading="Outcome" copy={project.outcome} />
           <Section heading="Learned" copy={project.learned} />
           <List heading="Next improvements" items={project.nextImprovements} />
           {Boolean(project.sources?.length) && (
@@ -147,8 +147,8 @@ export function ProjectReport(): JSX.Element {
         </section>
       )}
 
-      <nav className="next" aria-label="Next report">
-        <span className="label">Next report, {caseNumber((index + 1) % orderedProjects.length)}</span>
+      <nav className="next" aria-label="Next project">
+        <span className="label">Next project</span>
         <Link to={`/work/${next.slug}`}>{next.title}</Link>
       </nav>
     </article>

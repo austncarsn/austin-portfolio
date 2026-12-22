@@ -11,21 +11,20 @@ function duration(seconds: number): string {
 export function Films(): JSX.Element {
   return (
     <>
-      <Back to="/work">Back to the index</Back>
       <section className="report-head" aria-labelledby="films-title">
         <div>
-          <span className="label">Report AC-FLM / Film library</span>
+          <span className="label">Film library</span>
           <h1 id="films-title" className="display-l">Films</h1>
         </div>
         <p className="body">AI-generated films, visual experiments and imagined worlds. Sound is off until you press play.</p>
       </section>
       <section className="part" style={{ marginTop: 'var(--space-7)' }} aria-labelledby="reels-title">
-        <PartHead id="reels-title" title="Reels on file" detail={`${films.length} reels`} />
+        <PartHead id="reels-title" title="All films" detail={`${films.length} reels`} />
         <ul className="reels">
-          {films.map((film, i) => (
+          {films.map(film => (
             <li key={film.slug} className={`reel${film.format === 'Portrait' ? ' portrait' : ''}`}>
               <video src={film.src} poster={film.poster} controls preload="none" playsInline width={film.width} height={film.height} aria-label={`${film.title}. ${film.description}`} />
-              <div className="cassette-meta label"><span>Reel {String(i + 1).padStart(2, '0')} / {film.category}</span><span>{duration(film.duration)}</span></div>
+              <div className="cassette-meta label"><span>{film.category}</span><span>{duration(film.duration)}</span></div>
               <h2 className="title-m">{film.title}</h2>
               <p className="body">{text(film.description)}</p>
             </li>
@@ -39,16 +38,16 @@ export function Films(): JSX.Element {
 export function Shop(): JSX.Element {
   return (
     <>
-      <Back to="/work">Back to the index</Back>
+      <Back to="/">Home</Back>
       <section className="report-head" aria-labelledby="shop-title">
         <div>
-          <span className="label">Report AC-ACC / Inquiry only</span>
+          <span className="label">Inquiry only</span>
           <h1 id="shop-title" className="display-l">The Accents</h1>
         </div>
         <p className="body">A studio mockup study of cameo accents. Nothing is for sale online; each piece opens an inquiry by email.</p>
       </section>
       <section className="part" style={{ marginTop: 'var(--space-7)' }} aria-labelledby="pieces-title">
-        <PartHead id="pieces-title" title="Pieces on file" detail={`${pieces.length} pieces`} />
+        <PartHead id="pieces-title" title="All pieces" detail={`${pieces.length} pieces`} />
         <ul className="cassettes">
           {pieces.map(piece => (
             <li key={piece.slug} className="cassette">

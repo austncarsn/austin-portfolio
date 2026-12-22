@@ -1,17 +1,18 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { films, orderedProjects, pieces, text } from './data';
-import { Footer, Requisition } from './parts';
+import { Footer, SiteHeader } from './parts';
 import Contact from './pages/Contact';
 import { Films, Piece, Shop } from './pages/Exhibits';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
+import Shrimps from './pages/Shrimps';
 import TypePage from './pages/Type';
 import { ProjectReport, Work } from './pages/Work';
 import './specimen.css';
 
 const BIO = 'Austin Carson is a design engineer in Missoula, Montana: two typefaces named after lab stains, interfaces, prompt systems and short films.';
-const TITLES: Record<string, string> = { '/work': 'Work', '/type': 'Eosin and Hematoxylin', '/films': 'Films', '/shop': 'The Accents', '/contact': 'Contact' };
+const TITLES: Record<string, string> = { '/work': 'Work', '/type': 'Eosin and Hematoxylin', '/shrimps': 'Shrimps', '/films': 'Films', '/shop': 'The Accents', '/contact': 'Contact' };
 
 function PageMeta(): null {
   const { pathname, hash } = useLocation();
@@ -41,13 +42,14 @@ export default function App(): JSX.Element {
       <PageMeta />
       <a className="skip" href="#main">Skip to content</a>
       <div className="page">
-        <Requisition />
+        <SiteHeader />
         <main id="main" tabIndex={-1}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/work" element={<Work />} />
             <Route path="/work/:projectId" element={<ProjectReport />} />
             <Route path="/type" element={<TypePage />} />
+            <Route path="/shrimps" element={<Shrimps />} />
             <Route path="/films" element={<Films />} />
             <Route path="/shop" element={<Shop />} />
             <Route path="/shop/:slug" element={<Piece />} />
