@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, FileText, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { getProjectScreenshots, type Project } from '../data/projects';
 import { editorialText } from './content';
 import { EMBED_URLS } from './projectEmbeds';
 import ProjectThumbnail from './ProjectThumbnail';
 import './project-slides.css';
 
-
 function OpenProject({ project, onClose }: { project: Project; onClose: () => void }) {
+  const { search } = useLocation();
   const embedUrl = EMBED_URLS[project.slug] === project.liveUrl ? project.liveUrl : undefined;
   const [preview, setPreview] = useState(!embedUrl);
   const [waiting, setWaiting] = useState(Boolean(embedUrl));
@@ -22,7 +22,7 @@ function OpenProject({ project, onClose }: { project: Project; onClose: () => vo
   return <div className="slide-open-content">
     <div className="slide-notes">
       <p className="slide-summary">{editorialText(project.summary)}</p>
-      <Link className="text-link" to={`/work/${project.slug}`}>Read case study <ArrowRight className="ui-icon" aria-hidden="true" /></Link>
+      <Link className="text-link" to={`/work/${project.slug}`} state={{ indexSearch: search, returnSlug: project.slug }}>Read case study <ArrowRight className="ui-icon" aria-hidden="true" /></Link>
     </div>
     <div className="slide-viewer">
       <div className="slide-toolbar">
@@ -67,19 +67,26 @@ export default function ProjectSlides({ items }: { items: Project[] }) {
     const open = activeSlug === project.slug;
     const image = getProjectScreenshots(project)[0];
     return <li className="project-slide" key={project.slug} data-open={open}>
-      <h3 className="slide-heading"><button className="slide-trigger" type="button" id={`slide-${project.slug}`} aria-expanded={open} aria-controls={`slide-panel-${project.slug}`} aria-labelledby={`slide-title-${project.slug}`} ref={element => { if (element) buttons.current.set(project.slug, element); else buttons.current.delete(project.slug); }} onKeyDown={event => moveFocus(event, index)} onClick={() => setActiveSlug(open ? null : project.slug)}>
+      <div className="slide-row">
         <span className="work-thumb" aria-hidden="true">
           {image ? <ProjectThumbnail src={image} /> : <FileText strokeWidth={1.25} />}
         </span>
-        <span className="slide-paper">
-          <span className="slide-title" id={`slide-title-${project.slug}`}>{project.title}</span>
-          <span className="work-category">{project.category}</span>
-        </span>
+        <div className="slide-paper">
+          <h3 className="slide-title" id={`slide-title-${project.slug}`}>
+            <button className="slide-trigger" type="button" id={`slide-${project.slug}`} aria-expanded={open}
+              aria-controls={`slide-panel-${project.slug}`} aria-describedby={`slide-category-${project.slug}`}
+              ref={element => { if (element) buttons.current.set(project.slug, element); else buttons.current.delete(project.slug); }}
+              onKeyDown={event => moveFocus(event, index)} onClick={() => setActiveSlug(open ? null : project.slug)}>
+              {project.title}
+            </button>
+          </h3>
+          <span className="work-category" id={`slide-category-${project.slug}`}>{project.category}</span>
+        </div>
         <span className="work-excerpt">{editorialText(project.summary)}</span>
         <span className="work-disclosure" aria-hidden="true">
           <span>{open ? 'Close' : image ? 'Preview' : 'Notes'}</span><ChevronDown className="ui-icon" />
         </span>
-      </button></h3>
+      </div>
       <div id={`slide-panel-${project.slug}`} className="slide-panel" role="region" aria-labelledby={`slide-title-${project.slug}`} hidden={!open}>
         {open && <>
           <OpenProject project={project} onClose={() => close(project.slug)} />

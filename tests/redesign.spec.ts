@@ -2,14 +2,18 @@ import { expect, test, type Locator } from '@playwright/test';
 import { projects } from '../src/data/projects';
 import pieces from '../src/redesign/pieces.json' with { type: 'json' };
 
-test('the studio shelf contains personal objects and a direct link to Work', async ({ page }) => {
+test('the studio shelf contains personal objects and a direct link to Projects', async ({ page }) => {
   await page.goto('/');
   const hero = page.locator('.home-intro');
   await expect(hero.getByRole('heading', { name: 'austin carson' })).toBeVisible();
-  await expect(hero.getByRole('link', { name: 'Explore the work' })).toHaveAttribute('href', '/work');
+  await expect(hero.getByRole('link', { name: 'View projects' })).toHaveAttribute('href', '/work');
   await expect(page.getByRole('button', { name: /pause|resume|turn off animation/i })).toHaveCount(0);
   await expect(page.locator('.hero-mist, .falling-hotdog')).toHaveCount(0);
-  await expect(page.locator('main #project-index, main #accents-gallery, main video')).toHaveCount(0);
+  await expect(page.locator('main #project-index, main #accents-gallery, main video, main a[href^="/work/"]')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText(/selected work/i);
+  await expect(hero.getByRole('link', { name: 'Get in touch' })).toHaveAttribute('href', 'mailto:austncarsn@gmail.com');
+  expect(await page.evaluate(() => performance.getEntriesByType('resource')
+    .filter(entry => /\/(project-screenshots\/|assets\/optimized\/|src\/data\/projects\.ts)/.test(entry.name)))).toHaveLength(0);
   const shelf = hero.getByRole('img', { name: /crystal banana/i });
   await expect(shelf).toHaveAccessibleName(/candle/i);
   await expect(shelf).toHaveAccessibleName(/panda/i);
@@ -51,12 +55,14 @@ test('sentence case and lowercase identity preserve project names and fonts', as
   await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('text-transform', 'none');
 });
 
-test('the homepage links directly to the complete Work index', async ({ page }) => {
+test('the homepage links directly to the complete project index', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('main').getByRole('heading', { level: 1 })).toHaveText('austin carson');
   expect(await page.locator('link[rel="stylesheet"], style').evaluateAll(elements => elements.map(el => el.getAttribute('href') || el.getAttribute('data-vite-dev-id') || '').join(' '))).not.toContain('globals.css');
-  await page.locator('main').getByRole('link', { name: 'Explore the work' }).click();
+  await page.locator('main').getByRole('link', { name: 'View projects' }).click();
   await expect(page).toHaveURL(/\/work$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('PROJECTS');
+  await expect(page.locator('.project-slide')).toHaveCount(projects.length);
   for (const project of projects) {
     await expect(page.getByRole('button', { name: project.title, exact: true })).toHaveCount(1);
   }
@@ -86,7 +92,7 @@ for (const project of projects) {
       await image.scrollIntoViewIfNeeded();
       await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     }
-    await expect(page.getByRole('link', { name: 'Back to work', exact: true })).toHaveAttribute('href', '/work');
+    await expect(page.getByRole('link', { name: 'Back to projects', exact: true })).toHaveAttribute('href', '/work');
     expect(await page.locator('main').innerText()).not.toMatch(/[\u2013\u2014]/);
     expect(errors).toEqual([]);
   });
@@ -154,11 +160,11 @@ test('keyboard navigation, route focus, hash links, and theme persistence', asyn
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
-  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Work', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects', exact: true }).click();
   await expect(page).toHaveURL(/\/work$/);
   await expect(page.locator('main')).toBeFocused();
   await page.getByRole('link', { name: 'austin carson home', exact: true }).click();
-  await page.locator('.home-intro').getByRole('link', { name: 'Explore the work' }).click();
+  await page.locator('.home-intro').getByRole('link', { name: 'View projects' }).click();
   await expect(page.locator('main')).toBeFocused();
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await page.reload();
@@ -201,7 +207,29 @@ test('project search supports shared URLs, multiple words, empty results, and ke
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chronoflora Studio');
 });
 
+test('a filtered case returns to the matching project with search and keyboard focus intact', async ({ page }) => {
+  const query = '?category=design-systems&q=Korwin';
+  await page.goto('/projects' + query);
+  const trigger = page.getByRole('button', { name: 'Korwin Design System', exact: true });
+  await trigger.click();
+  await page.getByRole('link', { name: 'Read case study' }).click();
+  await expect(page).toHaveURL('/work/korwin-design-system');
+  await page.getByRole('link', { name: 'Back to projects' }).click();
+  await expect(page).toHaveURL('/work' + query);
+  await expect(trigger).toBeFocused();
+  await expect(trigger).toBeInViewport();
+  await expect(page.getByRole('searchbox')).toHaveValue('Korwin');
+  await expect(page.getByRole('button', { name: 'Design systems', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('searchbox').fill('Kor');
+  await expect(page.getByRole('searchbox')).toHaveValue('Kor');
+  await expect(page.getByRole('searchbox')).toBeFocused();
+});
+
 test('old homepage section links open the corresponding page', async ({ page }) => {
+  for (const hash of ['projects', 'selected-work', 'project-index']) {
+    await page.goto('/#' + hash);
+    await expect(page).toHaveURL('/work');
+  }
   for (const route of ['work', 'films', 'shop', 'about', 'contact']) {
     await page.goto('/#' + route);
     await expect(page).toHaveURL(new RegExp('/' + route + '$'));
@@ -323,8 +351,8 @@ test('category filters cover the full index and combine with shareable search', 
     titles.forEach(title => catalog.add(title));
     total += titles.length;
   }
-  expect(catalog.size).toBe(23);
-  expect(total).toBe(23);
+  expect(catalog.size).toBe(projects.length);
+  expect(total).toBe(projects.length);
   await page.goto('/work?category=tools&q=SVG+converter');
   await expect(page.locator('.slide-title')).toHaveText('VectorStudio');
   await expect(groups.getByRole('button', { name: 'Tools', exact: true })).toHaveAttribute('aria-pressed', 'true');
@@ -334,7 +362,7 @@ test('category filters cover the full index and combine with shareable search', 
   await expect(page.getByRole('searchbox')).toHaveValue('SVG converter');
   await page.getByRole('button', { name: 'Reset filters', exact: true }).click();
   await expect(page).toHaveURL(/\/work$/);
-  await expect(page.locator('.project-slide')).toHaveCount(23);
+  await expect(page.locator('.project-slide')).toHaveCount(projects.length);
   await expect(page.getByRole('searchbox')).toBeFocused();
 });
 
@@ -343,7 +371,7 @@ test('sticky navigation remains visible and page titles clear the header', async
   for (const width of [375, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    await page.getByRole('link', { name: 'Explore the work', exact: true }).click();
+    await page.getByRole('link', { name: 'View projects', exact: true }).click();
     const header = (await page.locator('.site-header').boundingBox())!;
     const work = (await page.locator('#work-heading').boundingBox())!;
     expect(header.y).toBe(0);
@@ -414,12 +442,16 @@ test('closed cases load lightweight thumbnails and open cases retain original pr
   page.on('request', request => requests.push(new URL(request.url()).pathname));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/work');
-  const thumbnail = page.locator('#slide-svg-converter img');
+  const row = page.locator('.slide-row').filter({ has: page.locator('#slide-svg-converter') });
+  const thumbnail = row.locator('img');
   await thumbnail.scrollIntoViewIfNeeded();
   await expect.poll(() => thumbnail.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   expect(await thumbnail.evaluate(image => (image as HTMLImageElement).currentSrc)).toContain('/assets/optimized/');
   expect(requests).not.toContain('/project-screenshots/svg-converter.png');
-  await page.getByRole('button', { name: 'VectorStudio', exact: true }).click();
+  const button = row.getByRole('button', { name: 'VectorStudio', exact: true });
+  await expect(button).toHaveText('VectorStudio');
+  await expect(button).toHaveAccessibleDescription('SVG converter');
+  await row.click({ position: { x: 20, y: 32 } });
   await expect(page.locator('.slide-preview img')).toHaveAttribute('src', '/project-screenshots/svg-converter.png');
   await expect.poll(() => requests.includes('/project-screenshots/svg-converter.png')).toBe(true);
 });

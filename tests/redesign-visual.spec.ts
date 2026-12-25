@@ -13,6 +13,19 @@ function contrast(foreground: string, background: string) {
   return (values[0] + 0.05) / (values[1] + 0.05);
 }
 
+test('filtered projects fit a narrow phone at default and enlarged text sizes', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/work?q=a');
+  await expect(page.locator('#project-results')).toContainText('found');
+  await page.evaluate(() => document.fonts.ready);
+  for (const size of ['100%', '125%', '200%']) {
+    await page.evaluate(value => { document.documentElement.style.fontSize = value; }, size);
+    const masthead = page.locator('.work-masthead');
+    expect(await masthead.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  }
+});
+
 for (const width of [375, 768, 1440]) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`responsive layout ${width}px ${colorScheme}`, async ({ page }, testInfo) => {
@@ -43,8 +56,10 @@ for (const width of [375, 768, 1440]) {
       const hero = page.locator('.home-intro');
       const identity = (await hero.locator('.hero-identity').boundingBox())!;
       const shelf = (await hero.locator('.hero-shelves').boundingBox())!;
-      const workLink = (await hero.getByRole('link', { name: 'Explore the work' }).boundingBox())!;
-      expect(workLink.y).toBeGreaterThanOrEqual(shelf.y + shelf.height - 1);
+      const workLink = (await hero.getByRole('link', { name: 'View projects' }).boundingBox())!;
+      expect(workLink.y).toBeGreaterThan(identity.y);
+      expect(workLink.y + workLink.height).toBeLessThanOrEqual(identity.y + identity.height + 1);
+      expect(workLink.y + workLink.height).toBeLessThan(900);
       expect(workLink.height).toBeGreaterThanOrEqual(44);
       if (width === 375) {
         expect(shelf.y).toBeGreaterThanOrEqual(identity.y + identity.height - 1);
@@ -64,11 +79,14 @@ for (const width of [375, 768, 1440]) {
       }
       const menu = page.getByRole('navigation', { name: 'Main navigation' });
       await expect(menu.getByRole('link')).toHaveCount(5);
-      const cloud = page.locator('.menu-cloud');
-      await expect(cloud).toHaveAttribute('aria-hidden', 'true');
-      const cloudFill = await cloud.evaluate(el => getComputedStyle(el).fill);
-      const menuInk = await menu.getByRole('link').first().evaluate(el => getComputedStyle(el).color);
-      expect(contrast(menuInk, cloudFill)).toBeGreaterThanOrEqual(4.5);
+      for (const link of await menu.getByRole('link').all()) {
+        await expect(link).toBeInViewport({ ratio: 1 });
+        const { color, width, height } = await link.evaluate(el => ({
+          color: getComputedStyle(el).color, width: el.clientWidth, height: el.clientHeight,
+        }));
+        expect(contrast(color, metrics.background)).toBeGreaterThanOrEqual(4.5);
+        expect(Math.min(width, height)).toBeGreaterThanOrEqual(44);
+      }
       const brand = page.getByRole('link', { name: 'austin carson home', exact: true });
       await expect(brand.locator('.studio-mark--counterform')).toBeVisible();
       await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/assets/studio-marks/counterform.svg');
@@ -98,12 +116,14 @@ for (const width of [375, 768, 1440]) {
           expect(contrast(colors.text, colors.background)).toBeGreaterThanOrEqual(4.5);
         }
         if (route === '/work') {
-          await expect(page.locator('.project-slide')).toHaveCount(23);
+          await expect(page.locator('.project-slide')).toHaveCount(projects.length);
           await expect(page.getByRole('group', { name: 'Filter projects' })).toBeVisible();
-          const rows = page.locator('.slide-trigger');
+          const border = await page.getByRole('search').evaluate(el => getComputedStyle(el).borderColor);
+          expect(contrast(border, metrics.background)).toBeGreaterThanOrEqual(3);
+          const rows = page.locator('.slide-row');
           const rowBounds = await rows.evaluateAll(elements => elements.map(el => {
             const { y, height, x, width } = el.getBoundingClientRect();
-            const title = el.querySelector('.slide-title')!;
+            const title = el.querySelector('.slide-trigger')!;
             const range = document.createRange();
             range.selectNodeContents(title);
             const text = range.getBoundingClientRect();

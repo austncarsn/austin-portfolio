@@ -1,27 +1,33 @@
 #!/usr/bin/env sh
-# Lightweight check for common Uncodixfy-banned patterns.
+# Check the whole source tree by default, or the files/directories passed to npm.
 set -eu
 echo "Running Uncodixfy checks..."
 
-patterns=(
-  "linear-gradient"
-  "border-radius: 20px"
-  "border-radius: 24px"
-  "border-radius: 32px"
-  "borderRadius: '999px'"
-  "borderRadius: 999px"
-  "box-shadow: 0 24px"
-  "backdrop-filter"
-  "glassmorphism"
-)
+if [ "$#" -eq 0 ]; then
+  set -- .
+fi
 
 fail=0
-for p in "${patterns[@]}"; do
-  matches=$(grep -REn --exclude-dir=node_modules --exclude-dir=.git "${p}" . || true)
-  if [ -n "$matches" ]; then
-    echo "Forbidden pattern found: ${p}" >&2
-    echo "$matches" >&2
+for pattern in \
+  "linear-gradient" \
+  "border-radius: 20px" \
+  "border-radius: 24px" \
+  "border-radius: 32px" \
+  "borderRadius: '999px'" \
+  "borderRadius: 999px" \
+  "box-shadow: 0 24px" \
+  "backdrop-filter" \
+  "glassmorphism"
+do
+  if grep -rInF --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist \
+      --exclude-dir=test-results --exclude-dir=playwright-report --exclude=check-uncodixfy.sh \
+      -- "$pattern" "$@" >&2; then
+    echo "Forbidden pattern found: $pattern" >&2
     fail=1
+  else
+    status=$?
+    # grep returns 1 for no matches, and a larger status on read errors.
+    if [ "$status" -ne 1 ]; then exit "$status"; fi
   fi
 done
 
@@ -29,5 +35,4 @@ if [ "$fail" -eq 1 ]; then
   echo "Uncodixfy checks failed." >&2
   exit 1
 fi
-
 echo "Uncodixfy checks passed."

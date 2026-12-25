@@ -1,29 +1,77 @@
 @layer portfolio-components {
+  main:has(.home-intro) { display: grid; align-items: center; }
   .home-intro {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(32px, 6vw, 80px);
-    width: min(100%, 990px);
+    gap: clamp(36px, 7vw, 104px);
+    width: min(100%, 1112px);
     margin-inline: auto;
-    padding-block: clamp(24px, 4vw, 60px);
+    padding-block: clamp(36px, 6svh, 84px);
   }
-  .home-intro h1 { font-size: var(--type-hero); letter-spacing: -.025em; line-height: .98; }
-  .hero-role { max-width: 32ch; margin: 18px 0 0; color: var(--muted); font-size: var(--type-lead); line-height: 1.35; text-wrap: pretty; }
-  .hero-shelf-column { display: grid; justify-items: center; gap: 4px; min-width: 0; }
-  .hero-shelves { position: relative; width: min(100%, 300px); }
+  .home-intro h1 { font-size: var(--type-hero); letter-spacing: -.025em; word-spacing: .07em; line-height: 1.04; }
+  .hero-role {
+    max-width: 38ch;
+    margin-top: clamp(16px, 1.8vw, 24px);
+    color: var(--muted);
+    font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+    line-height: 1.48;
+    text-wrap: pretty;
+  }
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px clamp(20px, 2.5vw, 36px);
+    margin-top: clamp(24px, 3vw, 38px);
+  }
+  .hero-work-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    min-height: 52px;
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-size: var(--type-control);
+    font-weight: 600;
+    color: var(--paper);
+    background: var(--ink);
+    text-decoration: none;
+    transition: background-color 160ms ease;
+  }
+  .hero-work-link:hover { background: var(--studio-ink); }
+  .hero-links .text-link { gap: 7px; min-height: 48px; }
+  .hero-links .text-link:hover { color: var(--studio-ink); }
+  .studio-alcove {
+    display: grid;
+    place-items: center;
+    width: min(100%, 430px, 51svh);
+    min-width: min(100%, 320px);
+    aspect-ratio: 4 / 5;
+    margin-inline: auto;
+    background: var(--cloud);
+    border-radius: 50% 50% 3px 3px / 40% 40% 3px 3px;
+  }
+  .hero-shelves { position: relative; width: 80%; }
   /* Object bases line up with the three shelf surfaces in the 340 by 408 drawing. */
   .shelf-object { display: block; position: absolute; height: auto; transform: translateX(-50%); pointer-events: none; }
   .shelf-crystal { width: 23%; left: 50%; bottom: 77.4%; }
   .shelf-candle { width: 7%; left: 67%; bottom: 45.35%; }
   .shelf-bear { width: 23.5%; left: 50%; bottom: 13.52%; }
-  .home-intro .hero-work-link { min-height: 48px; }
 }
 @layer responsive {
-  @media (max-width: 640px) {
-    .home-intro { grid-template-columns: 1fr; gap: 24px; padding-block: 24px; }
-    .home-intro h1 { font-size: clamp(60px, 16vw, 88px); }
-    .hero-role { font-size: 1.25rem; margin-top: 10px; }
-    .hero-shelves { width: min(80%, 230px); }
+  @media (max-width: 700px) {
+    .home-intro { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 36px; }
+    .hero-identity { text-align: center; }
+    .home-intro h1 { font-size: clamp(4rem, 21vw, 6.5rem); }
+    .hero-role { margin: 16px auto 0; font-size: 1.25rem; line-height: 1.42; text-wrap: balance; }
+    .hero-links { justify-content: center; margin-top: 22px; }
+    .hero-work-link { min-height: 48px; gap: 16px; padding-inline: 17px; }
+    .studio-alcove { width: min(78%, 278px); min-width: 0; }
+  }
+  @media (max-width: 350px) {
+    .hero-links { column-gap: 15px; }
+    .hero-work-link { gap: 10px; padding-inline: 14px; }
   }
 }

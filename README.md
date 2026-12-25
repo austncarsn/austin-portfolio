@@ -1,6 +1,6 @@
 # Austin Carson Website
 
-This repository contains the production source for [austincarson.dev](https://austincarson.dev/). The `production` branch displays an isolated maintenance page. The `redesign/portfolio-storefront` branch contains the editorial portfolio and inquiry-only storefront preview. The `production` branch is the authoritative source for the maintenance site and subsequent reviewed releases.
+This branch contains the personal homepage and searchable Projects page for [austincarson.dev](https://austincarson.dev/). See the [project index guide](docs/redesign/PROJECT_INDEX.md) for the design review, catalog updates and verification steps. The live deployment and the default Git branch differed when this work began.
 
 ## Prerequisites
 
@@ -21,7 +21,7 @@ Vercel is connected to this repository and tracks `production` for production de
 
 ## Local Procedure
 
-1. Clone this repository and check out `redesign/portfolio-storefront` to review the redesign.
+1. Clone this repository and check out `design/personal-home-projects` to review the redesign.
 2. Run `nvm install` and `nvm use` if Node Version Manager is installed.
 3. Run `npm ci --no-audit --no-fund`.
 4. Run `npm run dev` to inspect the redesign locally.
@@ -46,4 +46,4 @@ The separate Next.js storefront remains in its original checkout and local backu
 
 ## Open Items
 
-Featured projects, final bio, and project copy remain pending review. The Obsidian profile uses the verified dark cameo image stored as `public/storefront/tulip-relief.webp`. Historical metrics are not published as verified outcomes. The retained reference pages use their original design. Existing dependency deprecation warnings and stale Browserslist data remain. Legacy screenshot specifications and images remain preserved; the active tests target the redesigned pages and capture review screenshots without asserting pixel baselines. Production release and removal of preview `noindex` metadata remain pending review.
+Featured projects, final bio, and project copy remain pending review. The Obsidian profile uses the verified dark cameo image stored as `public/storefront/tulip-relief.webp`. Historical metrics are not published as verified outcomes. The retained reference pages use their original design. Existing dependency deprecation warnings and stale Browserslist data remain. Legacy screenshot specifications and images remain preserved; the active tests target the redesigned pages and capture review screenshots without asserting pixel baselines. This branch is for review. The Vite production build handles search indexing based on the Vercel environment.

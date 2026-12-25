@@ -56,7 +56,8 @@ export default function PageNavigation({ children }: { children: ReactNode }) {
       if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) <= 2 * Math.abs(event.deltaY) || !canTurn(event.target, node!)) return;
       const gesture = wheel.current;
       const now = performance.now();
-      if (now - gesture.last > 220) { gesture.distance = 0; gesture.turned = false; }
+      // Ignore momentum from the same trackpad swipe after the next route loads.
+      if (now - gesture.last > (gesture.turned ? 500 : 220)) { gesture.distance = 0; gesture.turned = false; }
       gesture.last = now;
       if (gesture.turned) { event.preventDefault(); return; }
       const next = destinations[current + Math.sign(event.deltaX)];
