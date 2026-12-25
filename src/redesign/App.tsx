@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { getProjectScreenshots, type Project } from '../data/projects';
-import { ABOUT_PARAGRAPHS, BIO, CONTACT_EMAIL, destinations, editorialText as text, hasUnknown, inquiryHref, orderedProjects, pieces, projects, type Piece } from './content';
+import { ABOUT_PARAGRAPHS, BIO, CONTACT_EMAIL, editorialText as text, hasUnknown, inquiryHref, orderedProjects, pieces, projects, type Piece } from './content';
 import { ArrowLeft, ArrowUpRight, Mail, Moon, Sun } from 'lucide-react';
 import './styles.css';
 import Hero from './Hero';
@@ -9,6 +9,7 @@ import WorkIndex from './WorkIndex';
 import VideoLibrary from './VideoLibrary';
 import AccentsGallery from './AccentsGallery';
 import PageNavigation from './PageNavigation';
+import { destinations } from './destinations';
 import StudioMark from './StudioMark';
 
 function PageBehavior() {

@@ -427,7 +427,7 @@ test('closed cases load lightweight thumbnails and open cases retain original pr
 test('About contains two supported paragraphs and the intended font loads locally', async ({ page }) => {
   await page.goto('/about');
   await expect(page.locator('.about-biography > p')).toHaveCount(2);
-  await expect(page.locator('.about-biography')).toContainText('pathology accessioning clerk');
+  await expect(page.locator('.about-biography')).toContainText('I live in Missoula, Montana, where I work in a pathology lab.');
   await page.evaluate(() => document.fonts.ready);
   for (const family of ['Talivo Display', 'Talivo Text']) {
     expect(await page.evaluate(name => Array.from(document.fonts).some(font => font.family.replace(/["']/g, '') === name && font.status === 'loaded'), family)).toBe(true);

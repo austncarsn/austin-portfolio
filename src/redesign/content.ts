@@ -2,17 +2,9 @@ import { projects as originalProjects } from '../data/projects';
 import pieces from './pieces.json';
 
 export const CONTACT_EMAIL = 'austncarsn@gmail.com';
-export const destinations = [
-  { path: '/', label: 'Studio' },
-  { path: '/work', label: 'Work' },
-  { path: '/films', label: 'Theater' },
-  { path: '/shop', label: 'Shop' },
-  { path: '/about', label: 'About' },
-  { path: '/contact', label: 'Contact' },
-];
 export const BIO = 'Digital tools, type, films, and objects from the studio of austin carson in Missoula, Montana.';
 export const ABOUT_PARAGRAPHS = [
-  'I studied biology at Southern Methodist University. These days I split my time between the studio and a pathology lab in Missoula, where I work as a pathology accessioning clerk.',
+  'I live in Missoula, Montana, where I work in a pathology lab. My background is in biology.',
   'I built VectorStudio to turn raster images into editable SVGs. Other things I make take a different form, from typefaces and short films to small studies in relief.',
 ];
 

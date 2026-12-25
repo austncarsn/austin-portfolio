@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.git/
+.vercel/
+.env*
+test-results/
+playwright-report/
+tests/
+assets-src/
+.DS_Store

@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { destinations } from './content';
+import { destinations } from './destinations';
 
 const interactive = 'a, button, input, select, textarea, summary, video, audio, iframe, [contenteditable]:not([contenteditable="false"]), [role="slider"], [role="tablist"], [data-page-swipe="off"]';
 function canTurn(target: EventTarget | null, main: HTMLElement) {
